@@ -1,0 +1,1680 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>پلان‌های وکتوری ۱:۱ زیرزمین — پلاک ۵۱ جردن | نسخه ادیتوریال</title>
+  <style>
+    /* ==========================================================================
+       LOCAL @FONT-FACE — DORAN FANUM (MATCHING SLIDES-BW-EDITORIAL)
+       ========================================================================== */
+    @font-face {
+      font-family: 'DoranFaNum';
+      font-weight: 300;
+      font-style: normal;
+      font-display: swap;
+      src: local('Doran FaNum Light'), local('DoranFaNum-Light'),
+           url('file:///C:/Users/Mohsen/AppData/Local/Microsoft/Windows/Fonts/DoranFaNum-Light.ttf') format('truetype');
+    }
+    @font-face {
+      font-family: 'DoranFaNum';
+      font-weight: 400;
+      font-style: normal;
+      font-display: swap;
+      src: local('Doran FaNum'), local('Doran FaNum Regular'), local('DoranFaNum-Regular'),
+           url('file:///C:/Users/Mohsen/AppData/Local/Microsoft/Windows/Fonts/DoranFaNum-Regular.ttf') format('truetype');
+    }
+    @font-face {
+      font-family: 'DoranFaNum';
+      font-weight: 500;
+      font-style: normal;
+      font-display: swap;
+      src: local('Doran FaNum Medium'), local('DoranFaNum-Medium'),
+           url('file:///C:/Users/Mohsen/AppData/Local/Microsoft/Windows/Fonts/DoranFaNum-Medium.ttf') format('truetype');
+    }
+    @font-face {
+      font-family: 'DoranFaNum';
+      font-weight: 700;
+      font-style: normal;
+      font-display: swap;
+      src: local('Doran FaNum Bold'), local('DoranFaNum-Bold'),
+           url('file:///C:/Users/Mohsen/AppData/Local/Microsoft/Windows/Fonts/DoranFaNum-Bold.ttf') format('truetype');
+    }
+    @font-face {
+      font-family: 'DoranFaNum';
+      font-weight: 800;
+      font-style: normal;
+      font-display: swap;
+      src: local('Doran FaNum ExtraBold'), local('DoranFaNum-ExtraBold'),
+           url('file:///C:/Users/Mohsen/AppData/Local/Microsoft/Windows/Fonts/DoranFaNum-ExtraBold.ttf') format('truetype');
+    }
+    @font-face {
+      font-family: 'DoranFaNum';
+      font-weight: 900;
+      font-style: normal;
+      font-display: swap;
+      src: local('Doran FaNum Black'), local('DoranFaNum-Black'),
+           url('file:///C:/Users/Mohsen/AppData/Local/Microsoft/Windows/Fonts/DoranFaNum-Black.ttf') format('truetype');
+    }
+
+    /* ==========================================================================
+       DESIGN TOKENS — SWISS EDITORIAL BLUEPRINT
+       ========================================================================== */
+    :root {
+      --bg-paper: #F6F6F4;
+      --bg-white: #FFFFFF;
+      --bg-tint: #EAEAE6;
+      --ink-black: #0B0B0B;
+      --ink-mid: #4A4A4A;
+      --ink-muted: #7A7A7A;
+      --line-hair: rgba(11, 11, 11, 0.22);
+      --line-solid: #0B0B0B;
+
+      --bronze: #8B633F;
+      --crimson: #C81D25;
+      --green: #2D6A4F;
+      --blue: #2F5D8C;
+
+      --font-display: 'DoranFaNum', 'Doran FaNum', 'Doran', sans-serif;
+      --font-fa: 'DoranFaNum', 'Doran FaNum', 'Doran', sans-serif;
+      --font-mono: 'JetBrains Mono', 'Cascadia Mono', 'Consolas', monospace;
+      --font-en: 'Inter', 'Helvetica Neue', Arial, sans-serif;
+
+      --ease-quint-out: cubic-bezier(0.23, 1, 0.32, 1);
+      --ease-whip: cubic-bezier(0.785, 0.135, 0.15, 0.86);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: var(--bg-paper);
+      color: var(--ink-black);
+      font-family: var(--font-fa);
+      letter-spacing: 0;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3, h4 {
+      font-family: var(--font-display);
+      letter-spacing: 0;
+    }
+    p, span, div, button { letter-spacing: 0; }
+
+    .en-mono {
+      font-family: var(--font-mono);
+      direction: ltr;
+      unicode-bidi: isolate;
+      letter-spacing: 0.08em;
+    }
+
+    /* ==========================================================================
+       APP SHELL — ARCHITECTURAL MONOGRAPH FOLIO
+       ========================================================================== */
+    #app {
+      display: grid;
+      grid-template-columns: 328px 1fr;
+      grid-template-rows: 58px 1fr;
+      width: 100vw;
+      height: 100vh;
+      background: var(--bg-paper);
+    }
+
+    /* ==========================================================================
+       HEADER — SWISS FOLIO BAR
+       ========================================================================== */
+    header {
+      grid-column: 1 / -1;
+      display: flex;
+      align-items: stretch;
+      justify-content: space-between;
+      padding-inline: 20px 0;
+      background: var(--bg-paper);
+      border-bottom: 1px solid var(--line-solid);
+      z-index: 25;
+      opacity: 0;
+      transform: translateY(-10px);
+      transition: opacity 0.6s var(--ease-quint-out), transform 0.6s var(--ease-quint-out);
+    }
+    body.is-ready header {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding-block: 8px;
+    }
+    .brand-tag {
+      background: var(--ink-black);
+      color: var(--bg-paper);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 0;
+      white-space: nowrap;
+    }
+    .brand-titles { display: flex; flex-direction: column; gap: 1px; }
+    .brand h1 {
+      font-size: 16px;
+      font-weight: 800;
+      line-height: 1.25;
+      color: var(--ink-black);
+    }
+    .brand-sub {
+      font-size: 11.5px;
+      color: var(--ink-muted);
+      font-weight: 500;
+    }
+
+    .floor-tabs {
+      display: flex;
+      align-items: stretch;
+      border-inline-start: 1px solid var(--line-hair);
+    }
+    .tab-btn {
+      font-family: var(--font-fa);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 0 18px;
+      border: none;
+      border-inline-end: 1px solid var(--line-hair);
+      background: transparent;
+      color: var(--ink-mid);
+      cursor: pointer;
+      transition: background 0.25s var(--ease-quint-out), color 0.25s var(--ease-quint-out), transform 0.25s var(--ease-quint-out);
+      white-space: nowrap;
+      position: relative;
+    }
+    .tab-btn:last-child { border-inline-end: none; }
+    .tab-btn:hover {
+      background: var(--bg-tint);
+      color: var(--ink-black);
+    }
+    .tab-btn.active {
+      background: var(--ink-black);
+      color: var(--bg-paper);
+    }
+
+    /* ==========================================================================
+       ASIDE — BOX-FREE EDITORIAL RAIL
+       ========================================================================== */
+    aside {
+      background: var(--bg-paper);
+      border-inline-end: 1px solid var(--line-solid);
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      z-index: 20;
+      scrollbar-width: thin;
+      scrollbar-color: var(--ink-black) transparent;
+    }
+    aside::-webkit-scrollbar { width: 4px; }
+    aside::-webkit-scrollbar-thumb { background: var(--line-hair); }
+
+    .rail-sec {
+      padding: 16px 18px;
+      border-bottom: 1px solid var(--line-hair);
+      opacity: 0;
+      transform: translateY(12px);
+      transition: opacity 0.65s var(--ease-quint-out), transform 0.65s var(--ease-quint-out);
+    }
+    body.is-ready .rail-sec {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    body.is-ready .rail-sec:nth-child(2) { transition-delay: 0.07s; }
+    body.is-ready .rail-sec:nth-child(3) { transition-delay: 0.14s; }
+    body.is-ready .rail-sec:nth-child(4) { transition-delay: 0.21s; }
+    body.is-ready .rail-sec:nth-child(5) { transition-delay: 0.28s; }
+    .rail-sec:last-child { border-bottom: none; }
+
+    .sec-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+    }
+    .sec-title {
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--ink-black);
+    }
+    .sec-meta {
+      font-size: 10.5px;
+      color: var(--ink-muted);
+      font-weight: 500;
+    }
+
+    /* Metrics: 2x2 Hairline Table */
+    .metrics {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      border-top: 1px solid var(--line-hair);
+      border-inline-start: 1px solid var(--line-hair);
+    }
+    .m-cell {
+      padding: 9px 10px;
+      border-bottom: 1px solid var(--line-hair);
+      border-inline-end: 1px solid var(--line-hair);
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .m-lbl { font-size: 10.5px; color: var(--ink-muted); }
+    .m-val { font-size: 12.5px; font-weight: 800; color: var(--ink-black); }
+
+    /* Layer Toggles: Sharp 0px Architectural Switches */
+    .toggle-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      border-top: 1px solid var(--line-hair);
+      border-inline-start: 1px solid var(--line-hair);
+    }
+    .tog {
+      font-family: var(--font-fa);
+      font-size: 11px;
+      font-weight: 600;
+      padding: 8px 9px;
+      border: none;
+      border-bottom: 1px solid var(--line-hair);
+      border-inline-end: 1px solid var(--line-hair);
+      background: transparent;
+      color: var(--ink-mid);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      text-align: start;
+      transition: background 0.2s var(--ease-quint-out), color 0.2s var(--ease-quint-out);
+    }
+    .tog::after {
+      content: '';
+      width: 7px;
+      height: 7px;
+      border: 1px solid currentColor;
+      flex-shrink: 0;
+      transition: background 0.2s var(--ease-quint-out);
+    }
+    .tog:hover {
+      background: var(--bg-tint);
+      color: var(--ink-black);
+    }
+    .tog.on {
+      background: var(--ink-black);
+      color: var(--bg-paper);
+    }
+    .tog.on::after {
+      background: var(--bg-paper);
+    }
+
+    /* Tools: Sharp 0px Architectural Action Grid */
+    .tools-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      border-top: 1px solid var(--line-hair);
+      border-inline-start: 1px solid var(--line-hair);
+    }
+    .tool-btn {
+      font-family: var(--font-fa);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 9px 10px;
+      border: none;
+      border-bottom: 1px solid var(--line-hair);
+      border-inline-end: 1px solid var(--line-hair);
+      background: transparent;
+      color: var(--ink-black);
+      cursor: pointer;
+      text-align: center;
+      transition: background 0.2s var(--ease-quint-out), color 0.2s var(--ease-quint-out);
+    }
+    .tool-btn:hover { background: var(--bg-tint); }
+    .tool-btn.active {
+      background: var(--crimson);
+      color: #FFFFFF;
+    }
+
+    /* Legend: Crisp Architectural Swatches */
+    .legend {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      font-size: 11px;
+      color: var(--ink-mid);
+    }
+    .leg-row { display: flex; align-items: center; gap: 9px; line-height: 1.45; }
+    .sw {
+      width: 11px;
+      height: 11px;
+      border: 1px solid var(--ink-black);
+      flex-shrink: 0;
+    }
+
+    .notes { font-size: 11.5px; line-height: 1.75; color: var(--ink-mid); }
+    .notes b { color: var(--ink-black); }
+
+    /* ==========================================================================
+       MAIN SVG STAGE — FRAMED ARCHITECTURAL BLUEPRINT
+       ========================================================================== */
+    main {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: radial-gradient(circle at 50% 45%, #FFFFFF 0%, #EAEAE6 100%);
+      clip-path: inset(0 0 100% 0);
+      transition: clip-path 0.85s var(--ease-whip);
+    }
+    body.is-ready main {
+      clip-path: inset(0 0 0 0);
+    }
+    main::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background-image:
+        linear-gradient(to right, rgba(11, 11, 11, 0.032) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(11, 11, 11, 0.032) 1px, transparent 1px);
+      background-size: 28px 28px;
+      z-index: 1;
+    }
+
+    #plan-svg {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      height: 100%;
+      display: block;
+      cursor: grab;
+      user-select: none;
+    }
+    #plan-svg.panning { cursor: grabbing; }
+    #plan-svg.measuring { cursor: crosshair; }
+
+    /* Reference Graphic System: Corner Marks & Vertical Outlined Rail */
+    .corner-tl, .corner-tr, .corner-bl, .corner-br {
+      position: absolute;
+      pointer-events: none;
+      z-index: 6;
+      opacity: 0.55;
+    }
+    .corner-tl { top: 14px; left: 14px; }
+    .corner-tr { top: 14px; right: 14px; }
+    .corner-bl { bottom: 14px; left: 14px; }
+    .corner-br { bottom: 14px; right: 14px; }
+
+    .rail-left {
+      position: absolute;
+      top: 50%;
+      left: 24px;
+      transform: translate(-50%, -50%) rotate(-90deg);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.26em;
+      color: transparent;
+      -webkit-text-stroke: 0.9px rgba(11, 11, 11, 0.32);
+      pointer-events: none;
+      white-space: nowrap;
+      z-index: 5;
+      direction: ltr;
+    }
+
+    /* Editorial Caption Plate (HUD Top) */
+    .hud-top {
+      position: absolute;
+      top: 22px;
+      inset-inline-start: 22px;
+      inset-inline-end: 44px;
+      display: flex;
+      justify-content: flex-start;
+      pointer-events: none;
+      z-index: 10;
+    }
+    .hud-card {
+      pointer-events: auto;
+      background: rgba(246, 246, 244, 0.92);
+      backdrop-filter: blur(8px);
+      border: 1px solid var(--line-solid);
+      padding: 12px 16px;
+      max-width: 470px;
+    }
+    .hud-kicker {
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--ink-muted);
+      margin-bottom: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .reveal-line { overflow: hidden; display: block; }
+    .reveal-line > * {
+      display: block;
+      transform: translateY(0);
+      transition: transform 0.55s var(--ease-quint-out), opacity 0.45s var(--ease-quint-out);
+    }
+    .hud-card.is-updating .reveal-line > * {
+      transform: translateY(105%);
+      opacity: 0;
+    }
+    .hud-card h2 {
+      font-size: 15px;
+      font-weight: 800;
+      line-height: 1.35;
+      margin-bottom: 4px;
+      color: var(--ink-black);
+    }
+    .hud-card p {
+      font-size: 11.5px;
+      color: var(--ink-mid);
+      line-height: 1.7;
+    }
+
+    /* Bottom Architectural Title-Block Strip */
+    .hud-strip {
+      position: absolute;
+      bottom: 20px;
+      inset-inline-start: 22px;
+      inset-inline-end: 44px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      pointer-events: none;
+      gap: 10px;
+      flex-wrap: wrap;
+      z-index: 10;
+    }
+    .hud-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      pointer-events: auto;
+    }
+    .zoom-bar {
+      display: flex;
+      border: 1px solid var(--line-solid);
+      background: rgba(246, 246, 244, 0.94);
+    }
+    .z-btn {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 6px 11px;
+      border: none;
+      border-inline-end: 1px solid var(--line-hair);
+      background: transparent;
+      color: var(--ink-black);
+      cursor: pointer;
+      transition: background 0.2s var(--ease-quint-out), color 0.2s var(--ease-quint-out);
+    }
+    .z-btn:last-child { border-inline-end: none; }
+    .z-btn:hover { background: var(--ink-black); color: var(--bg-paper); }
+
+    .dim-bar {
+      pointer-events: auto;
+      background: var(--ink-black);
+      color: var(--bg-paper);
+      padding: 7px 14px;
+      font-size: 11px;
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      flex-wrap: wrap;
+      border: 1px solid var(--ink-black);
+    }
+    .dim-bar span { opacity: 0.85; }
+    .dim-bar b { color: #FFFFFF; font-weight: 800; opacity: 1; }
+    .dim-sep { opacity: 0.35 !important; }
+
+    .ruler-status {
+      background: rgba(246, 246, 244, 0.92);
+      border: 1px solid var(--line-hair);
+      padding: 6px 12px;
+      font-size: 11px;
+      color: var(--ink-mid);
+      display: flex;
+      gap: 10px;
+      align-items: center;
+    }
+    .ruler-status .en-mono { color: var(--ink-black); font-weight: 700; }
+
+    /* ==========================================================================
+       RESPONSIVE & REDUCED MOTION
+       ========================================================================== */
+    @media (max-width: 960px) {
+      #app {
+        grid-template-columns: 1fr;
+        grid-template-rows: auto 1fr 270px;
+      }
+      header {
+        flex-direction: column;
+        align-items: stretch;
+        padding: 10px 14px 0;
+        gap: 8px;
+      }
+      .floor-tabs {
+        border-inline-start: none;
+        border-top: 1px solid var(--line-hair);
+        overflow-x: auto;
+      }
+      .tab-btn { padding: 8px 12px; flex: 1; }
+      aside {
+        grid-row: 3;
+        border-inline-end: none;
+        border-top: 1px solid var(--line-solid);
+      }
+      .brand-sub, .rail-left, .dim-bar { display: none; }
+      .hud-top { top: 12px; inset-inline: 12px; }
+      .hud-strip { bottom: 12px; inset-inline: 12px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+      main { clip-path: inset(0 0 0 0); }
+      header, .rail-sec { opacity: 1; transform: none; }
+    }
+  </style>
+</head>
+<body>
+  <div id="app">
+    <header>
+      <div class="brand">
+        <span class="brand-tag en-mono">PLOT 51 // 1:1 CAD</span>
+        <div class="brand-titles">
+          <h1>پلان‌های وکتوری دقیق زیرزمین — مقیاس ۱:۱ متری</h1>
+          <div class="brand-sub">آکس عرضی ۶٫۲۰ | ۸٫۳۶ | ۱۰٫۸۰ م · آکس طولی ۸٫۲۰ م · صفر ستون داخل معابر پارکینگ</div>
+        </div>
+      </div>
+      <nav class="floor-tabs" aria-label="انتخاب طبقه">
+        <button class="tab-btn active" data-floor="m1" data-magnetic>طبقه ۱- (VIP و تأسیسات)</button>
+        <button class="tab-btn" data-floor="m24" data-magnetic>پارکینگ تیپ (۲- تا ۴-)</button>
+        <button class="tab-btn" data-floor="m5" data-magnetic>طبقه ۵- (پارکینگ + مخازن)</button>
+      </nav>
+    </header>
+
+    <aside>
+      <section class="rail-sec">
+        <div class="sec-head">
+          <span class="sec-title">آمار دقیق این طبقه</span>
+          <span class="sec-meta en-mono" id="floor-code">LEVEL -1</span>
+        </div>
+        <div class="metrics">
+          <div class="m-cell"><span class="m-lbl">تراز / ارتفاع طبقه</span><span class="m-val" id="m-elev">-۴٫۲۰ م / ۴٫۲۰ م</span></div>
+          <div class="m-cell"><span class="m-lbl">ظرفیت پارک این طبقه</span><span class="m-val" id="m-cars">۱۲ خودرو (VIP)</span></div>
+          <div class="m-cell"><span class="m-lbl">جمع کل پروژه (۵- تا ۱-)</span><span class="m-val">۲۰۰ خودرو</span></div>
+          <div class="m-cell"><span class="m-lbl">ارتفاع آزاد زیر دال PT</span><span class="m-val" id="m-clear">۳٫۹۲ متر</span></div>
+        </div>
+      </section>
+
+      <section class="rail-sec">
+        <div class="sec-head">
+          <span class="sec-title">لایه‌های نقشه (CAD Layers)</span>
+          <span class="sec-meta en-mono">LAYERS</span>
+        </div>
+        <div class="toggle-grid">
+          <button class="tog on" data-layer="axes">آکس‌بندی A–D / 1–8</button>
+          <button class="tog on" data-layer="struct">ستون و دیوار برشی</button>
+          <button class="tog on" data-layer="walls">دیوارها و درها</button>
+          <button class="tog on" data-layer="furn">مبلمان و تجهیزات</button>
+          <button class="tog on" data-layer="parking">جای پارک و کدها</button>
+          <button class="tog on" data-layer="flow">مسیر حرکت خودرو</button>
+          <button class="tog on" data-layer="dims">اندازه‌گذاری متری</button>
+          <button class="tog on" data-layer="zones">پهنه‌ها و نام فضا</button>
+        </div>
+      </section>
+
+      <section class="rail-sec">
+        <div class="sec-head">
+          <span class="sec-title">ابزارهای بررسی و خروجی</span>
+          <span class="sec-meta en-mono">TOOLS</span>
+        </div>
+        <div class="tools-row">
+          <button class="tool-btn" id="btn-ruler">خط‌کش اندازه‌گیری</button>
+          <button class="tool-btn" id="btn-rotate">چرخش ۹۰° (شمال بالا)</button>
+          <button class="tool-btn" id="btn-fit">نمای کل پلان</button>
+          <button class="tool-btn" id="btn-export-svg">دانلود SVG وکتوری</button>
+        </div>
+      </section>
+
+      <section class="rail-sec">
+        <div class="sec-head">
+          <span class="sec-title">راهنمای رنگ و نمادها</span>
+          <span class="sec-meta en-mono">LEGEND</span>
+        </div>
+        <div class="legend">
+          <div class="leg-row"><span class="sw" style="background:#0B0B0B"></span><span>ستون بتنی ۸۵×۸۵ و دیوار حائل پیرامونی</span></div>
+          <div class="leg-row"><span class="sw" style="background:rgba(47,93,140,0.25);border-color:#2F5D8C"></span><span>هسته‌های دسترسی ۱، ۲، ۳ + پیش‌فضای دودبند</span></div>
+          <div class="leg-row"><span class="sw" style="background:rgba(200,29,37,0.22);border-color:#C81D25"></span><span>هسته VIP (پیوسته تا پی) و زون تشریفاتی</span></div>
+          <div class="leg-row"><span class="sw" style="background:rgba(45,106,79,0.20);border-color:#2D6A4F"></span><span>گودال باغچه ۱۲×۱۰ م و حوضچه آب</span></div>
+          <div class="leg-row"><span class="sw" style="background:rgba(139,99,63,0.18);border-color:#8B633F"></span><span>رمپ ۵ متری خطی (شیب ۱۵٪ + انتقال ۷٫۵٪)</span></div>
+          <div class="leg-row"><span class="sw" style="background:#E6F2FA;border-color:#2F5D8C"></span><span>جای پارک معلولین (عرض ۳٫۵۰ م)</span></div>
+        </div>
+      </section>
+
+      <section class="rail-sec">
+        <div class="sec-head">
+          <span class="sec-title">نکات کلیدی این تراز</span>
+          <span class="sec-meta en-mono">NOTES</span>
+        </div>
+        <div class="notes" id="floor-notes"></div>
+      </section>
+    </aside>
+
+    <main>
+      <svg id="plan-svg" xmlns="http://www.w3.org/2000/svg"></svg>
+
+      <!-- Registration Marks & Vertical Outlined Rail -->
+      <svg class="corner-tl" width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M1 17V1H17" stroke="#0B0B0B" stroke-width="1.2"/></svg>
+      <svg class="corner-tr" width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M17 17V1H1" stroke="#0B0B0B" stroke-width="1.2"/></svg>
+      <svg class="corner-bl" width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M1 1V17H17" stroke="#0B0B0B" stroke-width="1.2"/></svg>
+      <svg class="corner-br" width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M17 1V17H1" stroke="#0B0B0B" stroke-width="1.2"/></svg>
+      <div class="rail-left">PLOT 51 // SUBTERRANEAN CAD // 1:1</div>
+
+      <div class="hud-top">
+        <div class="hud-card" id="hud-card">
+          <div class="hud-kicker">
+            <span id="hud-kicker">تراز ۰۱ از ۰۳ — فاز VIP و تأسیسات</span>
+            <span class="en-mono">ZAFAR — NASERI</span>
+          </div>
+          <span class="reveal-line"><h2 id="hud-title">طبقه ۱- (تراز ۴٫۲۰- متر) — جداسازی VIP، گودال باغچه و موتورخانه</h2></span>
+          <span class="reveal-line"><p id="hud-desc">خودروی VIP در پاگرد Z=64 به شرق پیچیده و کنار جداره شیشه‌ای گودال باغچه پیاده می‌شود؛ کارمندان مستقیم به رمپ طبقه ۲- می‌روند.</p></span>
+        </div>
+      </div>
+
+      <div class="hud-strip">
+        <div class="hud-controls">
+          <div class="zoom-bar">
+            <button class="z-btn" id="z-in" title="بزرگ‌نمایی">+</button>
+            <button class="z-btn" id="z-out" title="کوچک‌نمایی">−</button>
+            <button class="z-btn" id="z-reset" title="تنظیم صفحه">FIT</button>
+          </div>
+          <div class="ruler-status" id="status-bar">
+            <span>درگ: جابه‌جایی · اسکرول: زوم</span>
+            <span class="en-mono" id="cursor-coords">Z: 0.00m | X: 0.00m</span>
+          </div>
+        </div>
+        <div class="dim-bar">
+          <span>عرض زمین: <b>۲۵٫۳۶ م</b></span>
+          <span class="dim-sep">|</span>
+          <span>طول زمین: <b>۹۶٫۳۶ م</b></span>
+          <span class="dim-sep">|</span>
+          <span>آکس طولی: <b>۸٫۲۰ م</b></span>
+          <span class="dim-sep">|</span>
+          <span>ظرفیت کل: <b>۲۰۰ خودرو</b></span>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const NS = 'http://www.w3.org/2000/svg';
+    const S = 10; // 10 SVG units = 1.00 meter (1:1 exact geometry)
+
+    // Locked Golden Structural Grid (meters)
+    const X_AXES = [
+      { id: 'A', x: -12.68 },
+      { id: 'B', x: -6.48 },
+      { id: 'C', x: 1.88 },
+      { id: 'D', x: 12.68 }
+    ];
+    const Z_AXES = [
+      { id: '1', z: 15.36 },
+      { id: '2', z: 23.56 },
+      { id: '3', z: 31.76 },
+      { id: '4', z: 39.96 },
+      { id: '4a', z: 49.66, stub: true },
+      { id: '4b', z: 60.06, stub: true },
+      { id: '5', z: 69.76 },
+      { id: '6', z: 77.96 },
+      { id: '7', z: 86.16 },
+      { id: '8', z: 94.36 }
+    ];
+
+    const state = {
+      floor: 'm1',
+      vertical: false, // false = Landscape (Z left->right, X top->bottom), true = Portrait (North Up)
+      layers: { axes: true, struct: true, walls: true, furn: true, parking: true, flow: true, dims: true, zones: true },
+      rulerMode: false,
+      rulerPts: [],
+      vb: { x: -80, y: -230, w: 1120, h: 460 }
+    };
+
+    const svg = document.getElementById('plan-svg');
+
+    // Coordinate mapping: (z, x) in meters -> SVG (u, v) in units (10u = 1m)
+    // Landscape: u = z * S (South left 0 -> North right 963.6), v = x * S (West top -126.8 -> East bottom +126.8)
+    function pt(z, x) {
+      return [z * S, x * S];
+    }
+
+    function el(tag, attrs = {}, parent = null) {
+      const node = document.createElementNS(NS, tag);
+      for (const [k, v] of Object.entries(attrs)) node.setAttribute(k, v);
+      if (parent) parent.appendChild(node);
+      return node;
+    }
+
+    function rectM(g, z1, x1, z2, x2, attrs = {}) {
+      const zMin = Math.min(z1, z2), xMin = Math.min(x1, x2);
+      const w = Math.abs(z2 - z1) * S, h = Math.abs(x2 - x1) * S;
+      return el('rect', { x: zMin * S, y: xMin * S, width: w, height: h, ...attrs }, g);
+    }
+
+    function lineM(g, z1, x1, z2, x2, attrs = {}) {
+      return el('line', { x1: z1 * S, y1: x1 * S, x2: z2 * S, y2: x2 * S, ...attrs }, g);
+    }
+
+    function textM(g, z, x, str, attrs = {}) {
+      const t = el('text', {
+        x: z * S, y: x * S,
+        'text-anchor': 'middle', 'dominant-baseline': 'middle',
+        'font-family': 'DoranFaNum, sans-serif',
+        ...attrs
+      }, g);
+      t.textContent = str;
+      return t;
+    }
+
+    function drawDimH(g, z1, z2, xPos, label, color = '#0B0B0B') {
+      lineM(g, z1, xPos, z2, xPos, { stroke: color, 'stroke-width': 0.8 });
+      lineM(g, z1, xPos - 0.6, z1, xPos + 0.6, { stroke: color, 'stroke-width': 0.9 });
+      lineM(g, z2, xPos - 0.6, z2, xPos + 0.6, { stroke: color, 'stroke-width': 0.9 });
+      const mid = (z1 + z2) / 2;
+      el('rect', { x: mid * S - 17, y: xPos * S - 6.5, width: 34, height: 13, fill: '#FFFFFF' }, g);
+      textM(g, mid, xPos, label, { 'font-size': 8.5, 'font-weight': 700, fill: color });
+    }
+
+    function drawDimV(g, x1, x2, zPos, label, color = '#0B0B0B') {
+      lineM(g, zPos, x1, zPos, x2, { stroke: color, 'stroke-width': 0.8 });
+      lineM(g, zPos - 0.6, x1, zPos + 0.6, x1, { stroke: color, 'stroke-width': 0.9 });
+      lineM(g, zPos - 0.6, x2, zPos + 0.6, x2, { stroke: color, 'stroke-width': 0.9 });
+      const mid = (x1 + x2) / 2;
+      el('rect', { x: zPos * S - 17, y: mid * S - 6.5, width: 34, height: 13, fill: '#FFFFFF' }, g);
+      textM(g, zPos, mid, label, { 'font-size': 8.5, 'font-weight': 700, fill: color });
+    }
+
+    function drawStallRow(g, zStart, zEnd, xStart, xEnd, count, prefix, startIdx, accessibleIdxSet = new Set(), isVip = false) {
+      const bayLen = zEnd - zStart;
+      // Compute widths: accessible stalls = 3.50m, remaining divided equally
+      let accCount = 0;
+      for (let i = 0; i < count; i++) if (accessibleIdxSet.has(i)) accCount++;
+      const remCount = count - accCount;
+      const stdW = remCount > 0 ? (bayLen - accCount * 3.50) / remCount : 3.50;
+      let curZ = zStart;
+      for (let i = 0; i < count; i++) {
+        const isAcc = accessibleIdxSet.has(i);
+        const w = isAcc ? 3.50 : stdW;
+        const fill = isAcc ? '#E6F2FA' : (isVip ? 'rgba(200,29,37,0.08)' : '#F8F8F6');
+        const stroke = isAcc ? '#2F5D8C' : (isVip ? '#C81D25' : '#4A4A4A');
+        rectM(g, curZ + 0.08, xStart, curZ + w - 0.08, xEnd, {
+          fill, stroke, 'stroke-width': isAcc ? 1.1 : 0.75
+        });
+        // Subtle car silhouette rectangle inside stall
+        rectM(g, curZ + 0.38, xStart + 0.45, curZ + w - 0.38, xEnd - 0.45, {
+          fill: 'none', stroke, 'stroke-width': 0.45, 'stroke-dasharray': '2,2', opacity: 0.65
+        });
+        const num = `${prefix}${String(startIdx + i).padStart(2, '0')}`;
+        textM(g, curZ + w / 2, (xStart + xEnd) / 2, isAcc ? `${num} ♿` : num, {
+          'font-size': 7.5, 'font-weight': 700, fill: stroke, 'font-family': 'JetBrains Mono, monospace'
+        });
+        curZ += w;
+      }
+      return startIdx + count;
+    }
+
+    function drawParallelStalls(g, zStart, zEnd, xTop, xBot, count, prefix, startIdx) {
+      const len = (zEnd - zStart) / count;
+      for (let i = 0; i < count; i++) {
+        const z1 = zStart + i * len + 0.12;
+        const z2 = zStart + (i + 1) * len - 0.12;
+        rectM(g, z1, xTop, z2, xBot, {
+          fill: '#F3F2EE', stroke: '#555555', 'stroke-width': 0.75
+        });
+        rectM(g, z1 + 0.45, xTop + 0.25, z2 - 0.45, xBot - 0.25, {
+          fill: 'none', stroke: '#666', 'stroke-width': 0.45, 'stroke-dasharray': '2,2'
+        });
+        const num = `${prefix}${String(startIdx + i).padStart(2, '0')}`;
+        textM(g, (z1 + z2) / 2, (xTop + xBot) / 2, num, {
+          'font-size': 7.2, 'font-weight': 700, fill: '#333', 'font-family': 'JetBrains Mono, monospace'
+        });
+      }
+      return startIdx + count;
+    }
+
+    function drawRamp(g, zTop, zBot, xTop, xBot, label) {
+      const zMin = Math.min(zTop, zBot), zMax = Math.max(zTop, zBot);
+      rectM(g, zMin, xTop, zMax, xBot, {
+        fill: 'rgba(139,99,63,0.14)', stroke: '#8B633F', 'stroke-width': 1.2
+      });
+      // Transverse ramp hatch lines every 1.5m
+      for (let z = zMin + 1.5; z < zMax; z += 1.5) {
+        lineM(g, z, xTop, z, xBot, { stroke: '#8B633F', 'stroke-width': 0.4, opacity: 0.45 });
+      }
+      // Center directional arrow pointing from zTop -> zBot (downward slope)
+      const xMid = (xTop + xBot) / 2;
+      const dir = zBot < zTop ? -1 : 1;
+      lineM(g, zTop + dir * 2, xMid, zBot - dir * 2, xMid, {
+        stroke: '#8B633F', 'stroke-width': 1.8, 'marker-end': 'url(#arrow-bronze)'
+      });
+      const zMid = (zTop + zBot) / 2;
+      el('rect', { x: zMid * S - 74, y: xMid * S - 8.5, width: 148, height: 17, fill: '#FFFFFF', stroke: '#8B633F', 'stroke-width': 0.8 }, g);
+      textM(g, zMid, xMid, label, { 'font-size': 7.8, 'font-weight': 800, fill: '#6B492C' });
+    }
+
+    // Architectural Wall & Door Drafting Helpers (1:1 metric)
+    function drawWall(g, z1, x1, z2, x2, type = 'part') {
+      // type: 'fire' (20cm heavy 2-hr fire wall) | 'part' (12cm interior partition)
+      const isFire = type === 'fire';
+      lineM(g, z1, x1, z2, x2, {
+        stroke: isFire ? '#0B0B0B' : '#4A4A4A',
+        'stroke-width': isFire ? 2.1 : 1.1,
+        'stroke-linecap': 'square'
+      });
+      if (isFire) {
+        // Double-line CAD fire-wall indicator
+        lineM(g, z1, x1, z2, x2, {
+          stroke: '#C81D25', 'stroke-width': 0.5, 'stroke-dasharray': '3,2', opacity: 0.65
+        });
+      }
+    }
+
+    function drawDoor(g, z, x, widthM, orientation = 'V', swingZ = 1, swingX = 1, isDouble = false, isFire = false) {
+      // orientation 'V': wall runs along X (door opening spans X), leaf swings in Z (swingZ: +1/-1)
+      // orientation 'H': wall runs along Z (door opening spans Z), leaf swings in X (swingX: +1/-1)
+      const stroke = isFire ? '#C81D25' : '#0B0B0B';
+      const w = widthM * S;
+      if (orientation === 'V') {
+        const x1 = x - widthM / 2, x2 = x + widthM / 2;
+        el('rect', { x: z * S - 2.2, y: x1 * S, width: 4.4, height: w, fill: '#FFFFFF' }, g);
+        if (isDouble) {
+          const r = w / 2;
+          el('line', { x1: z * S, y1: x1 * S, x2: z * S + swingZ * r, y2: x1 * S, stroke, 'stroke-width': 1.1 }, g);
+          el('path', { d: `M ${z * S + swingZ * r} ${x1 * S} A ${r} ${r} 0 0 ${swingZ > 0 ? 1 : 0} ${z * S} ${x * S}`, fill: 'none', stroke, 'stroke-width': 0.55, 'stroke-dasharray': '2,1.5' }, g);
+          el('line', { x1: z * S, y1: x2 * S, x2: z * S + swingZ * r, y2: x2 * S, stroke, 'stroke-width': 1.1 }, g);
+          el('path', { d: `M ${z * S + swingZ * r} ${x2 * S} A ${r} ${r} 0 0 ${swingZ > 0 ? 0 : 1} ${z * S} ${x * S}`, fill: 'none', stroke, 'stroke-width': 0.55, 'stroke-dasharray': '2,1.5' }, g);
+        } else {
+          const hingeY = swingX > 0 ? x1 * S : x2 * S;
+          const latchY = swingX > 0 ? x2 * S : x1 * S;
+          el('line', { x1: z * S, y1: hingeY, x2: z * S + swingZ * w, y2: hingeY, stroke, 'stroke-width': 1.1 }, g);
+          const sweep = (swingZ * swingX > 0) ? 1 : 0;
+          el('path', { d: `M ${z * S + swingZ * w} ${hingeY} A ${w} ${w} 0 0 ${sweep} ${z * S} ${latchY}`, fill: 'none', stroke, 'stroke-width': 0.55, 'stroke-dasharray': '2,1.5' }, g);
+        }
+      } else {
+        const z1 = z - widthM / 2, z2 = z + widthM / 2;
+        el('rect', { x: z1 * S, y: x * S - 2.2, width: w, height: 4.4, fill: '#FFFFFF' }, g);
+        if (isDouble) {
+          const r = w / 2;
+          el('line', { x1: z1 * S, y1: x * S, x2: z1 * S, y2: x * S + swingX * r, stroke, 'stroke-width': 1.1 }, g);
+          el('path', { d: `M ${z1 * S} ${x * S + swingX * r} A ${r} ${r} 0 0 ${swingX > 0 ? 0 : 1} ${z * S} ${x * S}`, fill: 'none', stroke, 'stroke-width': 0.55, 'stroke-dasharray': '2,1.5' }, g);
+          el('line', { x1: z2 * S, y1: x * S, x2: z2 * S, y2: x * S + swingX * r, stroke, 'stroke-width': 1.1 }, g);
+          el('path', { d: `M ${z2 * S} ${x * S + swingX * r} A ${r} ${r} 0 0 ${swingX > 0 ? 1 : 0} ${z * S} ${x * S}`, fill: 'none', stroke, 'stroke-width': 0.55, 'stroke-dasharray': '2,1.5' }, g);
+        } else {
+          const hingeX = swingZ > 0 ? z1 * S : z2 * S;
+          const latchX = swingZ > 0 ? z2 * S : z1 * S;
+          el('line', { x1: hingeX, y1: x * S, x2: hingeX, y2: x * S + swingX * w, stroke, 'stroke-width': 1.1 }, g);
+          const sweep = (swingZ * swingX > 0) ? 0 : 1;
+          el('path', { d: `M ${hingeX} ${x * S + swingX * w} A ${w} ${w} 0 0 ${sweep} ${latchX} ${x * S}`, fill: 'none', stroke, 'stroke-width': 0.55, 'stroke-dasharray': '2,1.5' }, g);
+        }
+      }
+    }
+
+    function drawSlidingGlassDoor(g, z, x1, x2) {
+      // 2.40m automatic sliding glass door along a vertical wall (at z)
+      el('rect', { x: z * S - 2, y: x1 * S, width: 4, height: (x2 - x1) * S, fill: '#E6F2FA' }, g);
+      const xm = (x1 + x2) / 2;
+      lineM(g, z - 0.08, x1, z - 0.08, xm + 0.1, { stroke: '#2F5D8C', 'stroke-width': 1.4 });
+      lineM(g, z + 0.08, xm - 0.1, z + 0.08, x2, { stroke: '#2F5D8C', 'stroke-width': 1.4 });
+    }
+
+    function drawStairFlight(g, z1, x1, z2, x2, dir = 'up') {
+      // Two-flight fire stair with 1.20m landing, 0.20m center well, 0.30m treads & UP/DN arrow
+      const xm = (x1 + x2) / 2;
+      const zLand = z2 - 1.20;
+      // Landing (1.20m deep)
+      rectM(g, zLand, x1, z2, x2, { fill: '#F6F6F4', stroke: '#2F5D8C', 'stroke-width': 0.7 });
+      // Center stair well gap (0.20m)
+      rectM(g, z1, xm - 0.10, zLand, xm + 0.10, { fill: '#FFFFFF', stroke: '#2F5D8C', 'stroke-width': 0.6 });
+      // 0.30m treads on both flights
+      for (let tz = z1 + 0.30; tz <= zLand - 0.05; tz += 0.30) {
+        lineM(g, tz, x1, tz, xm - 0.10, { stroke: '#2F5D8C', 'stroke-width': 0.45, opacity: 0.7 });
+        lineM(g, tz, xm + 0.10, tz, x2, { stroke: '#2F5D8C', 'stroke-width': 0.45, opacity: 0.7 });
+      }
+      // UP/DN directional arrows
+      const f1x = (x1 + xm - 0.10) / 2, f2x = (xm + 0.10 + x2) / 2;
+      lineM(g, z1 + 0.35, f1x, zLand - 0.25, f1x, { stroke: '#2F5D8C', 'stroke-width': 0.9, 'marker-end': 'url(#arrow-blue)' });
+      lineM(g, zLand - 0.25, f2x, z1 + 0.35, f2x, { stroke: '#2F5D8C', 'stroke-width': 0.9, 'marker-end': 'url(#arrow-blue)' });
+      textM(g, zLand + 0.60, xm, dir === 'up' ? 'UP / DN' : 'DN / UP', { 'font-size': 5.6, 'font-weight': 800, fill: '#2F5D8C', 'font-family': 'JetBrains Mono, monospace' });
+    }
+
+    function drawStairFlightH(g, z1, x1, z2, x2, landSide = 'west') {
+      // Horizontal-run two-flight fire stair (flights along X, 0.20m center well in Z, 1.20m landing, 0.30m treads)
+      const zm = (z1 + z2) / 2;
+      const xLand1 = landSide === 'west' ? x1 : x2 - 1.20;
+      const xLand2 = landSide === 'west' ? x1 + 1.20 : x2;
+      const xRun1 = landSide === 'west' ? xLand2 : x1;
+      const xRun2 = landSide === 'west' ? x2 : xLand1;
+      // Landing (1.20m)
+      rectM(g, z1, xLand1, z2, xLand2, { fill: '#F6F6F4', stroke: '#2F5D8C', 'stroke-width': 0.7 });
+      // Center stair well gap (0.20m)
+      rectM(g, zm - 0.10, xRun1, zm + 0.10, xRun2, { fill: '#FFFFFF', stroke: '#2F5D8C', 'stroke-width': 0.6 });
+      // 0.30m treads on both flights
+      for (let tx = xRun1 + 0.30; tx <= xRun2 - 0.05; tx += 0.30) {
+        lineM(g, z1, tx, zm - 0.10, tx, { stroke: '#2F5D8C', 'stroke-width': 0.45, opacity: 0.7 });
+        lineM(g, zm + 0.10, tx, z2, tx, { stroke: '#2F5D8C', 'stroke-width': 0.45, opacity: 0.7 });
+      }
+      // UP/DN directional arrows
+      const f1z = (z1 + zm - 0.10) / 2, f2z = (zm + 0.10 + z2) / 2;
+      lineM(g, f1z, xRun1 + 0.25, f1z, xRun2 - 0.25, { stroke: '#2F5D8C', 'stroke-width': 0.9, 'marker-end': 'url(#arrow-blue)' });
+      lineM(g, f2z, xRun2 - 0.25, f2z, xRun1 + 0.25, { stroke: '#2F5D8C', 'stroke-width': 0.9, 'marker-end': 'url(#arrow-blue)' });
+      textM(g, zm, (xLand1 + xLand2) / 2, 'UP', { 'font-size': 5.4, 'font-weight': 800, fill: '#2F5D8C', 'font-family': 'JetBrains Mono, monospace' });
+    }
+
+    function drawElevatorShaft(g, z1, x1, z2, x2, stroke = '#2F5D8C', doorSide = 'east') {
+      rectM(g, z1, x1, z2, x2, { fill: '#FFFFFF', stroke, 'stroke-width': 0.9 });
+      lineM(g, z1 + 0.15, x1 + 0.15, z2 - 0.15, x2 - 0.15, { stroke, 'stroke-width': 0.5, opacity: 0.6 });
+      lineM(g, z2 - 0.15, x1 + 0.15, z1 + 0.15, x2 - 0.15, { stroke, 'stroke-width': 0.5, opacity: 0.6 });
+      // Sliding elevator door indicator
+      const zm = (z1 + z2) / 2;
+      const xm = (x1 + x2) / 2;
+      if (doorSide === 'east' || doorSide === 'west') {
+        const dx = doorSide === 'east' ? x2 : x1;
+        lineM(g, zm - 0.55, dx, zm + 0.55, dx, { stroke: '#C81D25', 'stroke-width': 1.8 });
+      } else {
+        const dz = doorSide === 'north' ? z2 : z1;
+        lineM(g, dz, xm - 0.50, dz, xm + 0.50, { stroke: '#C81D25', 'stroke-width': 1.8 });
+      }
+    }
+
+    function drawDetailedCores(gStruct, gWalls, floor) {
+      const isM1 = floor === 'm1';
+
+      // --- CORE 1 (South: Z = 15.79..23.56, X = -12.33..-6.48 — flush on West retaining wall -12.33 & Axis B -6.48) ---
+      const c1z1 = 15.79, c1z2 = 23.56, c1x1 = -12.33, c1x2 = -6.48;
+      rectM(gStruct, c1z1, c1x1, c1z2, c1x2, { fill: 'rgba(47,93,140,0.10)', stroke: '#2F5D8C', 'stroke-width': 2.5 });
+      // 2 Symmetric Elevators (2.20 x 2.20m each, sliding doors ONLY opening East to internal Core 1 lobby)
+      drawElevatorShaft(gStruct, 16.00, -12.13, 18.20, -9.93, '#2F5D8C', 'east');
+      drawElevatorShaft(gStruct, 18.40, -12.13, 20.60, -9.93, '#2F5D8C', 'east');
+      // MEP Vertical Shaft (0.80 x 1.20 m)
+      rectM(gStruct, 16.00, -7.68, 17.20, -6.68, { fill: '#EAEAE6', stroke: '#0B0B0B', 'stroke-width': 0.8 });
+      textM(gStruct, 16.60, -7.18, 'MEP', { 'font-size': 5.0, 'font-weight': 800, fill: '#0B0B0B', 'font-family': 'JetBrains Mono, monospace' });
+      // 2-Flight Fire Stair (2.56m wide x 3.45m long running along X, opening East into internal vestibule)
+      drawStairFlightH(gStruct, 20.80, -12.13, 23.36, -8.68, 'west');
+      // Internal Smokeproof Vestibule (2.00 x 2.00 m INSIDE Core 1, flush with Axis 2 = 23.56 & Axis B = -6.48)
+      rectM(gStruct, 21.56, -8.48, 23.56, -6.48, { fill: '#FFFFFF', stroke: '#2F5D8C', 'stroke-width': 1.0, 'stroke-dasharray': '2,1.5' });
+      textM(gStruct, 22.56, -7.48, 'دودبند ۱', { 'font-size': 5.8, 'font-weight': 800, fill: '#2F5D8C' });
+      if (gWalls) {
+        // Sequential fire doors: Stair -> Vestibule (at X=-8.48) and Vestibule -> North Corridor (at Z=23.56)
+        drawDoor(gWalls, 22.56, -8.48, 1.10, 'H', 1, 1, false, true);
+        drawDoor(gWalls, 23.56, -7.48, 1.10, 'V', 1, 1, false, true);
+      }
+      textM(gStruct, 19.60, -8.20, 'هسته ۱', { 'font-size': 7.5, 'font-weight': 900, fill: '#0B0B0B' });
+
+      // --- CORE 2 (Bypass: Z = 32.18..39.54, X = +8.60..+12.33 — flush on East retaining wall +12.33 & Corridor +8.60) ---
+      const c2z1 = 32.18, c2z2 = 39.54, c2x1 = 8.60, c2x2 = 12.33;
+      rectM(gStruct, c2z1, c2x1, c2z2, c2x2, { fill: 'rgba(47,93,140,0.10)', stroke: '#2F5D8C', 'stroke-width': 2.5 });
+      // 1 Large Freight/Service Elevator (2.00 x 2.40 m exact — SLIDING DOOR ONLY on X=8.60, NO hinged door)
+      drawElevatorShaft(gStruct, 32.38, 8.60, 34.38, 11.00, '#2F5D8C', 'west');
+      textM(gStruct, 33.38, 9.80, 'باری', { 'font-size': 6.2, 'font-weight': 800, fill: '#2F5D8C' });
+      // Internal Smokeproof Vestibule (1.50 x 2.00 m INSIDE Core 2 — ZERO protrusion into 1.80m corridor)
+      rectM(gStruct, 34.58, 8.60, 36.58, 10.10, { fill: '#FFFFFF', stroke: '#2F5D8C', 'stroke-width': 1.0, 'stroke-dasharray': '2,1.5' });
+      textM(gStruct, 35.58, 9.35, 'دودبند ۲', { 'font-size': 5.8, 'font-weight': 800, fill: '#2F5D8C' });
+      // 2-Flight Fire Stair (2.76m wide x 3.33m long running along X, opening South to internal vestibule)
+      drawStairFlightH(gStruct, 36.58, 8.80, 39.34, 12.13, 'east');
+      if (gWalls) {
+        drawDoor(gWalls, 36.58, 9.35, 1.10, 'V', -1, -1, false, true);
+        drawDoor(gWalls, 35.58, 8.60, 1.10, 'H', -1, -1, false, true);
+      }
+      textM(gStruct, 35.58, 11.20, 'هسته ۲', { 'font-size': 7.5, 'font-weight': 900, fill: '#0B0B0B' });
+
+      // --- CORE 3 (North Staff: Z = 78.38..85.74, X = +8.25..+12.33 — flush on East retaining wall +12.33) ---
+      const c3z1 = 78.38, c3z2 = 85.74, c3x1 = 8.25, c3x2 = 12.33;
+      rectM(gStruct, c3z1, c3x1, c3z2, c3x2, { fill: 'rgba(47,93,140,0.10)', stroke: '#2F5D8C', 'stroke-width': 2.5 });
+      // 2 Staff Elevators (1.70 x 2.20 m each, sliding doors ONLY opening North to 1.20m internal lobby)
+      drawElevatorShaft(gStruct, 78.58, 8.45, 80.78, 10.15, '#2F5D8C', 'north');
+      drawElevatorShaft(gStruct, 78.58, 10.35, 80.78, 12.13, '#2F5D8C', 'north');
+      // 2-Flight Fire Stair on East (2.48m wide x 4.56m long)
+      drawStairFlight(gStruct, 80.98, 9.65, 85.54, 12.13, 'up');
+      if (isM1) {
+        // Level -1: Solid 2-hr Fire Wall at X = +7.60 isolating Staff Core 3 from VIP, with 1-way Panic Bar Exit
+        drawWall(gWalls || gStruct, 77.96, 7.60, 86.16, 7.60, 'fire');
+        if (gWalls) drawDoor(gWalls, 82.96, 7.60, 1.10, 'H', 1, -1, false, true);
+        textM(gStruct, 82.06, 6.75, 'دیوار حریق ۲ ساعته + خروج اضطراری', { 'font-size': 6.4, 'font-weight': 800, fill: '#C81D25' });
+      } else {
+        // Levels -2 to -5: Flush Internal Smokeproof Vestibule (no protrusion into aisle)
+        rectM(gStruct, 80.98, 8.25, 82.98, 9.65, { fill: '#FFFFFF', stroke: '#2F5D8C', 'stroke-width': 1.0, 'stroke-dasharray': '2,1.5' });
+        textM(gStruct, 81.98, 8.95, 'دودبند ۳', { 'font-size': 5.6, 'font-weight': 800, fill: '#2F5D8C' });
+        if (gWalls) {
+          drawDoor(gWalls, 81.98, 9.65, 1.10, 'H', 1, -1, false, true);
+          drawDoor(gWalls, 81.98, 8.25, 1.10, 'H', 1, -1, false, true);
+        }
+      }
+      textM(gStruct, 83.20, 10.90, 'هسته ۳', { 'font-size': 7.5, 'font-weight': 900, fill: '#0B0B0B' });
+
+      // --- CORE 4 (VIP: 2.50 x 6.20 m, Z = 78.96..85.16, X = -6.05..-3.55) ---
+      const c4z1 = 78.96, c4z2 = 85.16, c4x1 = -6.05, c4x2 = -3.55;
+      if (isM1) {
+        rectM(gStruct, c4z1, c4x1, c4z2, c4x2, { fill: 'rgba(200,29,37,0.12)', stroke: '#C81D25', 'stroke-width': 2.6 });
+        drawElevatorShaft(gStruct, 79.26, -5.80, 81.86, -3.75, '#C81D25', 'east');
+        drawElevatorShaft(gStruct, 82.26, -5.80, 84.86, -3.75, '#C81D25', 'east');
+        textM(gStruct, 82.06, -4.80, 'هسته ۴ VIP', { 'font-size': 7.2, 'font-weight': 900, fill: '#9E1219' });
+      } else {
+        // Levels -2 to -5: Completely closed continuous shear wall box (no doors)
+        rectM(gStruct, c4z1, c4x1, c4z2, c4x2, { fill: 'rgba(200,29,37,0.22)', stroke: '#C81D25', 'stroke-width': 2.8 });
+        lineM(gStruct, c4z1 + 0.3, c4x1 + 0.3, c4z2 - 0.3, c4x2 - 0.3, { stroke: '#C81D25', 'stroke-width': 0.8 });
+        lineM(gStruct, c4z2 - 0.3, c4x1 + 0.3, c4z1 + 0.3, c4x2 - 0.3, { stroke: '#C81D25', 'stroke-width': 0.8 });
+        textM(gStruct, 82.06, -4.80, 'هسته ۴ (بسته)', { 'font-size': 7.0, 'font-weight': 900, fill: '#9E1219' });
+      }
+    }
+
+    function renderPlan() {
+      svg.innerHTML = '';
+
+      // Markers & Patterns
+      const defs = el('defs', {}, svg);
+      function addArrow(id, color) {
+        const m = el('marker', { id, viewBox: '0 0 10 10', refX: 8, refY: 5, markerWidth: 6, markerHeight: 6, orient: 'auto' }, defs);
+        el('path', { d: 'M 0 1 L 10 5 L 0 9 z', fill: color }, m);
+      }
+      addArrow('arrow-bronze', '#8B633F');
+      addArrow('arrow-dark', '#0B0B0B');
+      addArrow('arrow-crimson', '#C81D25');
+      addArrow('arrow-blue', '#2F5D8C');
+
+      // Concrete Hatch Pattern for 35cm Perimeter Retaining Wall
+      const pConc = el('pattern', { id: 'concrete-hatch', width: 8, height: 8, patternUnits: 'userSpaceOnUse', patternTransform: 'rotate(45)' }, defs);
+      el('rect', { width: 8, height: 8, fill: '#EAEAE6' }, pConc);
+      el('line', { x1: 0, y1: 0, x2: 0, y2: 8, stroke: '#0B0B0B', 'stroke-width': 1.1 }, pConc);
+      el('circle', { cx: 4, cy: 4, r: 0.7, fill: '#0B0B0B' }, pConc);
+
+      const root = el('g', { id: 'plan-root' }, svg);
+      if (state.vertical) {
+        // Rotate -90 deg so North (Z=96.36) is UP, South (Z=0) is DOWN, West (X=-12.68) is LEFT, East (X=+12.68) is RIGHT
+        root.setAttribute('transform', 'rotate(-90 481.8 0)');
+      }
+
+      // 0. Site Boundary & Streets (always visible)
+      const gBase = el('g', {}, root);
+      // Streets
+      rectM(gBase, -12, -18, 0, 18, { fill: '#EAEAE6', stroke: 'none' });
+      rectM(gBase, 96.36, -18, 108, 18, { fill: '#EAEAE6', stroke: 'none' });
+      textM(gBase, -7.8, 0, 'خیابان ظفر (جنوب)', { 'font-size': 10, 'font-weight': 800, fill: '#555', transform: `rotate(-90 ${-7.8 * S} 0)` });
+      textM(gBase, 104.2, 0, 'خیابان ناصری (شمال — ورودی رمپ)', { 'font-size': 10, 'font-weight': 800, fill: '#555', transform: `rotate(-90 ${104.2 * S} 0)` });
+
+      // Full Site Footprint (26.36 x 96.36m)
+      rectM(gBase, 0, -13.18, 96.36, 13.18, {
+        fill: '#FAF9F5', stroke: '#0B0B0B', 'stroke-width': 1.2, 'stroke-dasharray': '5,3'
+      });
+      // Underground Rigid Retaining Box (35cm concrete retaining wall with hatch: Z = 14.95..95.05, X = -12.68..+12.68)
+      rectM(gBase, 14.95, -12.68, 95.05, 12.68, {
+        fill: 'url(#concrete-hatch)', stroke: '#0B0B0B', 'stroke-width': 1.5
+      });
+      rectM(gBase, 15.30, -12.33, 94.70, 12.33, {
+        fill: '#FFFFFF', stroke: '#0B0B0B', 'stroke-width': 1.2
+      });
+      // Zafar Plaza Unexcavated Strip label (clean vertical text clear of dim lines)
+      textM(gBase, 2.2, 0, 'پلازای ظفر (۱۵٫۳۶ م — بدون زیرزمین)', {
+        'font-size': 8.5, 'font-weight': 700, fill: '#888', transform: `rotate(-90 ${2.2 * S} 0)`
+      });
+
+      // Layer Groups
+      const gZones = el('g', { style: state.layers.zones ? '' : 'display:none' }, root);
+      const gFurn = el('g', { style: state.layers.furn ? '' : 'display:none' }, root);
+      const gFlow = el('g', { style: state.layers.flow ? '' : 'display:none' }, root);
+      const gParking = el('g', { style: state.layers.parking ? '' : 'display:none' }, root);
+      const gStruct = el('g', { style: state.layers.struct ? '' : 'display:none' }, root);
+      const gWalls = el('g', { style: state.layers.walls ? '' : 'display:none' }, root);
+      const gAxes = el('g', { style: state.layers.axes ? '' : 'display:none' }, root);
+      const gDims = el('g', { style: state.layers.dims ? '' : 'display:none' }, root);
+
+      // FLOOR-SPECIFIC CONTENT
+      if (state.floor === 'm1') {
+        // --- LEVEL -1: VIP, SUNKEN COURT & MAIN MEP ---
+        // 1. Zones
+        // VIP Zone (North)
+        rectM(gZones, 60.06, -6.48, 94.36, 12.68, { fill: 'rgba(200,29,37,0.04)', stroke: '#C81D25', 'stroke-width': 1, 'stroke-dasharray': '4,3' });
+        // VIP Lounge (Z = 69.76..86.16, X = -3.55..+4.50)
+        rectM(gZones, 69.76, -3.55, 86.16, 4.50, { fill: 'rgba(200,29,37,0.08)', stroke: 'none' });
+        textM(gZones, 78.5, -1.6, 'لابی و لانژ اختصاصی VIP', { 'font-size': 10.0, 'font-weight': 800, fill: '#9E1219' });
+        textM(gZones, 78.5, -0.2, 'مسیر پیاده تشریفاتی به هسته ۴', { 'font-size': 7.2, 'font-weight': 600, fill: '#9E1219' });
+        // VIP Lobby Walls + 2.40m Sliding Glass Door at Z = 69.76
+        drawWall(gWalls, 69.76, -3.55, 69.76, 4.50, 'part');
+        drawWall(gWalls, 69.76, 4.50, 86.16, 4.50, 'part');
+        drawWall(gWalls, 86.16, -3.55, 86.16, 4.50, 'part');
+        drawSlidingGlassDoor(gWalls, 69.76, -1.20, 1.20);
+
+        // VIP Lobby Architectural Furniture (1:1 scale in gFurn)
+        // Reception / Card-reader desk
+        rectM(gFurn, 71.40, -1.80, 72.30, 1.20, { fill: '#FFFFFF', stroke: '#9E1219', 'stroke-width': 1 });
+        textM(gFurn, 71.85, -0.30, 'پذیرش / کارت‌خوان', { 'font-size': 5.8, 'font-weight': 700, fill: '#9E1219' });
+        // Lounge Seating (L-sofa + 2 armchairs + coffee table)
+        rectM(gFurn, 74.60, 0.40, 78.60, 1.35, { fill: '#EAE5DA', stroke: '#4A4A4A', 'stroke-width': 0.7 });
+        rectM(gFurn, 74.60, 1.35, 75.55, 2.35, { fill: '#EAE5DA', stroke: '#4A4A4A', 'stroke-width': 0.7 });
+        rectM(gFurn, 76.10, 1.65, 77.60, 2.30, { fill: '#FFFFFF', stroke: '#8B633F', 'stroke-width': 0.7 });
+        // Hidden Pantry (Z = 70.0..73.5, X = 2.6..4.4)
+        rectM(gFurn, 70.00, 2.60, 73.50, 4.40, { fill: '#F6F6F4', stroke: '#4A4A4A', 'stroke-width': 0.8 });
+        rectM(gFurn, 70.20, 3.70, 73.30, 4.35, { fill: '#FFFFFF', stroke: '#4A4A4A', 'stroke-width': 0.6 });
+        textM(gFurn, 71.75, 3.15, 'پنتری', { 'font-size': 6.0, 'font-weight': 700, fill: '#4A4A4A' });
+        // 2 VIP Restroom Stalls + Vanity (Z = 73.5..78.0, X = 2.6..4.4)
+        rectM(gFurn, 73.50, 2.60, 78.00, 4.40, { fill: '#F6F6F4', stroke: '#4A4A4A', 'stroke-width': 0.8 });
+        lineM(gFurn, 75.75, 2.60, 75.75, 4.40, { stroke: '#4A4A4A', 'stroke-width': 0.6 });
+        el('ellipse', { cx: 74.60 * S, cy: 3.90 * S, rx: 3.2, ry: 2.2, fill: '#FFFFFF', stroke: '#4A4A4A', 'stroke-width': 0.6 }, gFurn);
+        el('ellipse', { cx: 76.85 * S, cy: 3.90 * S, rx: 3.2, ry: 2.2, fill: '#FFFFFF', stroke: '#4A4A4A', 'stroke-width': 0.6 }, gFurn);
+        textM(gFurn, 75.75, 3.10, 'WC VIP', { 'font-size': 5.6, 'font-weight': 700, fill: '#4A4A4A', 'font-family': 'JetBrains Mono, monospace' });
+
+        // VIP Drop-off Portico
+        rectM(gZones, 60.30, -6.00, 69.50, 7.00, { fill: 'rgba(200,29,37,0.06)', stroke: 'none' });
+        textM(gZones, 65.0, -2.6, 'پرتیکو پیاده‌شدن VIP', { 'font-size': 8.2, 'font-weight': 800, fill: '#C81D25' });
+        textM(gZones, 65.0, -1.1, 'رو به گودال باغچه', { 'font-size': 7.2, 'font-weight': 600, fill: '#C81D25' });
+
+        // Sunken Court (12m x 10m: Z = 49.66..60.06, X = -6.0..+6.0)
+        rectM(gZones, 49.66, -6.00, 60.06, 6.00, { fill: 'rgba(45,106,79,0.12)', stroke: '#2D6A4F', 'stroke-width': 2 });
+        // Reflecting water basin along North edge (privacy buffer in front of VIP glass)
+        rectM(gZones, 54.4, -3.0, 59.4, 3.2, { fill: 'rgba(47,93,140,0.22)', stroke: '#2F5D8C', 'stroke-width': 1 });
+        textM(gZones, 56.9, -0.3, 'حوضچه آب (حریم بصری VIP)', { 'font-size': 7.0, 'font-weight': 700, fill: '#1F4366' });
+        // Water level ripples & elevation tag in gFurn
+        lineM(gFurn, 55.2, -2.0, 55.2, 2.2, { stroke: '#2F5D8C', 'stroke-width': 0.5, 'stroke-dasharray': '4,2' });
+        lineM(gFurn, 58.5, -2.2, 58.5, 2.4, { stroke: '#2F5D8C', 'stroke-width': 0.5, 'stroke-dasharray': '4,2' });
+        textM(gFurn, 56.9, 1.3, 'تراز آب -۴٫۲۰ م', { 'font-size': 6.0, 'font-weight': 700, fill: '#1F4366' });
+        // North Glass Curtain Wall + Mullions every 1.20m
+        lineM(gZones, 60.06, -6.0, 60.06, 6.0, { stroke: '#2F5D8C', 'stroke-width': 2.8 });
+        for (let mx = -4.8; mx <= 4.8; mx += 1.2) {
+          rectM(gFurn, 59.94, mx - 0.06, 60.18, mx + 0.06, { fill: '#0B0B0B', stroke: 'none' });
+        }
+        // Amphitheater steps on East edge + UP arrow
+        for (let st = 0; st < 6; st++) {
+          rectM(gZones, 50.2 + st * 1.4, 3.6, 51.6 + st * 1.4, 5.8, { fill: '#EAE5DA', stroke: '#8B633F', 'stroke-width': 0.6 });
+        }
+        lineM(gFurn, 50.6, 4.7, 58.0, 4.7, { stroke: '#8B633F', 'stroke-width': 1.2, 'marker-end': 'url(#arrow-bronze)' });
+        textM(gFurn, 54.4, 5.2, 'UP', { 'font-size': 6.2, 'font-weight': 800, fill: '#6B492C', 'font-family': 'JetBrains Mono, monospace' });
+        // Planter boxes & Tree canopies on West/South edge of Sunken Court
+        rectM(gFurn, 50.0, -5.7, 59.6, -4.5, { fill: 'rgba(45,106,79,0.18)', stroke: '#2D6A4F', 'stroke-width': 0.8 });
+        [51.5, 55.0, 58.2].forEach(tz => {
+          el('circle', { cx: tz * S, cy: -5.1 * S, r: 9.5, fill: 'rgba(45,106,79,0.22)', stroke: '#2D6A4F', 'stroke-width': 0.9, 'stroke-dasharray': '2,1.5' }, gFurn);
+          el('circle', { cx: tz * S, cy: -5.1 * S, r: 1.8, fill: '#2D6A4F' }, gFurn);
+        });
+        textM(gZones, 51.8, -2.5, 'گودال باغچه', { 'font-size': 9.5, 'font-weight': 800, fill: '#1D4D38' });
+        textM(gZones, 51.8, -1.0, '۱۲ × ۱۰ متر (روباز)', { 'font-size': 7.5, 'font-weight': 600, fill: '#1D4D38' });
+
+        // South MEP & Services Zone (Z = 15.36..49.66) — All walls snapped to Axis B (-6.48), Axes 1/2/3/4/4a & Retaining Wall (+12.33)
+        // Longitudinal 1.80m Service Corridor (X = 6.80..8.60) + Transverse Branch (Z = 23.56..25.36) to Core 1 Vestibule
+        rectM(gZones, 15.36, 6.80, 49.66, 8.60, { fill: 'rgba(139,99,63,0.08)', stroke: 'none' });
+        rectM(gZones, 23.56, -8.48, 25.36, 6.80, { fill: 'rgba(139,99,63,0.08)', stroke: 'none' });
+        textM(gZones, 35.0, 7.70, 'راهروی خدمات (۱٫۸۰ م)', { 'font-size': 6.6, 'font-weight': 800, fill: '#6B492C', transform: `rotate(-90 ${35.0 * S} ${7.70 * S})` });
+
+        // 1. Electrical Substation (Snapped: Z = 15.36..23.56, X = -6.48..+0.80)
+        rectM(gZones, 15.36, -6.48, 23.56, 0.80, { fill: 'rgba(139,99,63,0.10)', stroke: 'none' });
+        textM(gZones, 19.4, -2.8, 'پست برق و ترانس', { 'font-size': 8.2, 'font-weight': 800, fill: '#6B492C' });
+        // 2. Diesel Generator Room (Snapped: Z = 15.36..23.56, X = +0.80..+6.80)
+        rectM(gZones, 15.36, 0.80, 23.56, 6.80, { fill: 'rgba(200,29,37,0.05)', stroke: 'none' });
+        textM(gZones, 19.4, 3.8, 'اتاق دیزل ژنراتور', { 'font-size': 8.2, 'font-weight': 800, fill: '#9E1219' });
+
+        // 3. Central Mechanical Room (Snapped to Axis B -6.48 & Axis 4a 49.66: Z = 25.36..49.66, X = -6.48..+6.80)
+        rectM(gZones, 25.36, -6.48, 49.66, 6.80, { fill: 'rgba(11,11,11,0.035)', stroke: 'none' });
+        textM(gZones, 33.0, -4.4, 'موتورخانه مرکزی (ارتفاع ۴٫۲۰ م)', { 'font-size': 9.2, 'font-weight': 800, fill: '#222' });
+
+        // 4. BMS & Security Room (Shared Core 2 South wall at Z=32.18, zero gap: Z = 23.56..32.18, X = +8.60..+12.33)
+        rectM(gZones, 23.56, 8.60, 32.18, 12.33, { fill: 'rgba(11,11,11,0.03)', stroke: 'none' });
+        textM(gZones, 27.87, 10.45, 'اتاق BMS و حراست', { 'font-size': 7.5, 'font-weight': 700, fill: '#333' });
+
+        // 5. Storage & Loading Dock (Shared Core 2 North wall at Z=39.54, snapped to Axis 4a 49.66: Z = 39.54..49.66, X = +8.60..+12.33)
+        rectM(gZones, 39.54, 8.60, 49.66, 12.33, { fill: 'rgba(11,11,11,0.03)', stroke: 'none' });
+        textM(gZones, 44.60, 10.45, 'انبار و بارانداز خدمات', { 'font-size': 7.5, 'font-weight': 700, fill: '#333' });
+
+        // 2-hr Fire Walls (20cm) snapped to Axis B (-6.48), Axis 1 (15.36), Axis 2 (23.56), Axis 4a (49.66)
+        drawWall(gWalls, 15.36, -6.48, 23.56, -6.48, 'fire');
+        drawWall(gWalls, 23.56, -6.48, 23.56, 6.80, 'fire');
+        drawWall(gWalls, 15.36, 0.80, 23.56, 0.80, 'fire'); // Fire separation: Substation vs Diesel
+        drawWall(gWalls, 15.36, 6.80, 23.56, 6.80, 'fire');
+        drawWall(gWalls, 25.36, -6.48, 25.36, 6.80, 'fire');
+        drawWall(gWalls, 25.36, -6.48, 49.66, -6.48, 'fire');
+        drawWall(gWalls, 49.66, -6.48, 49.66, 6.80, 'fire');
+        drawWall(gWalls, 25.36, 6.80, 49.66, 6.80, 'fire');
+        // Partitions (12cm) for BMS & Loading Dock sharing Core 2 walls (zero gap)
+        drawWall(gWalls, 23.56, 8.60, 32.18, 8.60, 'part');
+        drawWall(gWalls, 23.56, 8.60, 23.56, 12.33, 'part');
+        drawWall(gWalls, 39.54, 8.60, 49.66, 8.60, 'part');
+        drawWall(gWalls, 49.66, 8.60, 49.66, 12.33, 'part');
+
+        // Independent Doors Staggered in Corridor (ZERO swing collision with Core 2 at Z=35.58)
+        drawDoor(gWalls, 23.56, -2.80, 2.20, 'V', 1, 1, true, true);   // Substation 2.20m double fire door -> transverse corridor
+        drawDoor(gWalls, 19.40, 6.80, 2.20, 'H', 1, 1, true, true);    // Diesel Generator 2.20m double fire door -> corridor
+        drawDoor(gWalls, 28.50, 6.80, 2.20, 'H', 1, 1, true, true);    // Central MEP 2.20m double fire door (Bay 2-3, clear of Core 2)
+        drawDoor(gWalls, 25.50, 8.60, 1.10, 'H', -1, -1, false, true); // BMS/Security 1.10m fire door (staggered from MEP)
+        drawDoor(gWalls, 44.60, 8.60, 2.20, 'H', -1, -1, true, false); // Loading Dock 2.20m double door (Bay 4-4a)
+
+        // South MEP Equipment Layout (1:1 scale in gFurn)
+        // Transformer (Z=17.5..20.5, X=-4.2..-1.0) & Diesel Generator (Z=17.2..21.2, X=2.0..5.4)
+        rectM(gFurn, 17.50, -4.20, 20.50, -1.00, { fill: '#EAEAE6', stroke: '#6B492C', 'stroke-width': 1 });
+        textM(gFurn, 19.00, -2.60, 'TR (HV)', { 'font-size': 5.8, 'font-weight': 800, fill: '#6B492C', 'font-family': 'JetBrains Mono, monospace' });
+        rectM(gFurn, 17.20, 2.00, 21.20, 5.40, { fill: '#EAEAE6', stroke: '#9E1219', 'stroke-width': 1 });
+        textM(gFurn, 19.20, 3.70, 'DG-01', { 'font-size': 5.8, 'font-weight': 800, fill: '#9E1219', 'font-family': 'JetBrains Mono, monospace' });
+        // 2 Chillers (Z=27.0..32.0) + 2 AHUs (Z=35.0..40.5) + Collector & Pumps on concrete pad (Z=42.5..47.5)
+        rectM(gFurn, 27.00, -4.40, 32.00, -2.50, { fill: '#E6F2FA', stroke: '#2F5D8C', 'stroke-width': 0.9 });
+        textM(gFurn, 29.50, -3.45, 'CH-01', { 'font-size': 6.0, 'font-weight': 800, fill: '#1F4366', 'font-family': 'JetBrains Mono, monospace' });
+        rectM(gFurn, 27.00, -1.50, 32.00, 0.40, { fill: '#E6F2FA', stroke: '#2F5D8C', 'stroke-width': 0.9 });
+        textM(gFurn, 29.50, -0.55, 'CH-02', { 'font-size': 6.0, 'font-weight': 800, fill: '#1F4366', 'font-family': 'JetBrains Mono, monospace' });
+        rectM(gFurn, 35.00, -4.40, 40.50, -2.40, { fill: '#F6F6F4', stroke: '#4A4A4A', 'stroke-width': 0.9 });
+        textM(gFurn, 37.75, -3.40, 'AHU-01', { 'font-size': 6.0, 'font-weight': 800, fill: '#222', 'font-family': 'JetBrains Mono, monospace' });
+        rectM(gFurn, 35.00, -1.40, 40.50, 0.60, { fill: '#F6F6F4', stroke: '#4A4A4A', 'stroke-width': 0.9 });
+        textM(gFurn, 37.75, -0.40, 'AHU-02', { 'font-size': 6.0, 'font-weight': 800, fill: '#222', 'font-family': 'JetBrains Mono, monospace' });
+        rectM(gFurn, 42.50, -4.20, 47.50, 4.20, { fill: 'rgba(11,11,11,0.04)', stroke: '#4A4A4A', 'stroke-width': 0.8, 'stroke-dasharray': '3,2' });
+        textM(gFurn, 45.00, 0.00, 'سکوی بتنی کلکتور و پمپ‌ها', { 'font-size': 6.5, 'font-weight': 700, fill: '#333' });
+        [43.8, 45.0, 46.2].forEach(pz => {
+          el('circle', { cx: pz * S, cy: 2.2 * S, r: 4.0, fill: '#FFFFFF', stroke: '#0B0B0B', 'stroke-width': 0.8 }, gFurn);
+        });
+
+        // Security Bifurcation Landing (Z = 60.06..66.36 in Bay A-B)
+        rectM(gZones, 60.06, -12.38, 66.36, -6.78, { fill: 'rgba(200,29,37,0.12)', stroke: '#C81D25', 'stroke-width': 1.1 });
+        textM(gZones, 63.2, -9.58, 'پاگرد دوراهی', { 'font-size': 7.8, 'font-weight': 800, fill: '#C81D25' });
+
+        // Ramps on Level -1
+        drawRamp(gParking, 94.36, 66.36, -12.38, -6.78, 'رمپ ناصری (۰+ به ۱- | ۲۸ م | ۱۵٪)');
+        drawRamp(gParking, 60.06, 38.06, -12.38, -6.78, 'رمپ پیوسته (۱- به ۲- | ۲۲ م | ۱۵٪)');
+
+        // Eastern Strip of Sunken Court (Z = 49.66..60.06, X = +6.20..+12.33, ~65 m²):
+        // South (Z=49.66..53.16): WC & Service Storage (~22 m²) with independent South door
+        rectM(gZones, 49.66, 6.20, 53.16, 12.33, { fill: 'rgba(11,11,11,0.04)', stroke: 'none' });
+        textM(gZones, 51.41, 8.75, 'سرویس و انبار خدمات', { 'font-size': 6.8, 'font-weight': 700, fill: '#333' });
+        textM(gZones, 51.41, 10.15, 'حدود ۲۲ م.م', { 'font-size': 6.2, 'font-weight': 600, fill: '#555' });
+        // North (Z=53.16..59.90): Drivers / VIP Valet Lounge (~43 m²) with direct door at Z=60.06 to Valet Bay
+        rectM(gZones, 53.16, 6.20, 59.90, 12.33, { fill: 'rgba(200,29,37,0.06)', stroke: 'none' });
+        textM(gZones, 56.53, 8.75, 'اتاق رانندگان و واله VIP', { 'font-size': 7.5, 'font-weight': 800, fill: '#9E1219' });
+        textM(gZones, 56.53, 10.25, 'حدود ۴۳ م.م (ورودی مستقیم شمال)', { 'font-size': 6.2, 'font-weight': 600, fill: '#9E1219' });
+        // Partition walls & 1.10m single fire doors for Eastern Strip
+        drawWall(gWalls, 49.66, 6.20, 59.90, 6.20, 'part');
+        drawWall(gWalls, 49.66, 6.20, 49.66, 12.33, 'part');
+        drawWall(gWalls, 53.16, 6.20, 53.16, 12.33, 'part');
+        drawWall(gWalls, 59.90, 6.20, 59.90, 12.33, 'part');
+        drawDoor(gWalls, 49.66, 7.60, 1.10, 'V', -1, 1, false, true); // Service/WC independent door South
+        drawDoor(gWalls, 59.90, 7.80, 1.10, 'V', 1, 1, false, true);  // Drivers/Valet direct door North (Z=60.06)
+
+        // VIP Valet Parking Stalls (12 standard VIP cars: V01-V12, each with >= 5.00-7.00m clear aisle)
+        let vIdx = 1;
+        vIdx = drawStallRow(gParking, 60.50, 69.30, 7.40, 12.38, 3, 'V', vIdx, new Set(), true);
+        vIdx = drawStallRow(gParking, 70.20, 77.52, 7.40, 12.38, 3, 'V', vIdx, new Set(), true);
+        vIdx = drawStallRow(gParking, 86.60, 93.92, 7.40, 12.38, 3, 'V', vIdx, new Set(), true);
+        // North end VIP valet stalls in Bay 7-8 (B-C)
+        vIdx = drawStallRow(gParking, 86.60, 93.92, -6.00, -1.00, 3, 'V', vIdx, new Set(), true);
+
+        // Flow paths on Level -1
+        // VIP Entry -> Drop-off -> Valet
+        el('path', {
+          d: `M ${95 * S} ${-9.58 * S} L ${64.5 * S} ${-9.58 * S} Q ${63 * S} ${-9.58 * S} ${63 * S} ${-7.5 * S} L ${63 * S} ${4.5 * S} Q ${63 * S} ${6.0 * S} ${65.5 * S} ${6.0 * S} L ${89 * S} ${6.0 * S}`,
+          fill: 'none', stroke: '#C81D25', 'stroke-width': 2.2, 'stroke-dasharray': '6,4', 'marker-end': 'url(#arrow-crimson)'
+        }, gFlow);
+        // VIP Ceremonial Pedestrian Path (Portico -> Glass Door -> Reception -> Lounge -> Core 4)
+        el('path', {
+          d: `M ${65.0 * S} ${0.0 * S} L ${71.0 * S} ${0.0 * S} L ${73.8 * S} ${-1.0 * S} L ${78.5 * S} ${-3.0 * S} L ${81.5 * S} ${-3.55 * S}`,
+          fill: 'none', stroke: '#8B633F', 'stroke-width': 1.8, 'stroke-dasharray': '3,2', 'marker-end': 'url(#arrow-bronze)'
+        }, gFlow);
+        // Staff Straight Down to Level -2
+        el('path', {
+          d: `M ${66.5 * S} ${-9.58 * S} L ${38.5 * S} ${-9.58 * S}`,
+          fill: 'none', stroke: '#2F5D8C', 'stroke-width': 2.2, 'stroke-dasharray': '5,3', 'marker-end': 'url(#arrow-blue)'
+        }, gFlow);
+
+      } else {
+        // --- TYPICAL PARKING (-2 to -4) & LEVEL -5 (WITH WATER TANKS) ---
+        const isM5 = state.floor === 'm5';
+
+        // Aisles background highlight
+        rectM(gZones, 15.6, -6.05, 94.0, -0.95, { fill: 'rgba(47,93,140,0.045)', stroke: 'none' });
+        rectM(gZones, 15.6, 2.30, 94.0, 7.30, { fill: 'rgba(47,93,140,0.045)', stroke: 'none' });
+        textM(gZones, 48.0, -3.50, 'معبر تردد ۱ (عرض خالص ۵٫۱۰ متر — بدون ستون)', { 'font-size': 8.5, 'font-weight': 700, fill: '#2F5D8C' });
+        textM(gZones, 48.0, 4.80, 'معبر تردد ۲ (عرض خالص ۵٫۰۰ متر — بدون ستون)', { 'font-size': 8.5, 'font-weight': 700, fill: '#2F5D8C' });
+
+        // Stacked Ramp in Bay A-B (Z = 60.06 -> 38.06)
+        drawRamp(gParking, 60.06, 38.06, -12.38, -6.78, isM5 ? 'رمپ خروجی (۵- به ۴- | ۲۲ م | ۱۵٪)' : 'رمپ طبقات پارکینگ (۲۲ م | ۱۵٪)');
+
+        // Parking Stalls Numbering
+        let pIdx = 1;
+        // Row 1: West (Bay A-B, X = -12.38..-7.38)
+        // Bay 2-3: 2 Accessible stalls (3.50m) right next to Core 1!
+        pIdx = drawStallRow(gParking, 24.00, 31.32, -12.38, -7.38, 2, 'P', pIdx, new Set([0, 1]));
+        // Bay 3-4 south of ramp landing (Z = 32.20..37.60 -> 2 stalls)
+        pIdx = drawStallRow(gParking, 32.20, 37.60, -12.38, -7.38, 2, 'P', pIdx);
+        // North of ramp: Courtyard North (60.50..69.32) + Bay 5-6 + Bay 6-7 + Bay 7-8
+        pIdx = drawStallRow(gParking, 60.50, 69.32, -12.38, -7.38, 3, 'P', pIdx);
+        pIdx = drawStallRow(gParking, 70.20, 77.52, -12.38, -7.38, 3, 'P', pIdx);
+        pIdx = drawStallRow(gParking, 78.40, 85.72, -12.38, -7.38, 3, 'P', pIdx);
+        pIdx = drawStallRow(gParking, 86.60, 93.92, -12.38, -7.38, 3, 'P', pIdx);
+
+        // Row 2: East (Bay C-D, X = +7.38..+12.38)
+        if (isM5) {
+          // Level -5: Reserve Bay 1-2 East for Fire Water Tank & Booster Pumps
+          rectM(gZones, 15.60, 2.30, 23.12, 12.38, { fill: 'rgba(47,93,140,0.14)', stroke: '#2F5D8C', 'stroke-width': 1.5 });
+          textM(gZones, 19.36, 6.8, 'مخزن آب آتش‌نشانی', { 'font-size': 9.5, 'font-weight': 800, fill: '#1F4366' });
+          textM(gZones, 19.36, 8.5, 'بوسترپمپ و چاه پمپاژ (~۸۰ م.م)', { 'font-size': 7.5, 'font-weight': 600, fill: '#1F4366' });
+        } else {
+          pIdx = drawStallRow(gParking, 15.80, 23.12, 7.38, 12.38, 3, 'P', pIdx);
+        }
+        pIdx = drawStallRow(gParking, 24.00, 31.32, 7.38, 12.38, 3, 'P', pIdx);
+        // Bay 3-4 = Core 2
+        // Courtyard bays (3 + 4 + 3)
+        pIdx = drawStallRow(gParking, 40.40, 49.22, 7.38, 12.38, 3, 'P', pIdx);
+        pIdx = drawStallRow(gParking, 50.10, 59.62, 7.38, 12.38, 4, 'P', pIdx);
+        pIdx = drawStallRow(gParking, 60.50, 69.32, 7.38, 12.38, 3, 'P', pIdx);
+        // Bay 5-6: 1 Accessible stall right next to Core 3 + 2 regular? 3.5 + 2*2.4 = 8.3 > 7.35, so 2 accessible or 3 regular -> put 2 accessible in Bay 5-6 or 1 accessible in Bay 7-8
+        pIdx = drawStallRow(gParking, 70.20, 77.52, 7.38, 12.38, 3, 'P', pIdx);
+        // Bay 6-7 = Core 3
+        pIdx = drawStallRow(gParking, 86.60, 93.92, 7.38, 12.38, 2, 'P', pIdx, new Set([0]));
+
+        // Row 3: Center Parallel / EV Stalls along Axis C (Bay B-C East edge, X = -0.85..+1.35)
+        // 11 stalls on -2..-4 (48 total/floor) | 10 stalls on -5 (44 total) -> 12 + 3*48 + 44 = 200 cars
+        let eIdx = 1;
+        if (!isM5) {
+          eIdx = drawParallelStalls(gParking, 15.80, 23.12, -0.85, 1.35, 1, 'E', eIdx);
+        }
+        eIdx = drawParallelStalls(gParking, 24.00, 49.20, -0.85, 1.35, 4, 'E', eIdx);
+        eIdx = drawParallelStalls(gParking, 50.10, 77.50, -0.85, 1.35, 5, 'E', eIdx);
+        eIdx = drawParallelStalls(gParking, 78.40, 85.72, -0.85, 1.35, 1, 'E', eIdx);
+
+        // Closed Traffic Loop Arrows
+        const southTurnZ = isM5 ? 27.5 : 19.5;
+        el('path', {
+          d: `M ${38.0 * S} ${-9.58 * S} Q ${34.5 * S} ${-9.58 * S} ${34.5 * S} ${-6.5 * S} L ${34.5 * S} ${-3.5 * S} L ${southTurnZ * S} ${-3.5 * S} Q ${southTurnZ * S} ${4.8 * S} ${(southTurnZ + 5) * S} ${4.8 * S} L ${89.5 * S} ${4.8 * S} Q ${92.5 * S} ${4.8 * S} ${92.5 * S} ${-3.5 * S} L ${63.5 * S} ${-3.5 * S} Q ${61.5 * S} ${-3.5 * S} ${61.5 * S} ${-9.58 * S}`,
+          fill: 'none', stroke: '#0B0B0B', 'stroke-width': 1.7, 'stroke-dasharray': '7,4', 'marker-end': 'url(#arrow-dark)'
+        }, gFlow);
+      }
+
+      // STRUCTURAL CORES & COLUMNS (ALL FLOORS — 100% IDENTICAL CONTINUOUS GRID!)
+      drawDetailedCores(gStruct, gWalls, state.floor);
+
+      // 85x85cm Concrete Columns at every Axis intersection
+      X_AXES.forEach(xa => {
+        Z_AXES.forEach(za => {
+          // On Level -1, skip columns inside the open Sunken Court interior?
+          // Wait: X_AXES are -12.68, -6.48, +1.88, +12.68. Sunken court walls are at Z=49.66 & 60.06, X=-6.0..+6.0!
+          // Columns at Z=49.66 & 60.06 sit RIGHT ON the Sunken Court perimeter walls!
+          rectM(gStruct, za.z - 0.425, xa.x - 0.425, za.z + 0.425, xa.x + 0.425, {
+            fill: '#0B0B0B', stroke: '#FFFFFF', 'stroke-width': 0.5
+          });
+        });
+      });
+
+      // AXES & BUBBLES
+      X_AXES.forEach(xa => {
+        lineM(gAxes, -4, xa.x, 100, xa.x, { stroke: '#C81D25', 'stroke-width': 0.65, 'stroke-dasharray': '8,4,2,4', opacity: 0.72 });
+        // Bubbles on both South & North ends
+        [-5.2, 101.2].forEach(bz => {
+          el('circle', { cx: bz * S, cy: xa.x * S, r: 9.5, fill: '#FFFFFF', stroke: '#C81D25', 'stroke-width': 1.2 }, gAxes);
+          textM(gAxes, bz, xa.x, xa.id, { 'font-size': 9.5, 'font-weight': 800, fill: '#C81D25', 'font-family': 'JetBrains Mono, monospace' });
+        });
+      });
+      Z_AXES.forEach(za => {
+        lineM(gAxes, za.z, -16.2, za.z, 16.2, {
+          stroke: za.stub ? '#8B633F' : '#C81D25',
+          'stroke-width': za.stub ? 0.55 : 0.65,
+          'stroke-dasharray': za.stub ? '3,3' : '8,4,2,4', opacity: 0.72
+        });
+        [-17.4, 17.4].forEach(bx => {
+          el('circle', { cx: za.z * S, cy: bx * S, r: 9.2, fill: '#FFFFFF', stroke: za.stub ? '#8B633F' : '#C81D25', 'stroke-width': 1.1 }, gAxes);
+          textM(gAxes, za.z, bx, za.id, { 'font-size': 8.5, 'font-weight': 800, fill: za.stub ? '#8B633F' : '#C81D25', 'font-family': 'JetBrains Mono, monospace' });
+        });
+      });
+
+      // DIMENSION CHAINS (1:1 METERS)
+      // Transverse bays (West -> East) on South side
+      drawDimV(gDims, -12.68, -6.48, 10.5, '۶٫۲۰ م', '#0B0B0B');
+      drawDimV(gDims, -6.48, 1.88, 10.5, '۸٫۳۶ م', '#0B0B0B');
+      drawDimV(gDims, 1.88, 12.68, 10.5, '۱۰٫۸۰ م', '#0B0B0B');
+      drawDimV(gDims, -12.68, 12.68, 5.2, '۲۵٫۳۶ م', '#C81D25');
+
+      // Longitudinal bays (South -> North) along Top (West) edge
+      drawDimH(gDims, 0, 15.36, -15.0, '۱۵٫۳۶ م', '#666');
+      drawDimH(gDims, 15.36, 23.56, -15.0, '۸٫۲۰ م');
+      drawDimH(gDims, 23.56, 31.76, -15.0, '۸٫۲۰ م');
+      drawDimH(gDims, 31.76, 39.96, -15.0, '۸٫۲۰ م');
+      drawDimH(gDims, 39.96, 49.66, -15.0, '۹٫۷۰ م', '#8B633F');
+      drawDimH(gDims, 49.66, 60.06, -15.0, '۱۰٫۴۰ م', '#8B633F');
+      drawDimH(gDims, 60.06, 69.76, -15.0, '۹٫۷۰ م', '#8B633F');
+      drawDimH(gDims, 69.76, 77.96, -15.0, '۸٫۲۰ م');
+      drawDimH(gDims, 77.96, 86.16, -15.0, '۸٫۲۰ م');
+      drawDimH(gDims, 86.16, 94.36, -15.0, '۸٫۲۰ م');
+
+      // North Arrow in South-East corner
+      const gNorth = el('g', { transform: `translate(${25}, ${152})` }, root);
+      el('circle', { cx: 0, cy: 0, r: 14, fill: '#FFFFFF', stroke: '#0B0B0B', 'stroke-width': 1.2 }, gNorth);
+      el('path', { d: 'M -7 0 L 9 0 M 4 -4 L 9 0 L 4 4', fill: 'none', stroke: '#C81D25', 'stroke-width': 2 }, gNorth);
+      el('text', { x: 24, y: 1, 'font-size': 10, 'font-weight': 900, fill: '#0B0B0B', 'dominant-baseline': 'middle', 'font-family': 'JetBrains Mono, monospace' }, gNorth).textContent = 'N (شمال)';
+
+      // Ruler overlay group
+      const gRuler = el('g', { id: 'ruler-layer' }, root);
+      renderRuler(gRuler);
+
+      applyViewBox();
+      updateSidebarCopy();
+    }
+
+    function renderRuler(g) {
+      if (!g) g = document.getElementById('ruler-layer');
+      if (!g) return;
+      g.innerHTML = '';
+      state.rulerPts.forEach(p => {
+        el('circle', { cx: p.z * S, cy: p.x * S, r: 4.5, fill: '#C81D25', stroke: '#FFF', 'stroke-width': 1.2 }, g);
+      });
+      if (state.rulerPts.length === 2) {
+        const [a, b] = state.rulerPts;
+        lineM(g, a.z, a.x, b.z, b.x, { stroke: '#C81D25', 'stroke-width': 2, 'stroke-dasharray': '4,2' });
+        const dist = Math.hypot(b.z - a.z, b.x - a.x);
+        const mz = (a.z + b.z) / 2, mx = (a.x + b.x) / 2;
+        el('rect', { x: mz * S - 28, y: mx * S - 10, width: 56, height: 20, fill: '#C81D25' }, g);
+        textM(g, mz, mx, `${dist.toFixed(2)} m`, { 'font-size': 9.5, 'font-weight': 800, fill: '#FFFFFF', 'font-family': 'JetBrains Mono, monospace' });
+      }
+    }
+
+    function updateSidebarCopy() {
+      const copy = {
+        m1: {
+          code: 'LEVEL -1', kicker: 'تراز ۰۱ از ۰۳ — فاز VIP و تأسیسات', elev: '-۴٫۲۰ م / ۴٫۲۰ م', cars: '۱۲ خودرو (VIP)', clear: '۳٫۹۲ متر',
+          title: 'طبقه ۱- (تراز ۴٫۲۰- متر) — ۱۲ جای پارک VIP، اتاق واله و گودال باغچه',
+          desc: 'تعداد پارکینگ‌های VIP روی ۱۲ خودروی استاندارد (V01 تا V12) با معبر آزاد ۵ تا ۷ متری قفل شده و نوار شرقی گودال باغچه (~۶۵ م.م) به اتاق رانندگان، واله و سرویس اختصاص یافته است.',
+          notes: '• <b>۱۲ جای پارک VIP استاندارد:</b> با حذف V13–V16 از نوار شرقی گودال باغچه، جلوی تمام جای‌پارک‌ها ۵٫۰۰ تا ۷٫۰۰ متر معبر چرخش آزاد وجود دارد.<br>• <b>اتاق رانندگان و واله (~۶۵ م.م):</b> در نوار شرقی گودال باغچه (Z=49.66..60.06، X=+6.00..+12.68) همراه با سرویس و انبار خدمات، دقیقاً بین زون VIP و تأسیسات.<br>• <b>تأسیسات و گودال باغچه:</b> موتورخانه ۴٫۲۰ متری در جنوب و حوضچه آب حریم بصری شیشه VIP در شمال گودال باغچه.'
+        },
+        m24: {
+          code: 'LEVELS -2 TO -4', kicker: 'تراز ۰۲ از ۰۳ — پارکینگ تیپ', elev: '-۷٫۲۰ تا -۱۳٫۲۰ م', cars: '۴۸ خودرو / طبقه', clear: '۲٫۷۲ متر (جت‌فن)',
+          title: 'پارکینگ تیپ (طبقات ۲- تا ۴-) — ۴۸ خودرو با حلقه ترافیکی بسته',
+          desc: 'ستون‌ها روی آکس‌های ۶٫۲۰ | ۸٫۳۶ | ۱۰٫۸۰ و ۸٫۲۰ نشسته‌اند؛ معبر ۱ (۵٫۱۰ م) و معبر ۲ (۵٫۰۰ م) کاملاً بدون ستون هستند و ۱۱ جای پارک موازی مرکزی (E01–E11) ظرفیت هر طبقه را به ۴۸ خودرو می‌رساند.',
+          notes: '• <b>دهانه ۸٫۲۰ متری:</b> با ستون ۸۵ سانتی، دقیقاً <b>۷٫۳۵ متر</b> فضای خالص برای ۳ خودرو می‌دهد (فراتر از کف ۷٫۰۰ م مبحث ۴).<br>• <b>هسته VIP پیوسته:</b> در این طبقات کاملاً بسته و بدون در است تا دیوار برشی مطابق استاندارد ۲۸۰۰ تا پی ادامه یابد.<br>• <b>پارکینگ معلولین:</b> ۳ جای پارک ۳٫۵۰ متری کنار هسته‌های ۱ و ۳ در هر طبقه.'
+        },
+        m5: {
+          code: 'LEVEL -5 (RAFT)', kicker: 'تراز ۰۳ از ۰۳ — تراز فونداسیون', elev: '-۱۶٫۲۰ م / ۳٫۰۰ م', cars: '۴۴ خودرو + مخازن', clear: '۲٫۷۲ متر (جت‌فن)',
+          title: 'طبقه ۵- (تراز پی ۱۶٫۲۰- متر) — پارکینگ + مخازن آتش‌نشانی',
+          desc: 'دهانه ۱–۲ شرقی (۸۰ م.م) به مخزن آب آتش‌نشانی، بوسترپمپ و چاه پمپاژ اختصاص یافته و ظرفیت کل پروژه روی ۲۰۰ خودرو قفل می‌شود.',
+          notes: '• <b>تراز فونداسیون رادیه:</b> طول ۸۰٫۶۰ م (مرکز Z=55) هر ۸ آکس اصلی و هر ۴ هسته برشی را یکپارچه مهار می‌کند.<br>• <b>ظرفیت کل پارکینگ پروژه:</b> ۱۲ (طبقه ۱-) + ۳×۴۸ (طبقات ۲- تا ۴-) + ۴۴ (طبقه ۵-) = <b>۲۰۰ خودرو</b> (پوشش کامل نیاز ۱۹۹ واحدی).'
+        }
+      };
+      const c = copy[state.floor];
+      const hudCard = document.getElementById('hud-card');
+      const applyText = () => {
+        document.getElementById('hud-kicker').textContent = c.kicker;
+        document.getElementById('hud-title').textContent = c.title;
+        document.getElementById('hud-desc').textContent = c.desc;
+      };
+
+      if (!prefersReduced && document.body.classList.contains('is-ready')) {
+        hudCard.classList.add('is-updating');
+        setTimeout(() => {
+          applyText();
+          requestAnimationFrame(() => hudCard.classList.remove('is-updating'));
+        }, 140);
+      } else {
+        applyText();
+      }
+
+      document.getElementById('floor-code').textContent = c.code;
+      document.getElementById('m-elev').textContent = c.elev;
+      document.getElementById('m-cars').textContent = c.cars;
+      document.getElementById('m-clear').textContent = c.clear;
+      document.getElementById('floor-notes').innerHTML = c.notes;
+    }
+
+    function fitView() {
+      if (state.vertical) {
+        state.vb = { x: 240, y: -560, w: 480, h: 1120 };
+      } else {
+        state.vb = { x: -110, y: -230, w: 1200, h: 460 };
+      }
+      applyViewBox();
+    }
+
+    function applyViewBox() {
+      svg.setAttribute('viewBox', `${state.vb.x} ${state.vb.y} ${state.vb.w} ${state.vb.h}`);
+    }
+
+    function clientToMeters(clientX, clientY) {
+      const rect = svg.getBoundingClientRect();
+      const ux = state.vb.x + ((clientX - rect.left) / rect.width) * state.vb.w;
+      const uy = state.vb.y + ((clientY - rect.top) / rect.height) * state.vb.h;
+      if (!state.vertical) {
+        return { z: ux / S, x: uy / S };
+      }
+      // Inverse of rotate(-90, 481.8, 0): u' = 481.8 + uy, v' = 481.8 - ux
+      const uOrig = 481.8 - uy;
+      const vOrig = ux - 481.8;
+      return { z: uOrig / S, x: vOrig / S };
+    }
+
+    // Pan & Zoom + Ruler Interaction
+    let panning = false, lastX = 0, lastY = 0;
+    svg.addEventListener('pointerdown', (e) => {
+      if (state.rulerMode) {
+        const m = clientToMeters(e.clientX, e.clientY);
+        if (state.rulerPts.length >= 2) state.rulerPts = [];
+        state.rulerPts.push(m);
+        renderRuler();
+        return;
+      }
+      panning = true; lastX = e.clientX; lastY = e.clientY;
+      svg.classList.add('panning');
+      svg.setPointerCapture(e.pointerId);
+    });
+    svg.addEventListener('pointermove', (e) => {
+      const m = clientToMeters(e.clientX, e.clientY);
+      document.getElementById('cursor-coords').textContent = `Z: ${m.z.toFixed(2)}m | X: ${m.x.toFixed(2)}m`;
+      if (!panning) return;
+      const rect = svg.getBoundingClientRect();
+      const dx = (e.clientX - lastX) * (state.vb.w / rect.width);
+      const dy = (e.clientY - lastY) * (state.vb.h / rect.height);
+      state.vb.x -= dx; state.vb.y -= dy;
+      lastX = e.clientX; lastY = e.clientY;
+      applyViewBox();
+    });
+    svg.addEventListener('pointerup', () => { panning = false; svg.classList.remove('panning'); });
+
+    svg.addEventListener('wheel', (e) => {
+      e.preventDefault();
+      const factor = e.deltaY > 0 ? 1.12 : 0.89;
+      const rect = svg.getBoundingClientRect();
+      const mx = state.vb.x + ((e.clientX - rect.left) / rect.width) * state.vb.w;
+      const my = state.vb.y + ((e.clientY - rect.top) / rect.height) * state.vb.h;
+      const nw = Math.max(120, Math.min(2400, state.vb.w * factor));
+      const nh = nw * (state.vb.h / state.vb.w);
+      state.vb.x = mx - ((mx - state.vb.x) / state.vb.w) * nw;
+      state.vb.y = my - ((my - state.vb.y) / state.vb.h) * nh;
+      state.vb.w = nw; state.vb.h = nh;
+      applyViewBox();
+    }, { passive: false });
+
+    // UI Bindings
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.floor = btn.dataset.floor;
+        state.rulerPts = [];
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b === btn));
+        renderPlan();
+      });
+    });
+
+    document.querySelectorAll('.tog').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const k = btn.dataset.layer;
+        state.layers[k] = !state.layers[k];
+        btn.classList.toggle('on', state.layers[k]);
+        renderPlan();
+      });
+    });
+
+    document.getElementById('btn-ruler').addEventListener('click', (e) => {
+      state.rulerMode = !state.rulerMode;
+      state.rulerPts = [];
+      e.currentTarget.classList.toggle('active', state.rulerMode);
+      svg.classList.toggle('measuring', state.rulerMode);
+      renderRuler();
+    });
+
+    document.getElementById('btn-rotate').addEventListener('click', (e) => {
+      state.vertical = !state.vertical;
+      e.currentTarget.textContent = state.vertical ? 'چرخش ۹۰° (نمای افقی)' : 'چرخش ۹۰° (شمال بالا)';
+      fitView();
+      renderPlan();
+    });
+
+    document.getElementById('btn-fit').addEventListener('click', fitView);
+    document.getElementById('z-reset').addEventListener('click', fitView);
+    document.getElementById('z-in').addEventListener('click', () => {
+      const cx = state.vb.x + state.vb.w / 2, cy = state.vb.y + state.vb.h / 2;
+      state.vb.w *= 0.8; state.vb.h *= 0.8;
+      state.vb.x = cx - state.vb.w / 2; state.vb.y = cy - state.vb.h / 2;
+      applyViewBox();
+    });
+    document.getElementById('z-out').addEventListener('click', () => {
+      const cx = state.vb.x + state.vb.w / 2, cy = state.vb.y + state.vb.h / 2;
+      state.vb.w *= 1.25; state.vb.h *= 1.25;
+      state.vb.x = cx - state.vb.w / 2; state.vb.y = cy - state.vb.h / 2;
+      applyViewBox();
+    });
+
+    document.getElementById('btn-export-svg').addEventListener('click', () => {
+      const clone = svg.cloneNode(true);
+      clone.setAttribute('viewBox', '-110 -230 1200 460');
+      const blob = new Blob([new XMLSerializer().serializeToString(clone)], { type: 'image/svg+xml;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `plot51_${state.floor}_plan_1to1.svg`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    });
+
+    // Magnetic pointer pull on floor tabs
+    if (!prefersReduced) {
+      document.querySelectorAll('[data-magnetic]').forEach(el => {
+        el.addEventListener('mousemove', (e) => {
+          const r = el.getBoundingClientRect();
+          const x = (e.clientX - r.left - r.width / 2) * 0.14;
+          const y = (e.clientY - r.top - r.height / 2) * 0.14;
+          el.style.transform = `translate3d(${x}px, ${y}px, 0)`;
+        });
+        el.addEventListener('mouseleave', () => {
+          el.style.transform = 'translate3d(0, 0, 0)';
+        });
+      });
+    }
+
+    fitView();
+    renderPlan();
+
+    // Trigger opening choreography
+    requestAnimationFrame(() => {
+      document.body.classList.add('is-ready');
+    });
+  </script>
+</body>
+</html>

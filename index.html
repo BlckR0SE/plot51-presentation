@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>پلاک ۵۱ جردن — ارائه و دیاگرام سه‌بعدی</title>
+  <style>
+    @font-face {
+      font-family: 'DoranFaNum';
+      font-weight: 400;
+      font-style: normal;
+      font-display: swap;
+      src: url('fonts/DoranFaNum-Regular.ttf') format('truetype');
+    }
+    @font-face {
+      font-family: 'DoranFaNum';
+      font-weight: 700;
+      font-style: normal;
+      font-display: swap;
+      src: url('fonts/DoranFaNum-Bold.ttf') format('truetype');
+    }
+    @font-face {
+      font-family: 'DoranFaNum';
+      font-weight: 900;
+      font-style: normal;
+      font-display: swap;
+      src: url('fonts/DoranFaNum-Black.ttf') format('truetype');
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      min-height: 100vh;
+      background: #F6F6F4;
+      color: #0B0B0B;
+      font-family: 'DoranFaNum', sans-serif;
+      display: grid;
+      place-items: center;
+      padding: 32px 20px;
+    }
+    .sheet {
+      width: 100%;
+      max-width: 880px;
+      border: 1.5px solid #0B0B0B;
+      background: #FFFFFF;
+      padding: 48px 44px;
+    }
+    .kicker {
+      font-size: 14px;
+      font-weight: 700;
+      color: #6E6E6E;
+      margin-bottom: 10px;
+    }
+    h1 {
+      font-size: clamp(26px, 4vw, 40px);
+      font-weight: 900;
+      line-height: 1.4;
+      margin-bottom: 14px;
+    }
+    .sub {
+      font-size: 17px;
+      line-height: 1.7;
+      color: #4A4A4A;
+      padding-bottom: 28px;
+      border-bottom: 1px solid rgba(11, 11, 11, 0.2);
+      margin-bottom: 28px;
+    }
+    .links {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 16px;
+    }
+    .card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 22px 20px;
+      border: 1.5px solid #0B0B0B;
+      background: #F6F6F4;
+      color: #0B0B0B;
+      text-decoration: none;
+      transition: background-color 0.2s cubic-bezier(0.25, 1, 0.5, 1), color 0.2s cubic-bezier(0.25, 1, 0.5, 1), transform 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .card:hover {
+      background: #0B0B0B;
+      color: #FFFFFF;
+      transform: translate3d(0, -3px, 0);
+    }
+    .card .num {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      letter-spacing: 0.14em;
+      opacity: 0.7;
+    }
+    .card h2 {
+      font-size: 21px;
+      font-weight: 900;
+    }
+    .card p {
+      font-size: 14px;
+      line-height: 1.6;
+      opacity: 0.82;
+    }
+    .meta {
+      margin-top: 28px;
+      padding-top: 16px;
+      border-top: 1px solid rgba(11, 11, 11, 0.18);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 14px;
+      color: #555;
+    }
+  </style>
+</head>
+<body>
+  <main class="sheet">
+    <div class="kicker">پروژه نهایی معماری // پلاک ۵۱ جردن</div>
+    <h1>مجتمع اداری هلدینگ سرمایه‌گذاری با رویکرد نظریه بازی‌ها</h1>
+    <p class="sub">نسخه وب فایل‌های ارائه و دیاگرام حجمی سه‌بعدی پلاک ۵۱ (بین خیابان‌های ظفر و ناصری).</p>
+
+    <div class="links">
+      <a class="card" href="slides-bw-editorial.html">
+        <span class="num">01 // SLIDES</span>
+        <h2>اسلایدهای ارائه (ادیتوریال)</h2>
+        <p>۲۱ اسلاید تحلیلی و نظریه بازی‌ها با انیمیشن و خروجی چاپ</p>
+      </a>
+
+      <a class="card" href="%D9%BE%D9%84%D8%A7%DA%A9%2051%20%D8%AF%DB%8C%D8%A7%DA%AF%D8%B1%D8%A7%D9%85%20%D8%AD%D8%AC%D9%85%DB%8C.html">
+        <span class="num">02 // 3D DIAGRAM</span>
+        <h2>دیاگرام حجمی سه‌بعدی</h2>
+        <p>مدل تعاملی توده‌گذاری، حیاط عرضی، نورگیری و سیرکولاسیون VIP</p>
+      </a>
+
+      <a class="card" href="-1%20plan.html">
+        <span class="num">03 // LEVEL -1</span>
+        <h2>پلان تراز ۱- و لابی VIP</h2>
+        <p>دیاگرام تفکیک رمپ ناصری، پارکینگ کارمندان و گودال باغچه</p>
+      </a>
+    </div>
+
+    <div class="meta">
+      <span>دانشجو: محسن مهرور // استاد راهنما: دکتر کیا</span>
+      <span>دانشگاه آزاد تهران شمال</span>
+    </div>
+  </main>
+</body>
+</html>

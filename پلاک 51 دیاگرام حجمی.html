@@ -1,0 +1,3035 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>پلاک ۵۱ — مونوگراف سه‌بعدی مجتمع اداری جردن</title>
+  <script src="js/three.min.js"></script>
+  <style>
+    /* ==========================================================================
+       LOCAL @FONT-FACE — DORAN VARIABLE FONT (font1403@)
+       ========================================================================== */
+    @font-face {
+      font-family: 'DoranFaNum';
+      font-weight: 100 900;
+      font-style: normal;
+      font-display: swap;
+      src: url('fonts/DoranFaNum-VF.ttf') format('truetype');
+    }
+    @font-face {
+      font-family: 'DoranVF';
+      font-weight: 100 900;
+      font-style: normal;
+      font-display: swap;
+      src: url('fonts/Doran-VF.ttf') format('truetype');
+    }
+
+    /* ==========================================================================
+       DESIGN TOKENS — LIGHT ARCHITECTURAL MONOGRAPH (0PX SHARP GEOMETRY)
+       ========================================================================== */
+    :root {
+      --void-0: #F7F5F0;
+      --void-1: #EDEAE2;
+      --void-panel: rgba(247, 245, 240, 0.94);
+      --ink: #121210;
+      --ink-mid: rgba(18, 18, 16, 0.72);
+      --ink-muted: rgba(18, 18, 16, 0.48);
+      --hair: rgba(18, 18, 16, 0.12);
+      --hair-strong: rgba(18, 18, 16, 0.28);
+      --brass: #8B633F;
+      --brass-dim: rgba(139, 99, 63, 0.11);
+
+      --font-fa: 'DoranFaNum', 'DoranVF', sans-serif;
+      --font-mono: 'JetBrains Mono', 'Cascadia Mono', 'Consolas', monospace;
+
+      --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+      --ease-whip: cubic-bezier(0.785, 0.135, 0.15, 0.86);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: var(--void-0);
+      color: var(--ink);
+      font-family: var(--font-fa);
+      font-feature-settings: "kern" on, "liga" on, "dlig" on;
+      letter-spacing: 0;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    h1, h2, h3, p, span, div, button { letter-spacing: 0; }
+
+    .en-mono {
+      font-family: var(--font-mono);
+      direction: ltr;
+      unicode-bidi: isolate;
+      letter-spacing: 0.16em;
+    }
+
+    /* ==========================================================================
+       ARCHITECTURAL EXHIBITION FRAME (SPINE + STAGE + TITLE-BLOCK)
+       ========================================================================== */
+    #frame {
+      position: relative;
+      width: 100vw;
+      height: 100vh;
+      height: 100dvh;
+      overflow: hidden;
+      background: var(--void-0);
+    }
+
+    /* ==========================================================================
+       LEFT/START VERTICAL CHAPTER SPINE (74px)
+       ========================================================================== */
+    .spine {
+      position: fixed;
+      top: 0;
+      bottom: 0;
+      inset-inline-start: 0;
+      width: 74px;
+      background: var(--void-0);
+      border-inline-end: 1px solid var(--hair);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: center;
+      padding-block: 20px;
+      z-index: 25;
+      overflow: hidden;
+      transition: opacity 0.42s var(--ease-out), transform 0.55s var(--ease-whip);
+    }
+    body.is-cinema .spine {
+      opacity: 0;
+      transform: translateX(100%);
+      pointer-events: none;
+    }
+
+    .spine-brand {
+      writing-mode: vertical-rl;
+      transform: rotate(180deg);
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--brass);
+      letter-spacing: 0.22em;
+      font-family: var(--font-mono);
+      white-space: nowrap;
+      user-select: none;
+    }
+
+    .step-tabs {
+      display: flex;
+      flex-direction: column;
+      width: 100%;
+    }
+    .step-btn {
+      position: relative;
+      width: 100%;
+      padding: 15px 6px;
+      border: none;
+      border-top: 1px solid var(--hair);
+      background: transparent;
+      color: var(--ink-muted);
+      font-family: var(--font-fa);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      transition: color 0.25s var(--ease-out), background 0.25s var(--ease-out);
+    }
+    .step-btn:last-child { border-bottom: 1px solid var(--hair); }
+    .step-btn::before {
+      content: '';
+      position: absolute;
+      inset-inline-start: 0;
+      top: 0;
+      bottom: 0;
+      width: 3px;
+      background: var(--brass);
+      transform: scaleY(0);
+      transition: transform 0.35s var(--ease-out);
+    }
+    .step-btn:hover {
+      color: var(--ink);
+      background: rgba(18, 18, 16, 0.04);
+    }
+    .step-btn.active {
+      color: var(--ink);
+      background: var(--brass-dim);
+    }
+    .step-btn.active::before {
+      transform: scaleY(1);
+    }
+    .st-num {
+      font-size: 18px;
+      font-weight: 300;
+      line-height: 1;
+    }
+    .step-btn.active .st-num {
+      font-weight: 800;
+      color: var(--brass);
+    }
+    .st-title {
+      font-size: 9px;
+      font-weight: 500;
+      text-align: center;
+      line-height: 1.3;
+      opacity: 0.8;
+    }
+
+    .spine-scale {
+      font-family: var(--font-mono);
+      font-size: 9.5px;
+      color: var(--ink-muted);
+      letter-spacing: 0.12em;
+    }
+
+    /* ==========================================================================
+       MAIN 3D STAGE (LUMINOUS ARCHITECTURAL PAPER — FIXED 100VW×100VH, ZERO FLICKER)
+       ========================================================================== */
+    .stage {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      height: 100dvh;
+      overflow: hidden;
+      background: radial-gradient(circle at 50% 45%, #FAF9F6 0%, #EAE6DC 100%);
+      clip-path: inset(0 0 100% 0);
+      transition: clip-path 0.85s var(--ease-whip);
+      z-index: 1;
+    }
+    body.is-ready .stage {
+      clip-path: inset(0 0 0 0);
+    }
+
+    #viewport {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+      cursor: grab;
+      touch-action: none;
+      -webkit-user-select: none;
+      user-select: none;
+    }
+    #viewport:active { cursor: grabbing; }
+
+    /* Top Minimalist Exhibition Telemetry */
+    .stage-top {
+      position: absolute;
+      top: 22px;
+      inset-inline-start: 100px;
+      inset-inline-end: 26px;
+      z-index: 15;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      pointer-events: none;
+      transition: opacity 0.4s var(--ease-out), transform 0.5s var(--ease-out);
+    }
+    body.is-cinema .stage-top {
+      opacity: 0;
+      transform: translateY(-16px);
+    }
+
+    .exhibit-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+    .exhibit-kicker {
+      font-size: 10px;
+      font-weight: 600;
+      color: var(--brass);
+      letter-spacing: 0.04em;
+    }
+    .exhibit-sub {
+      font-size: 11px;
+      color: var(--ink-muted);
+    }
+
+    .top-tools {
+      pointer-events: auto;
+      display: flex;
+      align-items: center;
+      border: 1px solid var(--hair);
+      background: var(--void-panel);
+      backdrop-filter: blur(12px);
+    }
+    .t-btn {
+      font-family: var(--font-fa);
+      font-size: 11px;
+      font-weight: 500;
+      padding: 8px 14px;
+      border: none;
+      border-inline-end: 1px solid var(--hair);
+      background: transparent;
+      color: var(--ink-mid);
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.2s var(--ease-out), color 0.2s var(--ease-out);
+    }
+    .t-btn:last-child { border-inline-end: none; }
+    .t-btn:hover { background: rgba(18, 18, 16, 0.06); color: var(--ink); }
+    .t-btn.active { background: var(--ink); color: var(--void-0); font-weight: 800; }
+
+    /* Floating Cinema Exit Button (only visible in Cinema Mode) */
+    .cinema-exit {
+      position: absolute;
+      top: 20px;
+      inset-inline-end: 24px;
+      z-index: 30;
+      font-family: var(--font-fa);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 8px 14px;
+      border: 1px solid var(--hair-strong);
+      background: var(--void-panel);
+      color: var(--ink);
+      cursor: pointer;
+      opacity: 0;
+      transform: translateY(-12px);
+      pointer-events: none;
+      transition: opacity 0.4s var(--ease-out) 0.15s, transform 0.45s var(--ease-out) 0.15s;
+    }
+    body.is-cinema .cinema-exit {
+      opacity: 1;
+      transform: translateY(0);
+      pointer-events: auto;
+    }
+
+    /* ==========================================================================
+       BOTTOM ARCHITECTURAL TITLE-BLOCK STRIP (78px)
+       ========================================================================== */
+    .titleblock {
+      position: fixed;
+      bottom: 0;
+      inset-inline-start: 74px;
+      inset-inline-end: 0;
+      height: 78px;
+      background: var(--void-0);
+      border-top: 1px solid var(--hair);
+      display: flex;
+      align-items: stretch;
+      justify-content: space-between;
+      z-index: 20;
+      overflow: hidden;
+      transition: opacity 0.42s var(--ease-out), transform 0.55s var(--ease-whip);
+    }
+    body.is-cinema .titleblock {
+      opacity: 0;
+      transform: translateY(100%);
+      pointer-events: none;
+    }
+
+    .tb-narrative {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding-inline: 24px;
+      min-width: 0;
+      flex: 1;
+    }
+    .reveal-line { overflow: hidden; display: block; }
+    .reveal-line > * {
+      display: block;
+      transform: translateY(0);
+      transition: transform 0.45s var(--ease-out), opacity 0.35s var(--ease-out);
+    }
+    .tb-narrative.is-updating .reveal-line > * {
+      transform: translateY(105%);
+      opacity: 0;
+    }
+    .tb-narrative h1 {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--ink);
+      line-height: 1.3;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .tb-narrative p {
+      font-size: 11px;
+      color: var(--ink-mid);
+      line-height: 1.5;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .tb-controls {
+      display: flex;
+      align-items: stretch;
+      border-inline-start: 1px solid var(--hair);
+      flex-shrink: 0;
+    }
+    .cam-group {
+      display: flex;
+      align-items: stretch;
+      border-inline-end: 1px solid var(--hair);
+    }
+    .cam-btn {
+      font-family: var(--font-fa);
+      font-size: 11px;
+      font-weight: 500;
+      padding: 0 14px;
+      border: none;
+      border-inline-end: 1px solid var(--hair);
+      background: transparent;
+      color: var(--ink-muted);
+      cursor: pointer;
+      white-space: nowrap;
+      transition: color 0.2s var(--ease-out), background 0.2s var(--ease-out);
+    }
+    .cam-btn:last-child { border-inline-end: none; }
+    .cam-btn:hover { color: var(--ink); background: rgba(18, 18, 16, 0.04); }
+    .cam-btn.active { color: var(--brass); font-weight: 800; background: var(--brass-dim); }
+
+    .nav-group {
+      display: flex;
+      align-items: stretch;
+    }
+    .nav-btn {
+      font-family: var(--font-fa);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 0 18px;
+      border: none;
+      border-inline-end: 1px solid var(--hair);
+      background: transparent;
+      color: var(--ink);
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.2s var(--ease-out);
+    }
+    .nav-btn:last-child { border-inline-end: none; }
+    .nav-btn:hover { background: rgba(18, 18, 16, 0.06); }
+    .nav-btn:disabled { opacity: 0.25; cursor: default; background: transparent; }
+
+    /* ==========================================================================
+       SLIDE-OUT INSPECTOR DRAWER (SHARP 0PX ARCHITECTURAL SHEET)
+       ========================================================================== */
+    .drawer {
+      position: fixed;
+      top: 0;
+      bottom: 78px;
+      inset-inline-end: 0;
+      width: 330px;
+      background: var(--void-panel);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      border-inline-start: 1px solid var(--hair-strong);
+      z-index: 28;
+      padding: 22px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      transform: translateX(-104%);
+      transition: transform 0.38s var(--ease-out);
+    }
+    [dir="rtl"] .drawer { transform: translateX(-104%); }
+    .drawer.open { transform: translateX(0); }
+    body.is-cinema .drawer { transform: translateX(-104%) !important; }
+
+    .drawer-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--hair);
+    }
+    .drawer-title { font-size: 12.5px; font-weight: 800; color: var(--ink); }
+    .drawer-close {
+      background: none;
+      border: 1px solid var(--hair);
+      color: var(--ink-mid);
+      font-size: 12px;
+      padding: 3px 9px;
+      cursor: pointer;
+      font-family: var(--font-fa);
+    }
+    .drawer-close:hover { border-color: var(--ink); color: var(--ink); }
+
+    .sec-label {
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--brass);
+      margin-bottom: 10px;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .toggle-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      border-top: 1px solid var(--hair);
+      border-inline-start: 1px solid var(--hair);
+    }
+    .tog {
+      font-family: var(--font-fa);
+      font-size: 10.5px;
+      font-weight: 500;
+      padding: 9px 10px;
+      border: none;
+      border-bottom: 1px solid var(--hair);
+      border-inline-end: 1px solid var(--hair);
+      background: transparent;
+      color: var(--ink-muted);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      text-align: start;
+      transition: all 0.2s var(--ease-out);
+    }
+    .tog::after {
+      content: '';
+      width: 6px;
+      height: 6px;
+      border: 1px solid currentColor;
+      flex-shrink: 0;
+    }
+    .tog:hover { background: rgba(18, 18, 16, 0.05); color: var(--ink); }
+    .tog.on { background: var(--brass-dim); color: var(--ink); font-weight: 700; }
+    .tog.on::after { background: var(--brass); border-color: var(--brass); }
+
+    .kinetic-box {
+      padding: 12px;
+      border: 1px solid var(--hair);
+      background: rgba(18, 18, 16, 0.03);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .kinetic-head {
+      display: flex;
+      justify-content: space-between;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+    .kinetic-val { color: var(--brass); font-size: 10.5px; }
+    .kinetic-slider { width: 100%; accent-color: var(--brass); cursor: pointer; }
+    .kinetic-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 9.5px;
+      color: var(--ink-muted);
+    }
+    .kinetic-wave-btn {
+      font-family: var(--font-fa);
+      font-size: 10px;
+      font-weight: 700;
+      padding: 4px 9px;
+      border: 1px solid var(--hair-strong);
+      background: transparent;
+      color: var(--ink);
+      cursor: pointer;
+    }
+    .kinetic-wave-btn.on { background: var(--brass); border-color: var(--brass); color: var(--void-0); }
+
+    .metrics {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      border-top: 1px solid var(--hair);
+      border-inline-start: 1px solid var(--hair);
+    }
+    .m-item {
+      padding: 9px 10px;
+      border-bottom: 1px solid var(--hair);
+      border-inline-end: 1px solid var(--hair);
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .m-label { font-size: 9.5px; color: var(--ink-muted); }
+    .m-val { font-size: 11.5px; font-weight: 700; color: var(--ink); }
+
+    .legend { display: flex; flex-direction: column; gap: 7px; font-size: 10.5px; color: var(--ink-mid); }
+    .leg-row { display: flex; align-items: center; gap: 9px; line-height: 1.45; }
+    .swatch { width: 9px; height: 9px; border: 1px solid var(--hair-strong); flex-shrink: 0; }
+
+    /* ==========================================================================
+       3D PROJECTED LABELS (CRISP ON LIGHT PAPER)
+       ========================================================================== */
+    #labels-layer {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 8;
+    }
+    .lbl-3d {
+      position: absolute;
+      transform: translate(-50%, -100%);
+      background: rgba(18, 18, 16, 0.90);
+      color: var(--void-0);
+      font-size: 10px;
+      font-weight: 600;
+      padding: 3px 8px;
+      white-space: nowrap;
+      border: 1px solid var(--ink);
+      transition: opacity 0.25s var(--ease-out);
+    }
+    .lbl-3d.light {
+      background: rgba(247, 245, 240, 0.94);
+      color: var(--ink);
+      border-color: var(--hair-strong);
+    }
+    .lbl-3d.bronze {
+      background: var(--brass);
+      color: #FFFFFF;
+      border-color: var(--brass);
+      font-weight: 800;
+    }
+
+    /* ==========================================================================
+       RESPONSIVE & REDUCED MOTION
+       ========================================================================== */
+    @media (max-width: 960px) {
+      .stage-top { inset-inline: 12px; top: 12px; }
+      .exhibit-sub { display: none; }
+      .t-btn { padding: 7px 10px; font-size: 10.5px; }
+      .spine {
+        top: auto;
+        bottom: 72px;
+        inset-inline: 0;
+        width: 100%;
+        flex-direction: row;
+        padding: 0;
+        border-inline-end: none;
+        border-top: 1px solid var(--hair);
+      }
+      body.is-cinema .spine { transform: translateY(150px); }
+      .spine-brand, .spine-scale { display: none; }
+      .step-tabs { flex-direction: row; }
+      .step-btn { padding: 6px 3px; border-top: none; border-inline-end: 1px solid var(--hair); }
+      .st-num { font-size: 14px; }
+      .st-title { font-size: 8.5px; }
+      .step-btn::before { width: 100%; height: 2px; top: 0; bottom: auto; transform: scaleX(0); }
+      .step-btn.active::before { transform: scaleX(1); }
+      .titleblock { inset-inline-start: 0; height: 72px; flex-direction: column; }
+      .tb-narrative { padding: 5px 12px; }
+      .tb-narrative h1 { font-size: 13px; }
+      .tb-narrative p { display: none; }
+      .tb-controls { border-inline-start: none; border-top: 1px solid var(--hair); overflow-x: auto; height: 34px; }
+      .cam-btn { padding: 0 11px; font-size: 10.5px; }
+      .nav-btn { padding: 0 12px; font-size: 11px; }
+      .drawer { width: 100%; bottom: 0; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+      .stage { clip-path: inset(0 0 0 0); }
+    }
+  </style>
+</head>
+<body>
+  <div id="frame">
+    <!-- VERTICAL CHAPTER SPINE -->
+    <aside class="spine" aria-label="فصل‌های ارائه">
+      <div class="spine-brand">PLOT 51 // JORDAN</div>
+      <div class="step-tabs" id="step-list">
+        <button class="step-btn" data-step="1"><span class="st-num">۰۱</span><span class="st-title">توده صلب</span></button>
+        <button class="step-btn" data-step="2"><span class="st-num">۰۲</span><span class="st-title">حفر حجمی</span></button>
+        <button class="step-btn" data-step="3"><span class="st-num">۰۳</span><span class="st-title">پلازا</span></button>
+        <button class="step-btn" data-step="4"><span class="st-num">۰۴</span><span class="st-title">پل دیاگرید</span></button>
+        <button class="step-btn" data-step="5"><span class="st-num">۰۵</span><span class="st-title">تاج داینامیک</span></button>
+        <button class="step-btn active" data-step="6"><span class="st-num">۰۶</span><span class="st-title">مدل نهایی</span></button>
+      </div>
+      <div class="spine-scale">1:1</div>
+    </aside>
+
+    <!-- 3D EXHIBITION STAGE -->
+    <main class="stage">
+      <canvas id="viewport"></canvas>
+      <div id="labels-layer"></div>
+
+      <div class="stage-top">
+        <div class="exhibit-meta">
+          <span class="exhibit-kicker" id="info-kicker">فصل ۰۶ از ۰۶ · فاز نهایی</span>
+          <span class="exhibit-sub">۲۶٫۳۶ × ۹۶٫۳۶ متر · سطح اشغال ۴۹٫۱٪ · ارتفاع +۳۸٫۱۰ متر</span>
+        </div>
+        <div class="top-tools">
+          <button class="t-btn" id="btn-turntable" title="چرخش آرام (R)">چرخش آرام</button>
+          <button class="t-btn" id="btn-layers">لایه‌ها و نما</button>
+          <button class="t-btn" id="btn-specs">مشخصات</button>
+          <button class="t-btn" id="btn-cinema" title="نمایش خالص (H)">تمام‌صفحه</button>
+        </div>
+      </div>
+
+      <button class="cinema-exit" id="btn-cinema-exit">خروج از تمام‌صفحه (Esc)</button>
+    </main>
+
+    <!-- BOTTOM ARCHITECTURAL TITLE-BLOCK -->
+    <footer class="titleblock">
+      <div class="tb-narrative" id="step-info">
+        <span class="reveal-line"><h1 id="info-title">نورپردازی معماری و مدل نهایی پلاک ۵۱</h1></span>
+        <span class="reveal-line"><p id="info-text">تکمیل صحنه با نورپردازی دراماتیک دره شلینگ و ورودی قیف چوبی، در کنار کل مجموعه پلازا، پل دیاگرید، پوسته داینامیک و روف‌گاردن.</p></span>
+      </div>
+      <div class="tb-controls">
+        <div class="cam-group" role="group" aria-label="زاویه‌های دوربین">
+          <button class="cam-btn active" data-cam="iso">پرسپکتیو</button>
+          <button class="cam-btn" data-cam="section">مقطع</button>
+          <button class="cam-btn" data-cam="top">پلان</button>
+          <button class="cam-btn" data-cam="south">ظفر</button>
+          <button class="cam-btn" data-cam="north">ناصری</button>
+        </div>
+        <div class="nav-group">
+          <button class="nav-btn" id="btn-prev" title="گام قبلی (→)">→ قبلی</button>
+          <button class="nav-btn" id="btn-next" title="گام بعدی (← یا Space)">بعدی ←</button>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- SLIDE-OUT ARCHITECTURAL DRAWER: LAYERS & KINETIC -->
+  <section class="drawer" id="pop-layers" aria-label="لایه‌های مدل">
+    <div class="drawer-head">
+      <span class="drawer-title">لایه‌ها و پوسته داینامیک</span>
+      <button class="drawer-close" data-close="pop-layers">بستن ✕</button>
+    </div>
+    <div>
+      <div class="sec-label"><span>لایه‌های تحلیل سه‌بعدی</span><span class="en-mono">LAYERS</span></div>
+      <div class="toggle-grid">
+        <button class="tog" id="tog-labels">برچسب‌ها</button>
+        <button class="tog" id="tog-sun">آفتاب زمستان ۳۰٫۸°</button>
+        <button class="tog" id="tog-summer">آفتاب تابستان ۷۷٫۷°</button>
+        <button class="tog" id="tog-basement">زیرزمین (۱- تا ۵-)</button>
+        <button class="tog" id="tog-grid">آکس‌بندی ۸٫۲۰ م</button>
+        <button class="tog" id="tog-struct">سازه و برشی</button>
+        <button class="tog" id="tog-explode">نمای منفجرشده</button>
+        <button class="tog" id="tog-neighbors">بافت همسایه</button>
+        <button class="tog" id="tog-cores" style="grid-column: 1 / -1;">هسته‌ها و مسیر آسانسور VIP</button>
+      </div>
+    </div>
+    <div class="kinetic-box">
+      <div class="kinetic-head">
+        <span>پوسته داینامیک هیئت‌مدیره (+۷/+۸)</span>
+        <span class="kinetic-val" id="kinetic-readout">موج نیمه‌باز ۵۵٪</span>
+      </div>
+      <input type="range" id="kinetic-slider" class="kinetic-slider" min="0" max="100" value="55" aria-label="باز و بسته‌شدن پوسته داینامیک هیئت‌مدیره" />
+      <div class="kinetic-row">
+        <span>صلب (محرمانه)</span>
+        <button type="button" class="kinetic-wave-btn on" id="tog-kinetic-wave">حرکت موجی زنده</button>
+        <span>نرم (البرز)</span>
+      </div>
+    </div>
+    <div class="kinetic-box">
+      <div class="kinetic-head">
+        <span>ساعت تابش آفتاب (تهران)</span>
+        <span class="kinetic-val" id="sun-readout">۱۳:۳۰ (بعدازظهر)</span>
+      </div>
+      <input type="range" id="sun-slider" class="kinetic-slider" min="6" max="18" step="0.25" value="13.5" aria-label="تغییر ساعت تابش آفتاب" />
+      <div class="kinetic-row">
+        <span>۰۶:۰۰ طلوع (شرق)</span>
+        <span>۱۲:۰۰ ظهر</span>
+        <span>۱۸:۰۰ غروب (غرب)</span>
+      </div>
+    </div>
+    <div class="kinetic-box">
+      <div class="kinetic-head">
+        <span>شفافیت بافت همسایه</span>
+        <span class="kinetic-val" id="neighbor-readout">۳۲٪</span>
+      </div>
+      <input type="range" id="neighbor-slider" class="kinetic-slider" min="5" max="100" step="1" value="32" aria-label="تنظیم شفافیت بافت همسایه" />
+      <div class="kinetic-row">
+        <span>شبح محو (۵٪)</span>
+        <span>صلب کامل (۱۰۰٪)</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE-OUT ARCHITECTURAL DRAWER: SPECS & LEGEND -->
+  <section class="drawer" id="pop-specs" aria-label="مشخصات پروژه">
+    <div class="drawer-head">
+      <span class="drawer-title">مشخصات فنی و راهنمای حجم‌ها</span>
+      <button class="drawer-close" data-close="pop-specs">بستن ✕</button>
+    </div>
+    <div>
+      <div class="sec-label"><span>شاخص‌های کلیدی پلاک ۵۱</span><span class="en-mono">METRICS</span></div>
+      <div class="metrics">
+        <div class="m-item"><span class="m-label">ابعاد زمین</span><span class="m-val">۲۶٫۳۶ × ۹۶٫۳۶ م</span></div>
+        <div class="m-item"><span class="m-label">سطح اشغال</span><span class="m-val">۱٬۲۴۸ م.م (۴۹٫۱٪)</span></div>
+        <div class="m-item"><span class="m-label">دهانه طول / عرض</span><span class="m-val">۸٫۲۰ / ۶٫۲۰–۱۰٫۸۰ م</span></div>
+        <div class="m-item"><span class="m-label">تراز بام / پی</span><span class="m-val">+۳۸٫۱۰ / -۱۶٫۲۰ م</span></div>
+      </div>
+    </div>
+    <div>
+      <div class="sec-label"><span>راهنمای رنگ‌بندی</span><span class="en-mono">KEY</span></div>
+      <div class="legend">
+        <div class="leg-row"><span class="swatch" style="background:#EAE5DA"></span><span>بلوک جنوبی و شمالی (شرکت‌های زیرمجموعه)</span></div>
+        <div class="leg-row"><span class="swatch" style="background:#1D1E21"></span><span>پل دیاگرید ذغالی شلینگ + دره شلینگ و پوسته دودی ظفر</span></div>
+        <div class="leg-row"><span class="swatch" style="background:#0B0B0B"></span><span>تاج داینامیک (+۷/+۸) + BIPV (فقط جبهه‌های آفتاب‌گیر جنوب)</span></div>
+        <div class="leg-row"><span class="swatch" style="background:#C81D25"></span><span>لابی VIP تراز ۱- و شاخه عمودی غیرمتقاطع</span></div>
+        <div class="leg-row"><span class="swatch" style="background:#2D6A4F"></span><span>حیاط عرضی، گودال باغچه و بام سبز</span></div>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const canvas = document.getElementById('viewport');
+    const labelsLayer = document.getElementById('labels-layer');
+
+    const isMobileInit = window.innerWidth <= 960;
+    const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'high-performance' });
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, isMobileInit ? 1.5 : 2));
+    renderer.shadowMap.enabled = true;
+    renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 1.04;
+    renderer.outputEncoding = THREE.sRGBEncoding;
+
+    const scene = new THREE.Scene();
+    scene.fog = new THREE.Fog(0xeae6dc, 230, 440);
+    const camera = new THREE.PerspectiveCamera(36, 1, 1, 800);
+
+    // Orbit controller (self-contained, zero external OrbitControls dependency)
+    const camState = {
+      target: new THREE.Vector3(0, 14, 42.0),
+      theta: 2.36,
+      phi: 1.12,
+      radius: 146,
+      goalTarget: new THREE.Vector3(0, 14, 42.0),
+      goalTheta: 2.36,
+      goalPhi: 1.12,
+      goalRadius: 146,
+      dragging: false,
+      rightDrag: false,
+      lastX: 0, lastY: 0
+    };
+
+    function updateCameraImmediate() {
+      const sinPhi = Math.sin(camState.phi);
+      camera.position.set(
+        camState.target.x + camState.radius * sinPhi * Math.sin(camState.theta),
+        camState.target.y + camState.radius * Math.cos(camState.phi),
+        camState.target.z + camState.radius * sinPhi * Math.cos(camState.theta)
+      );
+      camera.lookAt(camState.target);
+    }
+
+    const activePointers = new Map();
+    let lastPinchDist = 0;
+    let lastPinchMid = { x: 0, y: 0 };
+
+    function getPinchStats() {
+      const pts = Array.from(activePointers.values());
+      const dx = pts[0].x - pts[1].x;
+      const dy = pts[0].y - pts[1].y;
+      return {
+        dist: Math.hypot(dx, dy),
+        mx: (pts[0].x + pts[1].x) * 0.5,
+        my: (pts[0].y + pts[1].y) * 0.5
+      };
+    }
+
+    canvas.addEventListener('pointerdown', (e) => {
+      activePointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+      canvas.setPointerCapture(e.pointerId);
+      if (activePointers.size === 1) {
+        camState.dragging = true;
+        camState.rightDrag = (e.button === 2 || e.shiftKey);
+        camState.lastX = e.clientX; camState.lastY = e.clientY;
+      } else if (activePointers.size === 2) {
+        const st = getPinchStats();
+        lastPinchDist = st.dist;
+        lastPinchMid = { x: st.mx, y: st.my };
+      }
+    });
+    canvas.addEventListener('pointermove', (e) => {
+      if (!activePointers.has(e.pointerId)) return;
+      activePointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+      if (activePointers.size === 2) {
+        const st = getPinchStats();
+        if (lastPinchDist > 4) {
+          const scale = lastPinchDist / Math.max(st.dist, 4);
+          camState.goalRadius = Math.max(38, Math.min(260, camState.goalRadius * scale));
+        }
+        const panSpeed = camState.radius * 0.0014;
+        const right = new THREE.Vector3();
+        camera.getWorldDirection(right);
+        right.cross(camera.up).normalize();
+        camState.goalTarget.addScaledVector(right, -(st.mx - lastPinchMid.x) * panSpeed);
+        camState.goalTarget.y += (st.my - lastPinchMid.y) * panSpeed;
+        lastPinchDist = st.dist;
+        lastPinchMid = { x: st.mx, y: st.my };
+        return;
+      }
+      if (!camState.dragging) return;
+      const dx = e.clientX - camState.lastX;
+      const dy = e.clientY - camState.lastY;
+      camState.lastX = e.clientX; camState.lastY = e.clientY;
+      if (camState.rightDrag) {
+        const panSpeed = camState.radius * 0.0012;
+        const right = new THREE.Vector3();
+        camera.getWorldDirection(right);
+        right.cross(camera.up).normalize();
+        camState.goalTarget.addScaledVector(right, -dx * panSpeed);
+        camState.goalTarget.y += dy * panSpeed;
+      } else {
+        camState.goalTheta -= dx * 0.0065;
+        camState.goalPhi = Math.max(0.08, Math.min(Math.PI * 0.68, camState.goalPhi - dy * 0.0065));
+      }
+    });
+    function releasePointer(e) {
+      activePointers.delete(e.pointerId);
+      if (activePointers.size === 1) {
+        const rem = Array.from(activePointers.values())[0];
+        camState.lastX = rem.x; camState.lastY = rem.y;
+        camState.rightDrag = false;
+      } else if (activePointers.size === 0) {
+        camState.dragging = false;
+      }
+    }
+    canvas.addEventListener('pointerup', releasePointer);
+    canvas.addEventListener('pointercancel', releasePointer);
+    canvas.addEventListener('contextmenu', (e) => e.preventDefault());
+    canvas.addEventListener('wheel', (e) => {
+      e.preventDefault();
+      camState.goalRadius = Math.max(45, Math.min(260, camState.goalRadius * (1 + e.deltaY * 0.001)));
+    }, { passive: false });
+
+    // Studio Maquette Lighting + Procedural Sky/Studio IBL Environment
+    const pmrem = new THREE.PMREMGenerator(renderer);
+    pmrem.compileEquirectangularShader();
+    const envCanvas = document.createElement('canvas');
+    envCanvas.width = 512; envCanvas.height = 256;
+    const ectx = envCanvas.getContext('2d');
+    const skyGrad = ectx.createLinearGradient(0, 0, 0, 256);
+    skyGrad.addColorStop(0.0, '#bcd0e4');
+    skyGrad.addColorStop(0.45, '#f6f3ec');
+    skyGrad.addColorStop(0.52, '#ebe6dc');
+    skyGrad.addColorStop(1.0, '#b8b2a6');
+    ectx.fillStyle = skyGrad;
+    ectx.fillRect(0, 0, 512, 256);
+    // Warm sun specular lobe for glass & brass reflections
+    const sunSpot = ectx.createRadialGradient(340, 76, 4, 340, 76, 75);
+    sunSpot.addColorStop(0.0, 'rgba(255, 250, 235, 1.0)');
+    sunSpot.addColorStop(0.35, 'rgba(255, 240, 210, 0.55)');
+    sunSpot.addColorStop(1.0, 'rgba(255, 240, 210, 0.0)');
+    ectx.fillStyle = sunSpot;
+    ectx.fillRect(250, 0, 180, 160);
+    const envTex = new THREE.CanvasTexture(envCanvas);
+    envTex.mapping = THREE.EquirectangularReflectionMapping;
+    envTex.encoding = THREE.sRGBEncoding;
+    scene.environment = pmrem.fromEquirectangular(envTex).texture;
+    envTex.dispose();
+    pmrem.dispose();
+
+    const hemiLight = new THREE.HemisphereLight(0xfdfbf7, 0xc8c3b8, 0.85);
+    scene.add(hemiLight);
+
+    const sunLight = new THREE.DirectionalLight(0xfff7ea, 1.12);
+    sunLight.position.set(55, 88, -30);
+    sunLight.target.position.set(0, 12, 48.18);
+    scene.add(sunLight.target);
+    sunLight.castShadow = true;
+    sunLight.shadow.mapSize.set(isMobileInit ? 1024 : 2048, isMobileInit ? 1024 : 2048);
+    sunLight.shadow.radius = 2.6;
+    sunLight.shadow.bias = -0.0004;
+    sunLight.shadow.normalBias = 0.02;
+    sunLight.shadow.camera.left = -62; sunLight.shadow.camera.right = 62;
+    sunLight.shadow.camera.top = 72; sunLight.shadow.camera.bottom = -72;
+    sunLight.shadow.camera.near = 10; sunLight.shadow.camera.far = 240;
+    scene.add(sunLight);
+
+    const fillLight = new THREE.DirectionalLight(0xdce8f5, 0.36);
+    fillLight.position.set(-70, 50, 120);
+    scene.add(fillLight);
+
+    // Subtle Studio Shadow Catcher Floor (depthWrite: false so it never clips underground!)
+    const shadowFloor = new THREE.Mesh(
+      new THREE.PlaneGeometry(360, 360),
+      new THREE.ShadowMaterial({ opacity: 0.14, depthWrite: false })
+    );
+    shadowFloor.rotation.x = -Math.PI / 2;
+    shadowFloor.position.set(0, -0.32, 48.18);
+    shadowFloor.receiveShadow = true;
+    scene.add(shadowFloor);
+
+    // Procedural PBR Textures (Travertine Stone, Exposed Concrete, Timber Grain, Water Ripples)
+    function makeProceduralTex(type, repeatX, repeatY) {
+      const c = document.createElement('canvas');
+      c.width = 256; c.height = 256;
+      const ctx = c.getContext('2d');
+      if (type === 'stone') {
+        ctx.fillStyle = '#e8e3d9';
+        ctx.fillRect(0, 0, 256, 256);
+        for (let y = 0; y < 256; y += 2) {
+          const v = 225 + Math.sin(y * 0.18) * 8 + (Math.random() - 0.5) * 10;
+          ctx.fillStyle = `rgb(${v},${v - 4},${v - 11})`;
+          ctx.fillRect(0, y, 256, 2);
+        }
+        ctx.strokeStyle = 'rgba(90,82,70,0.12)';
+        ctx.lineWidth = 1;
+        for (let y = 64; y < 256; y += 64) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(256, y); ctx.stroke(); }
+        for (let x = 128; x < 256; x += 128) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, 256); ctx.stroke(); }
+      } else if (type === 'concrete') {
+        ctx.fillStyle = '#cfcdc5';
+        ctx.fillRect(0, 0, 256, 256);
+        for (let i = 0; i < 2400; i++) {
+          const v = 195 + (Math.random() - 0.5) * 24;
+          ctx.fillStyle = `rgb(${v},${v - 1},${v - 4})`;
+          ctx.fillRect(Math.random() * 256, Math.random() * 256, 2, 2);
+        }
+        ctx.strokeStyle = 'rgba(40,40,38,0.10)';
+        ctx.strokeRect(0, 0, 256, 128);
+      } else if (type === 'wood') {
+        ctx.fillStyle = '#9c7650';
+        ctx.fillRect(0, 0, 256, 256);
+        for (let y = 0; y < 256; y += 2) {
+          const v = Math.sin(y * 0.25) * 14 + (Math.random() - 0.5) * 12;
+          ctx.fillStyle = `rgb(${156 + v},${118 + v * 0.8},${80 + v * 0.6})`;
+          ctx.fillRect(0, y, 256, 2);
+        }
+      } else if (type === 'water') {
+        ctx.fillStyle = '#808080';
+        ctx.fillRect(0, 0, 256, 256);
+        for (let i = 0; i < 420; i++) {
+          const v = 128 + (Math.random() - 0.5) * 32;
+          ctx.fillStyle = `rgb(${v},${v},${v})`;
+          ctx.fillRect(Math.random() * 256, Math.random() * 256, 14, 2);
+        }
+      } else if (type === 'asphalt') {
+        ctx.fillStyle = '#2d2f34';
+        ctx.fillRect(0, 0, 256, 256);
+        for (let i = 0; i < 5200; i++) {
+          const v = 38 + Math.random() * 28;
+          ctx.fillStyle = `rgb(${v},${v + 1},${v + 3})`;
+          ctx.fillRect(Math.random() * 256, Math.random() * 256, 2, 2);
+        }
+      }
+      const tex = new THREE.CanvasTexture(c);
+      tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
+      tex.repeat.set(repeatX, repeatY);
+      tex.anisotropy = 4;
+      if (type !== 'water') tex.encoding = THREE.sRGBEncoding;
+      return tex;
+    }
+
+    const texStone = makeProceduralTex('stone', 3, 3);
+    const texConcrete = makeProceduralTex('concrete', 2, 2);
+    const texWood = makeProceduralTex('wood', 2, 2);
+    const texWaterBump = makeProceduralTex('water', 4, 4);
+    const texAsphalt = makeProceduralTex('asphalt', 10, 3);
+
+    // Materials (Photorealistic PBR Maquette + IBL Reflections)
+    const matSite = new THREE.MeshStandardMaterial({ color: 0xebeae4, map: texStone, bumpMap: texStone, bumpScale: 0.04, roughness: 0.88 });
+    const matStreet = new THREE.MeshStandardMaterial({ color: 0xffffff, map: texAsphalt, bumpMap: texAsphalt, bumpScale: 0.045, roughness: 0.86, metalness: 0.04 });
+    const matCurb = new THREE.MeshStandardMaterial({ color: 0xc2c0b8, roughness: 0.88 });
+    const matLimestone = new THREE.MeshStandardMaterial({ color: 0xf2ede4, map: texStone, bumpMap: texStone, bumpScale: 0.06, roughness: 0.64, metalness: 0.04, envMapIntensity: 0.8 });
+    const matConcrete = new THREE.MeshStandardMaterial({ color: 0xd8d6ce, map: texConcrete, bumpMap: texConcrete, bumpScale: 0.05, roughness: 0.78, envMapIntensity: 0.65 });
+    const matSlabCore = new THREE.MeshStandardMaterial({ color: 0xddd6c9, roughness: 0.82, emissive: 0x332818, emissiveIntensity: 0.24 });
+    const matGlass = new THREE.MeshPhysicalMaterial({
+      color: 0x9bb8c9, roughness: 0.06, metalness: 0.14,
+      transparent: true, opacity: 0.42, reflectivity: 0.95, clearcoat: 1.0, clearcoatRoughness: 0.05, envMapIntensity: 1.35
+    });
+    const matBronze = new THREE.MeshStandardMaterial({ color: 0x7c5636, roughness: 0.28, metalness: 0.65, envMapIntensity: 1.15 });
+    const matCrown = new THREE.MeshStandardMaterial({ color: 0x1a1a1a, roughness: 0.45, metalness: 0.28, envMapIntensity: 0.9 });
+    const matCharcoalSteel = new THREE.MeshStandardMaterial({ color: 0x1e2026, roughness: 0.32, metalness: 0.68, envMapIntensity: 1.25 });
+    const matWarmBrass = new THREE.MeshStandardMaterial({ color: 0xc89958, roughness: 0.22, metalness: 0.82, emissive: 0x2a1a08, emissiveIntensity: 0.28, envMapIntensity: 1.4 });
+    const matDarkGlass = new THREE.MeshPhysicalMaterial({
+      color: 0x567589, roughness: 0.05, metalness: 0.2,
+      transparent: true, opacity: 0.50, reflectivity: 0.96, clearcoat: 1.0, clearcoatRoughness: 0.04, envMapIntensity: 1.45
+    });
+    const matClearLowE = new THREE.MeshPhysicalMaterial({
+      color: 0xdaf0f8, roughness: 0.03, metalness: 0.05,
+      transparent: true, opacity: 0.24, reflectivity: 0.92, clearcoat: 1.0, clearcoatRoughness: 0.02, envMapIntensity: 1.15
+    });
+    const bipvCanvas = document.createElement('canvas');
+    bipvCanvas.width = 128; bipvCanvas.height = 128;
+    const bctx = bipvCanvas.getContext('2d');
+    bctx.fillStyle = '#16293d';
+    bctx.fillRect(0, 0, 128, 128);
+    bctx.strokeStyle = 'rgba(130, 185, 235, 0.28)';
+    bctx.lineWidth = 2;
+    for (let p = 0; p < 128; p += 32) {
+      bctx.beginPath(); bctx.moveTo(p, 0); bctx.lineTo(p, 128); bctx.stroke();
+      bctx.beginPath(); bctx.moveTo(0, p); bctx.lineTo(128, p); bctx.stroke();
+    }
+    const texBIPV = new THREE.CanvasTexture(bipvCanvas);
+    texBIPV.wrapS = texBIPV.wrapT = THREE.RepeatWrapping;
+    texBIPV.repeat.set(8, 2);
+    texBIPV.encoding = THREE.sRGBEncoding;
+    const matBIPVGlass = new THREE.MeshPhysicalMaterial({
+      color: 0xffffff, map: texBIPV, roughness: 0.08, metalness: 0.42,
+      transparent: true, opacity: 0.78, reflectivity: 0.98, clearcoat: 1.0, clearcoatRoughness: 0.04, envMapIntensity: 1.65
+    });
+    const matGreen = new THREE.MeshStandardMaterial({ color: 0x3b6e4c, roughness: 0.90 });
+    const matLawnLight = new THREE.MeshStandardMaterial({ color: 0x528863, roughness: 0.88 });
+    const matTreeCanopy = new THREE.MeshStandardMaterial({ color: 0x3e7350, roughness: 0.86, flatShading: true });
+    const matTreeLight = new THREE.MeshStandardMaterial({ color: 0x5c946d, roughness: 0.84, flatShading: true });
+    const matWater = new THREE.MeshPhysicalMaterial({
+      color: 0x214654, roughness: 0.04, metalness: 0.22, reflectivity: 0.98, clearcoat: 1.0,
+      bumpMap: texWaterBump, bumpScale: 0.03, envMapIntensity: 1.5
+    });
+    const matWood = new THREE.MeshStandardMaterial({ color: 0xb48c64, map: texWood, bumpMap: texWood, bumpScale: 0.05, roughness: 0.68 });
+    const matSoil = new THREE.MeshStandardMaterial({ color: 0x4f4338, roughness: 0.95 });
+    const matVip = new THREE.MeshStandardMaterial({ color: 0xc81d25, roughness: 0.38, transparent: true, opacity: 0.85, depthWrite: false });
+    const matBasement = new THREE.MeshStandardMaterial({ color: 0x999790, roughness: 0.85, transparent: true, opacity: 0.28, depthWrite: false });
+    const matNeighbor = new THREE.MeshStandardMaterial({ color: 0xdad8d0, roughness: 0.92, transparent: true, opacity: 0.32, depthWrite: false });
+    const matCore = new THREE.MeshStandardMaterial({ color: 0x2f5d8c, roughness: 0.45, transparent: true, opacity: 0.78 });
+    const matPV = new THREE.MeshStandardMaterial({ color: 0x1a2433, roughness: 0.16, metalness: 0.72, envMapIntensity: 1.3 });
+    const edgeMat = new THREE.LineBasicMaterial({ color: 0x0b0b0b, transparent: true, opacity: 0.22 });
+
+    function makeBox(w, h, d, mat, x, y, z, addEdges = true) {
+      const geo = new THREE.BoxGeometry(w, h, d);
+      const mesh = new THREE.Mesh(geo, mat);
+      mesh.position.set(x, y, z);
+      mesh.castShadow = true;
+      mesh.receiveShadow = true;
+      if (addEdges) {
+        const edges = new THREE.LineSegments(new THREE.EdgesGeometry(geo), edgeMat);
+        mesh.add(edges);
+      }
+      return mesh;
+    }
+
+    // Crisp structural steel strut between two 3D points (for Diagrid exoskeleton)
+    function makeStrut(p1, p2, w, h, mat, addEdges = true) {
+      const vec = new THREE.Vector3().subVectors(p2, p1);
+      const len = vec.length();
+      const geo = new THREE.BoxGeometry(w, h, len);
+      const mesh = new THREE.Mesh(geo, mat);
+      mesh.position.copy(p1).add(p2).multiplyScalar(0.5);
+      mesh.lookAt(p2);
+      mesh.castShadow = true;
+      mesh.receiveShadow = true;
+      if (addEdges) {
+        mesh.add(new THREE.LineSegments(new THREE.EdgesGeometry(geo), edgeMat));
+      }
+      return mesh;
+    }
+
+    // Helper: Extrude a 2D polygon in XZ plane vertically from yBot to yBot + height (exact 3D angled/faceted prisms)
+    // Note: THREE.Shape is in XY; rotating mesh by -PI/2 around X maps (sx, sy) -> (x=sx, z=-sy), so we pass (x, -z)
+    function makePrismXZ(ptsXZ, yBot, height, mat, addEdges = true) {
+      const shape = new THREE.Shape();
+      ptsXZ.forEach(([x, z], i) => {
+        if (i === 0) shape.moveTo(x, -z);
+        else shape.lineTo(x, -z);
+      });
+      shape.closePath();
+      const geo = new THREE.ExtrudeGeometry(shape, { depth: height, bevelEnabled: false });
+      geo.rotateX(-Math.PI / 2);
+      const mesh = new THREE.Mesh(geo, mat);
+      mesh.position.y = yBot;
+      mesh.castShadow = true;
+      mesh.receiveShadow = true;
+      if (addEdges) {
+        mesh.add(new THREE.LineSegments(new THREE.EdgesGeometry(geo), edgeMat));
+      }
+      return mesh;
+    }
+
+    // Helper: Angled curtain wall + vertical fins along an edge from (x0,z0) to (x1,z1)
+    function makeAngledGlazing(x0, z0, x1, z1, yBot, height, glassMat, finMat, finCount = 6) {
+      const grp = new THREE.Group();
+      const dx = x1 - x0, dz = z1 - z0;
+      const len = Math.hypot(dx, dz);
+      const ang = -Math.atan2(dz, dx);
+      const glass = makeBox(len, height, 0.14, glassMat, (x0 + x1) / 2, yBot + height / 2, (z0 + z1) / 2, false);
+      glass.rotation.y = ang;
+      grp.add(glass);
+      for (let i = 1; i < finCount; i++) {
+        const t = i / finCount;
+        const fx = x0 + dx * t, fz = z0 + dz * t;
+        const fin = makeBox(0.12, height, 0.42, finMat, fx, yBot + height / 2, fz, false);
+        fin.rotation.y = ang;
+        grp.add(fin);
+      }
+      return grp;
+    }
+
+    // Monolithic 2-story institutional block (erases floor-by-floor residential/office scale)
+    function makeMonolithBlock(w, h, d, x, yBottom, zCenter, opts = {}) {
+      const grp = new THREE.Group();
+      const shellMat = opts.shellMat || matCharcoalSteel;
+      const glassMat = opts.glassMat || matDarkGlass;
+      const finMat = opts.finMat || matCharcoalSteel;
+      // Top & bottom thick structural fascia plates (hides intermediate floor slab)
+      grp.add(makeBox(w, 0.45, d, shellMat, x, yBottom + h - 0.225, zCenter, true));
+      grp.add(makeBox(w, 0.45, d, shellMat, x, yBottom + 0.225, zCenter, true));
+      // Warm timber soffit on underside when cantilevered
+      if (opts.soffitDepth) {
+        grp.add(makeBox(w - 0.4, 0.08, opts.soffitDepth, matWood, x, yBottom - 0.02, zCenter - d / 2 + opts.soffitDepth / 2 + 0.15, false));
+      }
+      // Solid monolithic side cheek walls (East & West) framing the shifted volume
+      grp.add(makeBox(0.55, h - 0.90, d, shellMat, x - w / 2 + 0.275, yBottom + h / 2, zCenter, true));
+      grp.add(makeBox(0.55, h - 0.90, d, shellMat, x + w / 2 - 0.275, yBottom + h / 2, zCenter, true));
+      // Deeply recessed interior core + continuous 8m tall curtain wall glass (zero intermediate horizontal mullions)
+      grp.add(makeBox(w - 1.5, h - 0.96, d - 1.5, matSlabCore, x, yBottom + h / 2, zCenter, false));
+      grp.add(makeBox(w - 1.1, h - 0.90, d - 0.70, glassMat, x, yBottom + h / 2, zCenter, false));
+      // Full-height vertical structural fins (2-story monumental rhythm)
+      const zSouth = zCenter - d / 2 + 0.22;
+      const zNorth = zCenter + d / 2 - 0.22;
+      const stepX = opts.finStep || 2.75;
+      for (let fx = x - w / 2 + stepX; fx < x + w / 2 - 0.8; fx += stepX) {
+        grp.add(makeBox(0.14, h - 0.90, 0.42, finMat, fx, yBottom + h / 2, zSouth, false));
+        grp.add(makeBox(0.14, h - 0.90, 0.24, finMat, fx, yBottom + h / 2, zNorth, false));
+      }
+      return grp;
+    }
+
+    // Tectonic floor plate: exposed slab + recessed interior core + Low-E glass curtain wall + mullions
+    function makeTectonicFloor(w, h, d, x, yBottom, zCenter, opts = {}) {
+      const grp = new THREE.Group();
+      const slabH = 0.30;
+      const wallH = h - slabH;
+      const recess = opts.recess ?? 0.35;
+      const facadeMat = opts.solidShell ? opts.solidShell : matGlass;
+
+      // Top floor/ceiling slab edge
+      grp.add(makeBox(w, slabH, d, opts.slabMat || matLimestone, x, yBottom + h - slabH / 2, zCenter, true));
+      // Recessed interior structural volume (gives real depth behind glazing)
+      grp.add(makeBox(w - 1.4, wallH - 0.04, d - 1.4, matSlabCore, x, yBottom + wallH / 2, zCenter, false));
+      // Curtain wall glazing envelope (supports per-face BIPV vs ultra-clear Low-E)
+      if (opts.southFaceMat || opts.northFaceMat) {
+        const innerW = w - recess * 2;
+        const zSouth = zCenter - d / 2 + recess;
+        const zNorth = zCenter + d / 2 - recess;
+        grp.add(makeBox(innerW, wallH, 0.10, opts.southFaceMat || facadeMat, x, yBottom + wallH / 2, zSouth, false));
+        grp.add(makeBox(innerW, wallH, 0.10, opts.northFaceMat || facadeMat, x, yBottom + wallH / 2, zNorth, false));
+        grp.add(makeBox(0.10, wallH, d - recess * 2, facadeMat, x - innerW / 2, yBottom + wallH / 2, zCenter, false));
+        grp.add(makeBox(0.10, wallH, d - recess * 2, facadeMat, x + innerW / 2, yBottom + wallH / 2, zCenter, false));
+      } else {
+        grp.add(makeBox(w - recess * 2, wallH, d - recess * 2, facadeMat, x, yBottom + wallH / 2, zCenter, false));
+      }
+
+      // Vertical mullions along North & South facades (every 4.10m = half of 8.20m structural bay)
+      if (!opts.noMullions) {
+        const zSouth = zCenter - d / 2 + recess;
+        const zNorth = zCenter + d / 2 - recess;
+        for (let mx = x - w / 2 + 1.2; mx <= x + w / 2 - 1.0; mx += 4.10) {
+          grp.add(makeBox(0.10, wallH, 0.14, matCrown, mx, yBottom + wallH / 2, zSouth, false));
+          grp.add(makeBox(0.10, wallH, 0.14, matCrown, mx, yBottom + wallH / 2, zNorth, false));
+        }
+      }
+      return grp;
+    }
+
+    // Architectural multi-branch tree with stone pit & two-tone botanical foliage
+    function makeArchTree(x, yBase, z, scale = 1) {
+      const t = new THREE.Group();
+      // Square architectural tree-pit curb
+      const pit = makeBox(1.5 * scale, 0.16, 1.5 * scale, matLimestone, 0, 0.08, 0, false);
+      const soil = makeBox(1.25 * scale, 0.18, 1.25 * scale, matSoil, 0, 0.09, 0, false);
+      t.add(pit, soil);
+
+      const trunk = new THREE.Mesh(new THREE.CylinderGeometry(0.12 * scale, 0.18 * scale, 2.3 * scale, 6), matBronze);
+      trunk.position.set(0, 1.15 * scale, 0);
+      trunk.castShadow = true;
+      t.add(trunk);
+
+      const clusters = [
+        [0, 3.05, 0, 1.25, matTreeCanopy],
+        [-0.65, 2.55, 0.45, 0.92, matTreeLight],
+        [0.62, 2.65, -0.40, 0.98, matTreeCanopy],
+        [0.25, 3.45, 0.35, 0.78, matTreeLight]
+      ];
+      clusters.forEach(([cx, cy, cz, r, mat]) => {
+        const c = new THREE.Mesh(new THREE.IcosahedronGeometry(r * scale, 1), mat);
+        c.position.set(cx * scale, cy * scale, cz * scale);
+        c.castShadow = true;
+        c.receiveShadow = true;
+        t.add(c);
+      });
+      t.position.set(x, yBase, z);
+      return t;
+    }
+
+    function makeShrubBed(w, d, x, yBase, z) {
+      const g = new THREE.Group();
+      g.add(makeBox(w, 0.24, d, matLimestone, x, yBase + 0.12, z, false));
+      g.add(makeBox(w - 0.3, 0.26, d - 0.3, matGreen, x, yBase + 0.14, z, false));
+      const count = Math.max(2, Math.floor(Math.max(w, d) / 2.2));
+      for (let i = 0; i < count; i++) {
+        const t = (i + 0.5) / count - 0.5;
+        const sx = w >= d ? x + t * (w - 1.2) : x;
+        const sz = d > w ? z + t * (d - 1.2) : z;
+        const shrub = new THREE.Mesh(new THREE.IcosahedronGeometry(0.42, 1), i % 2 === 0 ? matTreeLight : matTreeCanopy);
+        shrub.position.set(sx, yBase + 0.44, sz);
+        shrub.scale.set(1.2, 0.72, 1.2);
+        shrub.castShadow = true;
+        g.add(shrub);
+      }
+      return g;
+    }
+
+    // 1:1 Architectural Scale Figure (1.75m tall silhouette)
+    const matPersonBody = new THREE.MeshStandardMaterial({ color: 0x1c1c1a, roughness: 0.72 });
+    const matPersonAccent = new THREE.MeshStandardMaterial({ color: 0x6b675e, roughness: 0.75 });
+    function makeScalePerson(x, yBase, z, rotY = 0, accent = false) {
+      const p = new THREE.Group();
+      const mat = accent ? matPersonAccent : matPersonBody;
+      const legs = new THREE.Mesh(new THREE.CylinderGeometry(0.14, 0.11, 0.85, 8), mat);
+      legs.position.y = 0.425;
+      const torso = new THREE.Mesh(new THREE.CylinderGeometry(0.18, 0.14, 0.62, 8), mat);
+      torso.position.y = 1.15;
+      const head = new THREE.Mesh(new THREE.SphereGeometry(0.13, 10, 8), mat);
+      head.position.y = 1.60;
+      legs.castShadow = true; torso.castShadow = true; head.castShadow = true;
+      p.add(legs, torso, head);
+      p.position.set(x, yBase, z);
+      p.rotation.y = rotY;
+      return p;
+    }
+
+    const root = new THREE.Group();
+    scene.add(root);
+
+    // 0. Base Ground, Sidewalks & Streets (Z=0 Zafar South, Z=96.36 Naseri North)
+    const groundGroup = new THREE.Group();
+    root.add(groundGroup);
+    const siteBase = makeBox(26.36, 0.3, 96.36, matSite, 0, -0.15, 48.18, true);
+    siteBase.castShadow = false;
+    groundGroup.add(siteBase);
+    // Zafar St (South, Z < 0) + sidewalk curb + crosswalk stripes + boulevard trees
+    const zafarWalk = makeBox(76, 0.22, 4.0, matCurb, 0, -0.11, -2.0, false);
+    const zafarSt = makeBox(76, 0.16, 14, matStreet, 0, -0.18, -11.0, false);
+    zafarWalk.castShadow = false; zafarSt.castShadow = false;
+    groundGroup.add(zafarWalk, zafarSt);
+    for (let cx = -10; cx <= 10; cx += 2.5) {
+      const stripe = makeBox(1.1, 0.02, 3.6, matSite, cx, -0.09, -6.2, false);
+      stripe.castShadow = false;
+      groundGroup.add(stripe);
+    }
+    [-19.5, -13.6, 10.8, 18.0].forEach(bx => {
+      groundGroup.add(makeArchTree(bx, 0.0, -2.2, 1.15));
+    });
+    // Sidewalk pedestrians along Zafar St
+    groundGroup.add(
+      makeScalePerson(-6.4, 0.0, -1.6, 0.4, false),
+      makeScalePerson(-5.7, 0.0, -2.1, -0.3, true),
+      makeScalePerson(13.2, 0.0, -1.8, 1.5, false)
+    );
+    // Naseri St (North, Z > 96.36) + sidewalk curb
+    const naseriWalk = makeBox(76, 0.22, 3.2, matCurb, 0, -0.11, 97.96, false);
+    const naseriSt = makeBox(76, 0.16, 11, matStreet, 0, -0.18, 105.06, false);
+    naseriWalk.castShadow = false; naseriSt.castShadow = false;
+    groundGroup.add(naseriWalk, naseriSt);
+
+    // Crisp dashed lane markings on Zafar & Naseri asphalt streets
+    for (let lx = -34; lx <= 34; lx += 5.5) {
+      const zDash = makeBox(2.6, 0.015, 0.16, matSite, lx, -0.09, -11.0, false);
+      const nDash = makeBox(2.6, 0.015, 0.16, matSite, lx, -0.09, 105.06, false);
+      zDash.castShadow = false; nDash.castShadow = false;
+      groundGroup.add(zDash, nDash);
+    }
+
+    // Moving Architectural Cars on Zafar & Naseri Streets
+    const matWheel = new THREE.MeshStandardMaterial({ color: 0x141414, roughness: 0.85 });
+    const matHeadlight = new THREE.MeshBasicMaterial({ color: 0xfff5d6 });
+    const matTaillight = new THREE.MeshBasicMaterial({ color: 0xd92626 });
+    function makeArchCar(bodyColor) {
+      const car = new THREE.Group();
+      const matBody = new THREE.MeshStandardMaterial({ color: bodyColor, roughness: 0.28, metalness: 0.45, envMapIntensity: 1.1 });
+      const body = makeBox(4.3, 0.62, 1.82, matBody, 0, 0.48, 0, false);
+      const cabin = makeBox(2.25, 0.56, 1.54, matDarkGlass, -0.18, 1.02, 0, false);
+      const roof = makeBox(1.85, 0.08, 1.50, matBody, -0.20, 1.31, 0, false);
+      car.add(body, cabin, roof);
+      [[-1.35, -0.84], [1.35, -0.84], [-1.35, 0.84], [1.35, 0.84]].forEach(([wx, wz]) => {
+        const w = new THREE.Mesh(new THREE.CylinderGeometry(0.32, 0.32, 0.22, 12), matWheel);
+        w.rotation.x = Math.PI / 2;
+        w.position.set(wx, 0.32, wz);
+        car.add(w);
+      });
+      // Headlights (+X front) & Taillights (-X rear)
+      [-0.62, 0.62].forEach(lz => {
+        const hl = new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.14, 0.26), matHeadlight);
+        hl.position.set(2.16, 0.52, lz);
+        const tl = new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.14, 0.28), matTaillight);
+        tl.position.set(-2.16, 0.54, lz);
+        car.add(hl, tl);
+      });
+      return car;
+    }
+
+    const carPalette = [0xf2efe9, 0x26282e, 0x8e9299, 0x5c4938, 0xc9c4ba, 0x3b4856];
+    const trafficDefs = [
+      { z: -14.2, dir: 1,  speed: 6.2, x: -28, color: carPalette[0] },
+      { z: -14.2, dir: 1,  speed: 6.2, x: -4,  color: carPalette[1] },
+      { z: -14.2, dir: 1,  speed: 6.2, x: 20,  color: carPalette[2] },
+      { z: -7.8,  dir: -1, speed: 5.5, x: 30,  color: carPalette[3] },
+      { z: -7.8,  dir: -1, speed: 5.5, x: 5,   color: carPalette[4] },
+      { z: -7.8,  dir: -1, speed: 5.5, x: -22, color: carPalette[5] },
+      { z: 102.8, dir: 1,  speed: 4.4, x: -24, color: carPalette[1] },
+      { z: 102.8, dir: 1,  speed: 4.4, x: 12,  color: carPalette[0] },
+      { z: 107.4, dir: -1, speed: 4.1, x: 22,  color: carPalette[2] },
+    ];
+    const trafficCars = trafficDefs.map(d => {
+      const mesh = makeArchCar(d.color);
+      mesh.position.set(d.x, -0.10, d.z);
+      mesh.rotation.y = d.dir > 0 ? 0 : Math.PI;
+      groundGroup.add(mesh);
+      return { mesh, ...d };
+    });
+
+    // Neighboring Party-Wall Buildings
+    const neighborsGroup = new THREE.Group();
+    root.add(neighborsGroup);
+    neighborsGroup.add(makeBox(18, 22, 34, matNeighbor, -22.5, 11, 28, true));
+    neighborsGroup.add(makeBox(18, 26, 30, matNeighbor, -22.5, 13, 76, true));
+    neighborsGroup.add(makeBox(18, 20, 32, matNeighbor, 22.5, 10, 26, true));
+    neighborsGroup.add(makeBox(18, 28, 32, matNeighbor, 22.5, 14, 74, true));
+
+    // Underground Group (Levels -1 to -5)
+    const basementGroup = new THREE.Group();
+    root.add(basementGroup);
+    for (let i = 0; i < 4; i++) {
+      const yMid = -4.20 - i * 3.00 - 1.50;
+      const bFloor = makeBox(25.36, 2.85, 80.1, matBasement, 0, yMid, 55.0, true);
+      bFloor.renderOrder = 2;
+      basementGroup.add(bFloor);
+    }
+    // VIP Lobby at Level -1 (Y = -4.20 to 0.00) under North Block facing Sunken Court (encloses VIP shaft at X=-4.58)
+    const vipLobby = makeBox(16.0, 4.0, 20.0, matVip, -1.5, -2.1, 79.76, true);
+    vipLobby.renderOrder = 4;
+    basementGroup.add(vipLobby);
+
+    // 5m Linear Ramp on West Strip (X = -9.68, entering from Naseri 2m setback Z=94.36 down to Level -1 at Z=66.36)
+    const rampLen = Math.hypot(28.0, 4.20);
+    const rampAngle = -Math.atan2(4.20, 28.0); // Negative X rotation: +Z (Naseri) is at Y=0, -Z (Courtyard) is at Y=-4.20
+    const rampDeck = makeBox(5.0, 0.35, rampLen, matCrown, 9.58, -2.10, 80.36, true);
+    rampDeck.rotation.x = rampAngle;
+    basementGroup.add(rampDeck);
+    // Ramp structural side retaining walls (6.20m West bay: +12.68 to +6.48 in Three.js +X=West)
+    basementGroup.add(makeBox(0.35, 4.20, 28.0, matConcrete, 12.38, -2.10, 80.36, true));
+    basementGroup.add(makeBox(0.35, 4.20, 28.0, matConcrete, 6.78, -2.10, 80.36, true));
+
+    // Sunken Court (گودال باغچه: 12m x 10m centered at Z = 54.86, Y = -4.20 to 0.00)
+    // Paved stone deck + reflecting water basin + raised planter beds + amphitheater steps + VIP glass wall
+    basementGroup.add(makeBox(12.0, 0.35, 10.0, matLimestone, 0, -4.02, 54.86, true));
+    // Reflecting water pool in Sunken Court
+    basementGroup.add(makeBox(5.2, 0.16, 4.0, matBronze, -0.6, -3.86, 55.6, false));
+    basementGroup.add(makeBox(4.8, 0.18, 3.6, matWater, -0.6, -3.84, 55.6, false));
+    // Raised botanical planter beds inside Sunken Court
+    basementGroup.add(makeShrubBed(3.2, 7.6, 3.9, -3.85, 54.86));
+    basementGroup.add(makeShrubBed(5.2, 1.6, -0.6, -3.85, 52.0));
+    // Retaining walls with horizontal architectural reveal bands
+    basementGroup.add(makeBox(0.4, 4.2, 10.4, matLimestone, -6.2, -2.1, 54.86, true));
+    basementGroup.add(makeBox(0.4, 4.2, 10.4, matLimestone, 6.2, -2.1, 54.86, true));
+    basementGroup.add(makeBox(12.8, 4.2, 0.4, matLimestone, 0, -2.1, 49.66, true));
+    // Horizontal bronze reveal strips on West & South sunken retaining walls
+    [-3.1, -2.1, -1.1].forEach(ry => {
+      basementGroup.add(makeBox(0.08, 0.08, 10.0, matBronze, -5.98, ry, 54.86, false));
+      basementGroup.add(makeBox(12.0, 0.08, 0.08, matBronze, 0, ry, 49.88, false));
+    });
+    // Mullioned glazed wall connecting Sunken Court directly to -1 VIP Lobby
+    basementGroup.add(makeBox(12.4, 4.2, 0.25, matGlass, 0, -2.1, 60.06, false));
+    [-4.0, 0, 4.0].forEach(mx => {
+      basementGroup.add(makeBox(0.14, 4.2, 0.34, matBronze, mx, -2.1, 60.06, false));
+    });
+    // Stepped stone & timber amphitheater stairs descending from ground (0.00) to Sunken Court (-4.00)
+    for (let s = 0; s < 6; s++) {
+      const sy = -3.80 + s * 0.66;
+      const sz = 50.6 + s * 1.3;
+      basementGroup.add(makeBox(2.4, 0.66, 1.32, matLimestone, -4.7, sy, sz, true));
+      basementGroup.add(makeBox(2.2, 0.08, 1.15, matWood, -4.7, sy + 0.35, sz, false));
+    }
+
+    // Layer 1 Group: Zafar Plaza + Courtyard Landscaping
+    const plazaGroup = new THREE.Group();
+    root.add(plazaGroup);
+    // === ZAFAR PLAZA: CLASH-FREE ARCHITECTURAL LANDSCAPE + SEAMLESS 10x10m FIRE PAD (CODE 3-12-3) ===
+    // 1. Unified load-bearing travertine plaza deck (Z=0.00..15.36, top Y=0.26)
+    plazaGroup.add(makeBox(25.36, 0.12, 15.36, matConcrete, 0, 0.06, 7.68, false));
+    plazaGroup.add(makeBox(25.36, 0.14, 15.36, matLimestone, 0, 0.19, 7.68, true));
+    // 1:1 Scale Visitors on Zafar Plaza & Water Canal Promenade
+    plazaGroup.add(
+      makeScalePerson(3.4, 0.26, 4.2, 0.6, false),
+      makeScalePerson(4.1, 0.26, 4.8, -0.8, true),
+      makeScalePerson(1.2, 0.26, 9.5, 0.2, false),
+      makeScalePerson(-4.2, 0.26, 6.4, 1.1, true),
+      makeScalePerson(2.1, 0.43, 13.9, 0.0, false)
+    );
+
+    // Clean transverse brass paving joints STRICTLY inside Central Promenade (X=-1.30..+5.90, aligned with Z=1.50..11.50 datum)
+    [1.50, 4.83, 8.17, 11.50].forEach(jz => {
+      plazaGroup.add(makeBox(7.20, 0.012, 0.06, matBronze, 2.30, 0.266, jz, false));
+    });
+
+    // 2. Band 1 — West Party-Wall Garden Plinth (X=+9.40..+12.50, Z=1.50..13.80): clean 0.80m gap to water canal
+    plazaGroup.add(makeBox(3.10, 0.42, 12.30, matLimestone, 10.95, 0.47, 7.65, true));
+    plazaGroup.add(makeBox(3.14, 0.03, 12.34, matWarmBrass, 10.95, 0.695, 7.65, false));
+    plazaGroup.add(makeShrubBed(2.65, 11.70, 10.95, 0.68, 7.65));
+    // 3 sculptural trees strictly centered inside the West planter plinth (zero overlap with walkways or benches)
+    [[10.95, 3.20, 0.92], [10.95, 7.65, 1.05], [10.95, 12.00, 0.88]].forEach(([tx, tz, sc]) => {
+      plazaGroup.add(makeArchTree(tx, 0.68, tz, sc));
+    });
+
+    // 3. Band 2 — West Axial Reflecting Water Garden (X=+6.00..+8.60, Z=1.50..11.50): aligned with Fire Pad datum, 1.10m clear of Entry Basin
+    plazaGroup.add(makeBox(2.60, 0.08, 10.00, matWarmBrass, 7.30, 0.29, 6.50, false));
+    plazaGroup.add(makeBox(2.36, 0.07, 9.76, matWater, 7.30, 0.30, 6.50, false));
+    // 4 clean floating limestone stepping pavers centered inside the water canal
+    [3.20, 5.40, 7.60, 9.80].forEach(pz => {
+      plazaGroup.add(makeBox(1.64, 0.03, 1.14, matWarmBrass, 7.30, 0.35, pz, false));
+      plazaGroup.add(makeBox(1.60, 0.06, 1.10, matLimestone, 7.30, 0.39, pz, true));
+    });
+
+    // 4. Band 3 — Central Arrival Promenade (X=-1.30..+5.90): Entrance Mirror Basin + Floating Travertine Bridge + 2 slim benches
+    plazaGroup.add(makeBox(7.20, 0.08, 2.60, matWarmBrass, 2.30, 0.29, 13.90, false));
+    plazaGroup.add(makeBox(6.96, 0.07, 2.36, matWater, 2.30, 0.30, 13.90, false));
+    plazaGroup.add(makeBox(4.80, 0.10, 3.20, matLimestone, 2.30, 0.38, 14.00, true));
+    plazaGroup.add(makeBox(0.08, 0.06, 3.20, matWarmBrass, 4.72, 0.43, 14.00, false));
+    plazaGroup.add(makeBox(0.08, 0.06, 3.20, matWarmBrass, -0.12, 0.43, 14.00, false));
+    [4.20, 8.80].forEach(bz => {
+      plazaGroup.add(makeBox(0.60, 0.06, 3.00, matWarmBrass, 5.05, 0.29, bz, false));
+      plazaGroup.add(makeBox(0.78, 0.28, 3.20, matLimestone, 5.05, 0.46, bz, true));
+      plazaGroup.add(makeBox(0.72, 0.06, 3.12, matWood, 5.05, 0.63, bz, false));
+    });
+
+    // 5. Band 4 — Seamless 10x10m East Fire-Truck Staging Pad (X=-11.40..-1.40, Z=1.50..11.50 — Clause 3-12-3)
+    //    Flush matte stone carpet (Y_top=0.276) + entry apron (Z=0.00..1.50), zero crossing lines from outside
+    plazaGroup.add(makeBox(10.00, 0.016, 1.50, matConcrete, -6.40, 0.268, 0.75, false));
+    plazaGroup.add(makeBox(10.00, 0.016, 10.00, matConcrete, -6.40, 0.268, 6.50, false));
+    [-8.07, -4.73].forEach(sx => {
+      plazaGroup.add(makeBox(0.05, 0.012, 9.90, matBronze, sx, 0.280, 6.50, false));
+    });
+    [-11.40, -1.40].forEach(fx => {
+      plazaGroup.add(makeBox(0.08, 0.014, 10.08, matWarmBrass, fx, 0.281, 6.50, false));
+    });
+    [1.50, 11.50].forEach(fz => {
+      plazaGroup.add(makeBox(10.08, 0.014, 0.08, matWarmBrass, -6.40, 0.281, fz, false));
+    });
+    // Slim East party-wall planter (X=-12.55..-11.65, Z=1.50..13.80 — flush with Z=1.50 datum, 0.25m clear of Fire Pad!)
+    plazaGroup.add(makeBox(0.90, 0.36, 12.30, matLimestone, -12.10, 0.44, 7.65, true));
+    plazaGroup.add(makeBox(0.94, 0.03, 12.34, matWarmBrass, -12.10, 0.635, 7.65, false));
+    plazaGroup.add(makeShrubBed(0.68, 11.80, -12.10, 0.62, 7.65));
+    // 6 Retractable Charcoal/Brass Bollards evenly spaced strictly on East Fire Pad curb (Z=0.45)
+    [-10.60, -8.92, -7.24, -5.56, -3.88, -2.20].forEach(bx => {
+      const bollard = new THREE.Mesh(new THREE.CylinderGeometry(0.11, 0.11, 0.82, 12), matCharcoalSteel);
+      bollard.position.set(bx, 0.67, 0.45);
+      bollard.castShadow = true;
+      const cap = new THREE.Mesh(new THREE.CylinderGeometry(0.115, 0.115, 0.07, 12), matWarmBrass);
+      cap.position.set(bx, 1.06, 0.45);
+      plazaGroup.add(bollard, cap);
+    });
+    // Warm architectural landscape uplight accent along West water garden
+    const plazaLight = new THREE.PointLight(0xffd79e, 0.70, 26);
+    plazaLight.position.set(7.3, 2.4, 6.5);
+    plazaGroup.add(plazaLight);
+
+    // Transverse Courtyard: paved limestone walkways with bronze joints + timber lounge decks
+    plazaGroup.add(makeBox(25.36, 0.22, 9.9, matLimestone, 0, 0.11, 44.91, false));
+    plazaGroup.add(makeBox(25.36, 0.22, 9.9, matLimestone, 0, 0.11, 64.81, false));
+    plazaGroup.add(makeBox(6.6, 0.22, 10.0, matLimestone, -9.38, 0.11, 54.86, false));
+    plazaGroup.add(makeBox(6.6, 0.22, 10.0, matLimestone, 9.38, 0.11, 54.86, false));
+    [6.48, -1.88].forEach(jx => {
+      plazaGroup.add(makeBox(0.08, 0.02, 9.8, matBronze, jx, 0.23, 44.91, false));
+      plazaGroup.add(makeBox(0.08, 0.02, 9.8, matBronze, jx, 0.23, 64.81, false));
+    });
+    // Framed lawn & shrub beds in Courtyard
+    plazaGroup.add(makeShrubBed(9.5, 6.2, -6.8, 0.22, 44.8));
+    plazaGroup.add(makeShrubBed(9.5, 6.2, 6.8, 0.22, 44.8));
+    plazaGroup.add(makeShrubBed(9.5, 6.2, -6.8, 0.22, 64.9));
+    plazaGroup.add(makeShrubBed(9.5, 6.2, 6.8, 0.22, 64.9));
+    // East & West Timber Courtyard Decks + Seating flanking Sunken Court
+    plazaGroup.add(makeBox(4.2, 0.14, 8.2, matWood, -9.4, 0.26, 54.86, false));
+    plazaGroup.add(makeBox(4.2, 0.14, 8.2, matWood, 9.4, 0.26, 54.86, false));
+    plazaGroup.add(makeBox(0.85, 0.42, 4.4, matWood, -8.2, 0.50, 54.86, false));
+    plazaGroup.add(makeBox(0.85, 0.42, 4.4, matWood, 8.2, 0.50, 54.86, false));
+
+    // Sunken court perimeter safety balustrade with bronze handrail
+    plazaGroup.add(makeBox(12.8, 1.0, 0.10, matGlass, 0, 0.62, 49.66, false));
+    plazaGroup.add(makeBox(12.8, 0.08, 0.14, matBronze, 0, 1.14, 49.66, false));
+    plazaGroup.add(makeBox(0.10, 1.0, 10.4, matGlass, -6.2, 0.62, 54.86, false));
+    plazaGroup.add(makeBox(0.14, 0.08, 10.4, matBronze, -6.2, 1.14, 54.86, false));
+    plazaGroup.add(makeBox(0.10, 1.0, 10.4, matGlass, 6.2, 0.62, 54.86, false));
+    plazaGroup.add(makeBox(0.14, 0.08, 10.4, matBronze, 6.2, 1.14, 54.86, false));
+
+    [[-9.2, 44.5, 1.0], [9.2, 44.5, 1.0], [-9.2, 65.2, 1.0], [9.2, 65.2, 1.0], [3.8, 54.86, 1.22]].forEach(([tx, tz, sc]) => {
+      const yBase = (tx === 3.8) ? -3.65 : 0.24;
+      plazaGroup.add(makeArchTree(tx, yBase, tz, sc));
+    });
+
+    // Main Structural Blocks Group
+    // Step 1 Group: Pure Solid Twin Monoliths (Exact Envelopes Before Carving)
+    const solidMassGroup = new THREE.Group();
+    root.add(solidMassGroup);
+    solidMassGroup.add(makeBox(25.36, 21.40, 24.60, matLimestone, 0, 10.70, 27.66, true));
+    solidMassGroup.add(makeBox(25.36, 29.40, 24.60, matLimestone, 0, 14.70, 82.06, true));
+
+    // Step 2 Animated Subtraction Ghost (Exact Shapes & Positions of Carved Voids)
+    const carveGhostGroup = new THREE.Group();
+    carveGhostGroup.visible = false;
+    root.add(carveGhostGroup);
+    const matCarveGhost = new THREE.MeshStandardMaterial({
+      color: 0xc29354, roughness: 0.35, metalness: 0.35,
+      transparent: true, opacity: 0.72, depthWrite: false
+    });
+    const carveFunnelVoid = makeBox(8.36, 9.00, 4.16, matCarveGhost, 2.30, 4.50, 17.44, true);
+    const carvePocket0 = makeBox(4.18, 4.00, 4.20, matCarveGhost, 4.39, 11.40, 17.46, true);
+    const carvePocket1 = makeBox(4.18, 4.00, 4.20, matCarveGhost, 0.21, 15.40, 17.46, true);
+    const carvePocket2 = makeBox(4.18, 4.00, 4.20, matCarveGhost, 4.39, 19.40, 17.46, true);
+    const carveNaseriVoid = makeBox(5.30, 4.40, 24.60, matCarveGhost, 9.58, 2.20, 82.06, true);
+    carveGhostGroup.add(carveFunnelVoid, carvePocket0, carvePocket1, carvePocket2, carveNaseriVoid);
+
+    const baseBlocksGroup = new THREE.Group();
+    root.add(baseBlocksGroup);
+    // === SOUTH BLOCK: LOCKED SCHELLING CANYON + UMBRA VEIL (+2..+6) + 4 GROUND/ENTRANCE (+0/+1) OPTIONS ===
+    const matSmokedMesh = new THREE.MeshStandardMaterial({
+      color: 0x3b3834, roughness: 0.42, metalness: 0.48,
+      transparent: true, opacity: 0.72
+    });
+    const matDarkWalnut = new THREE.MeshStandardMaterial({
+      color: 0x6b4426, roughness: 0.58, metalness: 0.08
+    });
+
+    // Shared Interior See-Through Lobby Floor, Speed-Gates & Reception
+    baseBlocksGroup.add(makeBox(8.36, 0.14, 20.50, matLimestone, 2.30, 0.07, 29.71, false));
+    baseBlocksGroup.add(makeBox(0.90, 1.05, 4.20, matCharcoalSteel, -1.10, 0.60, 27.50, true));
+    baseBlocksGroup.add(makeBox(0.94, 0.08, 4.24, matWarmBrass, -1.10, 1.15, 27.50, false));
+    [0.5, 2.3, 4.1].forEach(gx => {
+      baseBlocksGroup.add(makeBox(0.14, 1.05, 1.40, matCharcoalSteel, gx, 0.60, 31.20, false));
+    });
+
+    // LOCKED UPPER BODY (+2, +3, +4 -> Y=9.40..21.40): Schelling Canyon (Real Interlocking Usable Rooms + Sky Terraces!) + Smoked Titanium Umbra Veil
+    for (let f = 0; f < 3; f++) {
+      const yB = 9.40 + f * 4.00;
+      baseBlocksGroup.add(makeTectonicFloor(6.20, 4.00, 24.0, 9.58, yB, 27.96, {
+        solidShell: matDarkGlass, slabMat: matCharcoalSteel, noMullions: false
+      }));
+      baseBlocksGroup.add(makeTectonicFloor(10.80, 4.00, 24.0, -7.28, yB, 27.96, {
+        solidShell: matDarkGlass, slabMat: matCharcoalSteel, noMullions: false
+      }));
+      // Center Bay B-C (w=8.36, X=-1.88..+6.48): Split honestly into TWO 4.18m halves — NO hollow fake walls!
+      // One half is a REAL usable interior meeting/office room projecting forward to Z=16.00 (d=23.96m),
+      // while the other half steps back to Z=19.56 (d=20.40m) forming an open-air green sky-terrace!
+      const isEastRoom = (f % 2 === 0); // +2: East room / West terrace; +3: West room / East terrace; +4: East room / West terrace
+      const roomX = isEastRoom ? 0.21 : 4.39;
+      const terrX = isEastRoom ? 4.39 : 0.21;
+      // 1) Projecting Usable Interior Room (Z=16.00..39.96) with walnut-framed side & front panoramic glass
+      baseBlocksGroup.add(makeTectonicFloor(4.18, 4.00, 23.96, roomX, yB, 27.98, {
+        solidShell: matGlass, slabMat: matDarkWalnut, noMullions: false
+      }));
+      // Warm dark-walnut ceiling soffit & structural frame trim on the projecting room nose
+      baseBlocksGroup.add(makeBox(4.18, 0.28, 3.60, matDarkWalnut, roomX, yB + 0.14, 17.80, true));
+      baseBlocksGroup.add(makeBox(4.18, 0.28, 3.60, matDarkWalnut, roomX, yB + 3.86, 17.80, true));
+      baseBlocksGroup.add(makeBox(4.18, 0.08, 0.14, matWarmBrass, roomX, yB + 0.02, 16.02, false));
+      // 2) Recessed Half (Z=19.56..39.96) + Open-Air Green Sky-Terrace Deck (Z=16.00..19.56) right beside the projecting room!
+      baseBlocksGroup.add(makeTectonicFloor(4.18, 4.00, 20.40, terrX, yB, 29.76, {
+        solidShell: matGlass, slabMat: matDarkWalnut, noMullions: false
+      }));
+      baseBlocksGroup.add(makeBox(4.06, 0.16, 3.55, matDarkWalnut, terrX, yB + 0.08, 17.78, false));
+      baseBlocksGroup.add(makeShrubBed(3.60, 1.35, terrX, yB + 0.24, 17.00));
+      baseBlocksGroup.add(makeBox(4.06, 1.05, 0.08, matGlass, terrX, yB + 0.62, 16.08, false));
+      // Canyon outer walnut liner cheeks + brass reveal edges along Axes B & C
+      baseBlocksGroup.add(makeBox(0.24, 4.00, 4.10, matDarkWalnut, 6.36, yB + 2.00, 17.50, true));
+      baseBlocksGroup.add(makeBox(0.24, 4.00, 4.10, matDarkWalnut, -1.76, yB + 2.00, 17.50, true));
+      baseBlocksGroup.add(makeBox(0.08, 4.00, 0.14, matWarmBrass, 6.26, yB + 2.00, 15.32, false));
+      baseBlocksGroup.add(makeBox(0.08, 4.00, 0.14, matWarmBrass, -1.66, yB + 2.00, 15.32, false));
+    }
+
+    baseBlocksGroup.add(makeBox(6.20, 12.00, 0.14, matSmokedMesh, 9.58, 15.40, 15.20, false));
+    baseBlocksGroup.add(makeBox(10.80, 4.00, 0.14, matSmokedMesh, -7.28, 11.40, 15.20, false));
+    baseBlocksGroup.add(makeBox(10.80, 0.12, 1.60, matWarmBrass, -7.28, 13.48, 15.90, false));
+    baseBlocksGroup.add(makeShrubBed(9.6, 0.85, -7.28, 13.62, 15.80));
+    baseBlocksGroup.add(makeBox(10.80, 4.00, 0.14, matSmokedMesh, -7.28, 19.40, 15.20, false));
+    [9.40, 13.40, 17.40, 21.40].forEach(sy => {
+      baseBlocksGroup.add(makeBox(6.20, 0.08, 0.20, matWarmBrass, 9.58, sy, 15.16, false));
+      baseBlocksGroup.add(makeBox(10.80, 0.08, 0.20, matWarmBrass, -7.28, sy, 15.16, false));
+    });
+
+    // === LOCKED FINAL GROUND FLOOR & ENTRANCE (+0/+1): SOLID WEST CORE + WALNUT CANYON FUNNEL + WATER BRIDGE + CANOPY BLADE ===
+    {
+      const g = new THREE.Group();
+      baseBlocksGroup.add(g);
+      // West Core 1 solid obsidian + smoked mesh down to ground
+      g.add(makeBox(6.20, 9.40, 24.40, matCharcoalSteel, 9.58, 4.70, 27.76, true));
+      g.add(makeBox(6.20, 9.40, 0.14, matSmokedMesh, 9.58, 4.70, 15.20, false));
+      g.add(makeBox(6.20, 0.08, 0.20, matWarmBrass, 9.58, 4.70, 15.16, false));
+      // Center B-C Walnut Canyon Funnel descending smoothly into column-free lobby
+      g.add(makeBox(8.36, 0.34, 20.50, matCharcoalSteel, 2.30, 9.23, 29.71, true));
+      g.add(makeBox(8.20, 9.00, 0.12, matGlass, 2.30, 4.60, 19.52, false));
+      g.add(makeBox(8.20, 9.00, 0.12, matGlass, 2.30, 4.60, 39.88, false));
+      const leftWall = new THREE.Mesh(new THREE.BoxGeometry(0.36, 9.35, 4.45), matDarkWalnut);
+      leftWall.position.set(5.95, 4.70, 17.45);
+      leftWall.rotation.y = 0.16;
+      leftWall.castShadow = true;
+      const rightWall = new THREE.Mesh(new THREE.BoxGeometry(0.36, 9.35, 4.45), matDarkWalnut);
+      rightWall.position.set(-1.35, 4.70, 17.45);
+      rightWall.rotation.y = -0.16;
+      rightWall.castShadow = true;
+      const ceilingSoffit = makeBox(8.10, 0.14, 4.40, matWarmBrass, 2.30, 9.06, 17.45, false);
+      g.add(leftWall, rightWall, ceilingSoffit);
+      const drum = new THREE.Mesh(new THREE.CylinderGeometry(1.75, 1.75, 3.30, 24), matDarkGlass);
+      drum.position.set(2.30, 1.65, 19.52);
+      const drumCap = new THREE.Mesh(new THREE.CylinderGeometry(1.88, 1.88, 0.22, 24), matWarmBrass);
+      drumCap.position.set(2.30, 3.38, 19.52);
+      g.add(drum, drumCap);
+      // Calm smoked-glass East C-D ground bay
+      g.add(makeBox(10.80, 0.34, 21.76, matCharcoalSteel, -7.28, 9.23, 29.08, true));
+      g.add(makeBox(10.60, 9.00, 0.14, matDarkGlass, -7.28, 4.60, 18.25, false));
+      g.add(makeBox(10.60, 9.00, 0.14, matDarkGlass, -7.28, 4.60, 39.88, false));
+      for (let mx = -12.4; mx <= -2.1; mx += 2.55) {
+        g.add(makeBox(0.12, 9.00, 0.24, matCharcoalSteel, mx, 4.60, 18.25, false));
+      }
+      g.add(makeBox(10.80, 0.10, 2.80, matCharcoalSteel, -7.28, 9.08, 16.80, false));
+      // Razor-Thin Canopy Blade stays on Building (Water Basin & Bridge live in plazaGroup for clean Step 2 carving!)
+      g.add(makeBox(8.60, 0.20, 4.80, matCharcoalSteel, 2.30, 4.58, 15.00, true));
+      g.add(makeBox(8.50, 0.06, 4.70, matWarmBrass, 2.30, 4.46, 15.00, false));
+    }
+
+    // North Block Ground (+0: 5.40m) — West (+X) 6.20m bay sculpted as a STEALTH VIP RAMP PORTAL from Naseri!
+    // Ground +0: Clear regular glass on both South & North faces (zero BIPV in winter shadow)
+    baseBlocksGroup.add(makeTectonicFloor(19.16, 5.40, 24.60, -3.10, 0, 82.06, {
+      slabMat: matConcrete, southFaceMat: matClearLowE, northFaceMat: matClearLowE
+    }));
+    // Sculpted Obsidian-Charcoal VIP Tunnel Portal Frame (Bay A-B, X=+6.48..+12.68, Z=69.76..94.36)
+    baseBlocksGroup.add(makeBox(6.20, 0.95, 24.60, matCharcoalSteel, 9.58, 4.92, 82.06, true));
+    baseBlocksGroup.add(makeBox(0.45, 5.40, 24.60, matCharcoalSteel, 12.46, 2.70, 82.06, true));
+    baseBlocksGroup.add(makeBox(0.45, 5.40, 24.60, matCharcoalSteel, 6.70, 2.70, 82.06, true));
+    // Projecting architectural charcoal brow & brushed-brass portal threshold at Naseri mouth (Z=94.36..95.46)
+    baseBlocksGroup.add(makeBox(6.30, 0.42, 1.15, matCharcoalSteel, 9.58, 4.80, 94.90, true));
+    baseBlocksGroup.add(makeBox(5.60, 0.08, 0.16, matWarmBrass, 9.58, 4.46, 94.45, false));
+    // Illuminated warm brushed-brass ceiling guide ribs descending along the VIP ramp soffit!
+    for (let rz = 93.4; rz >= 71.0; rz -= 2.4) {
+      baseBlocksGroup.add(makeBox(4.80, 0.10, 0.14, matWarmBrass, 9.58, 4.40, rz, false));
+    }
+    const vipPortalGlow = new THREE.PointLight(0xffd79e, 0.75, 20);
+    vipPortalGlow.position.set(9.58, 3.6, 93.0);
+    baseBlocksGroup.add(vipPortalGlow);
+    // North Block Floors +1 to +6 (6 x 4.00m -> Y = 5.40 to 29.40)
+    // South face (courtyard): +1/+2 Clear Low-E (winter shadow), +3..+6 BIPV Solar Glass (unobstructed South sun)
+    // North face (Naseri & Alborz): Ultra-clear Low-E on ALL floors (zero BIPV)
+    for (let f = 0; f < 6; f++) {
+      const floorNum = f + 1;
+      baseBlocksGroup.add(makeTectonicFloor(25.36, 4.00, 24.60, 0, 5.40 + f * 4.00, 82.06, {
+        southFaceMat: floorNum >= 3 ? matBIPVGlass : matClearLowE,
+        northFaceMat: matClearLowE
+      }));
+    }
+
+    // Step 3 Group: Suspended Double-Height Schelling Bridge (+3 & +4) + Bypass Bridge (+2)
+    const bridgeGroup = new THREE.Group();
+    root.add(bridgeGroup);
+
+    // === CONTEMPORARY CHARCOAL STEEL DIAGRID GLASS TUBE (29.80m clear span, 8.36m on Axes B=+6.48 & C=-1.88) ===
+    // Zero vertical posts — pure triangular/diamond structural exoskeleton matching +7/+8 Chinese Wall Crown!
+    const brX = 2.30;
+    // Sleek Bottom Steel Box-Girder Deck + Crisp Dark Soffit
+    bridgeGroup.add(makeBox(8.76, 0.62, 29.80, matCharcoalSteel, brX, 13.75, 54.86, true));
+    // Timber interior floor deck inside bridge
+    bridgeGroup.add(makeBox(7.90, 0.14, 29.40, matWood, brX, 14.13, 54.86, false));
+    // 1:1 Scale Figures inside Schelling Bridge Forum
+    bridgeGroup.add(
+      makeScalePerson(brX - 1.8, 14.20, 53.5, 1.2, false),
+      makeScalePerson(brX + 1.8, 14.20, 54.8, -1.4, true),
+      makeScalePerson(brX - 0.6, 14.20, 56.2, 2.8, false)
+    );
+
+    // Top Edge Steel Chords (West & East) framing a wide continuous central glass skylight
+    bridgeGroup.add(makeBox(1.85, 0.56, 29.80, matCharcoalSteel, 5.75, 21.12, 54.86, true));
+    bridgeGroup.add(makeBox(1.85, 0.56, 29.80, matCharcoalSteel, -1.15, 21.12, 54.86, true));
+    bridgeGroup.add(makeBox(5.10, 0.16, 29.40, matGlass, brX, 21.22, 54.86, false));
+
+    // Recessed Frameless Low-E Curtain Wall Glazing (East & West full-height glass walls)
+    bridgeGroup.add(makeBox(0.12, 6.80, 29.60, matDarkGlass, 6.14, 17.44, 54.86, false));
+    bridgeGroup.add(makeBox(0.12, 6.80, 29.60, matDarkGlass, -1.54, 17.44, 54.86, false));
+
+    // True 3D Diamond Diagrid Exoskeleton (4 full diamond modules = 7.45m each, zero vertical columns)
+    const diagModules = 4;
+    const zStart = 39.96;
+    const modLen = 29.80 / diagModules; // 7.45m
+    const yBotNode = 13.98;
+    const yTopNode = 20.92;
+    const yMidNode = (yBotNode + yTopNode) / 2;
+
+    for (let i = 0; i < diagModules; i++) {
+      const z0 = zStart + i * modLen;
+      const zMid = z0 + modLen * 0.5;
+      const z1 = z0 + modLen;
+
+      // Transverse steel roof & soffit ring ribs at module nodes
+      bridgeGroup.add(makeBox(8.72, 0.28, 0.34, matCharcoalSteel, brX, 13.38, z0, false));
+      bridgeGroup.add(makeBox(8.72, 0.24, 0.30, matCharcoalSteel, brX, 21.22, z0, false));
+      bridgeGroup.add(makeBox(5.20, 0.18, 0.18, matCharcoalSteel, brX, 21.28, zMid, false));
+
+      // Diagonal roof bracing across skylight for torsional rigidity
+      bridgeGroup.add(makeStrut(
+        new THREE.Vector3(4.85, 21.24, z0),
+        new THREE.Vector3(-0.25, 21.24, zMid),
+        0.16, 0.16, matCharcoalSteel, false
+      ));
+      bridgeGroup.add(makeStrut(
+        new THREE.Vector3(-0.25, 21.24, zMid),
+        new THREE.Vector3(4.85, 21.24, z1),
+        0.16, 0.16, matCharcoalSteel, false
+      ));
+
+      // Side-face Diamond Diagrid on Axes B (+6.48) and C (-1.88)
+      [6.48, -1.88].forEach(bx => {
+        // Primary upward & downward diagonals forming bold X-diamonds
+        bridgeGroup.add(makeStrut(
+          new THREE.Vector3(bx, yBotNode, z0),
+          new THREE.Vector3(bx, yTopNode, z1),
+          0.34, 0.42, matCharcoalSteel, true
+        ));
+        bridgeGroup.add(makeStrut(
+          new THREE.Vector3(bx, yTopNode, z0),
+          new THREE.Vector3(bx, yBotNode, z1),
+          0.34, 0.42, matCharcoalSteel, true
+        ));
+        // Secondary half-shifted Warren diagonals for crisp high-tech triangulation
+        bridgeGroup.add(makeStrut(
+          new THREE.Vector3(bx, yBotNode, z0),
+          new THREE.Vector3(bx, yTopNode, zMid),
+          0.22, 0.26, matCharcoalSteel, false
+        ));
+        bridgeGroup.add(makeStrut(
+          new THREE.Vector3(bx, yTopNode, zMid),
+          new THREE.Vector3(bx, yBotNode, z1),
+          0.22, 0.26, matCharcoalSteel, false
+        ));
+        // Crisp welded diamond node gusset at center intersection
+        const nodePlate = makeBox(0.38, 0.62, 0.62, matCharcoalSteel, bx, yMidNode, zMid, false);
+        nodePlate.rotation.x = Math.PI / 4;
+        bridgeGroup.add(nodePlate);
+      });
+    }
+    // End transverse steel portal frames at Z=69.76
+    bridgeGroup.add(makeBox(8.72, 0.28, 0.34, matCharcoalSteel, brX, 13.38, 69.76, false));
+    bridgeGroup.add(makeBox(8.72, 0.24, 0.30, matCharcoalSteel, brX, 21.22, 69.76, false));
+
+    // Double-Height Mezzanine Slabs at North & South ends (leaving central 13m Forum open)
+    bridgeGroup.add(makeBox(7.90, 0.28, 8.20, matLimestone, brX, 17.45, 44.06, true));
+    bridgeGroup.add(makeBox(7.90, 0.28, 8.20, matLimestone, brX, 17.45, 65.66, true));
+    bridgeGroup.add(makeBox(7.80, 1.00, 0.10, matGlass, brX, 18.08, 48.10, false));
+    bridgeGroup.add(makeBox(7.80, 1.00, 0.10, matGlass, brX, 18.08, 61.60, false));
+
+    // Sculpted Timber & Limestone Amphitheater Steps (پله–آمفی‌تئاتر نشستن) + Central Schelling Table
+    for (let st = 0; st < 6; st++) {
+      const sy = 14.35 + st * 0.52;
+      const szS = 49.2 - st * 1.15;
+      const szN = 60.5 + st * 1.15;
+      bridgeGroup.add(makeBox(6.4, 0.52, 1.15, matLimestone, brX, sy, szS, false));
+      bridgeGroup.add(makeBox(6.4, 0.08, 1.15, matWood, brX, sy + 0.28, szS, false));
+      bridgeGroup.add(makeBox(6.4, 0.52, 1.15, matLimestone, brX, sy, szN, false));
+      bridgeGroup.add(makeBox(6.4, 0.08, 1.15, matWood, brX, sy + 0.28, szN, false));
+    }
+    // Central Schelling Convergence Table & Warm Lantern Glow
+    bridgeGroup.add(makeBox(3.2, 0.78, 5.2, matWood, brX, 14.62, 54.86, false));
+    bridgeGroup.add(makeBox(3.4, 0.08, 5.4, matBronze, brX, 15.04, 54.86, false));
+    const bridgeGlow = new THREE.PointLight(0xffdfb8, 0.65, 32);
+    bridgeGlow.position.set(brX, 18.4, 54.86);
+    bridgeGroup.add(bridgeGlow);
+
+    // Slim 2.0m East (-X) Bypass Bridge at Floor +2 (Y = 9.40 to 12.80) — Contemporary Charcoal Steel Link
+    bridgeGroup.add(makeBox(2.10, 0.28, 29.80, matCharcoalSteel, -10.5, 9.54, 54.86, true));
+    bridgeGroup.add(makeBox(1.75, 0.10, 29.80, matWood, -10.5, 9.72, 54.86, false));
+    bridgeGroup.add(makeBox(0.08, 1.15, 29.80, matGlass, -9.55, 10.32, 54.86, false));
+    bridgeGroup.add(makeBox(0.08, 1.15, 29.80, matGlass, -11.45, 10.32, 54.86, false));
+    bridgeGroup.add(makeBox(0.10, 0.06, 29.80, matWarmBrass, -9.55, 10.92, 54.86, false));
+    bridgeGroup.add(makeBox(0.10, 0.06, 29.80, matWarmBrass, -11.45, 10.92, 54.86, false));
+    for (let bz = 42.0; bz <= 68.0; bz += 5.2) {
+      bridgeGroup.add(makeBox(2.14, 0.22, 0.22, matCrown, -10.5, 9.36, bz, false));
+    }
+
+    // Step 4 Group: Stepped South Floors (+5 & +6) + North Chinese Wall Crown (+7 & +8)
+    const upperGroup = new THREE.Group();
+    root.add(upperGroup);
+    // Locked South Block Upper Tiers (+5 & +6): Schelling Canyon + Smoked Titanium Umbra Veil
+    upperGroup.add(makeTectonicFloor(6.20, 4.00, 18.0, 9.58, 21.40, 24.96, { solidShell: matDarkGlass, slabMat: matCharcoalSteel, noMullions: false }));
+    upperGroup.add(makeTectonicFloor(10.80, 4.00, 18.0, -7.28, 21.40, 24.96, { solidShell: matDarkGlass, slabMat: matCharcoalSteel, noMullions: false }));
+    upperGroup.add(makeTectonicFloor(8.36, 4.00, 14.4, 2.30, 21.40, 26.76, { solidShell: matGlass, slabMat: matDarkWalnut, noMullions: false }));
+    upperGroup.add(makeBox(0.28, 4.00, 4.20, matDarkWalnut, 6.34, 23.40, 17.46, true));
+    upperGroup.add(makeBox(0.28, 4.00, 4.20, matDarkWalnut, -1.74, 23.40, 17.46, true));
+    upperGroup.add(makeShrubBed(5.4, 1.4, 2.30, 21.60, 17.40));
+    upperGroup.add(makeBox(6.20, 4.00, 0.14, matSmokedMesh, 9.58, 23.40, 15.20, false));
+    upperGroup.add(makeBox(10.80, 4.00, 0.14, matSmokedMesh, -7.28, 23.40, 15.20, false));
+    upperGroup.add(makeBox(6.20, 0.08, 0.20, matWarmBrass, 9.58, 25.40, 15.16, false));
+    upperGroup.add(makeBox(10.80, 0.08, 0.20, matWarmBrass, -7.28, 25.40, 15.16, false));
+    upperGroup.add(makeTectonicFloor(25.36, 4.00, 12.6, 0, 25.40, 22.66, { solidShell: matDarkGlass, slabMat: matCharcoalSteel, noMullions: false }));
+    upperGroup.add(makeShrubBed(24.2, 1.1, 0, 25.56, 16.30));
+
+    // === SOUTH BLOCK +6 STAFF ROOF GARDEN (+29.40m, 25.36 x 12.60m — Reached by Core 1 Main Elevator & Stair) ===
+    // 1. Waterproof lawn border + warm timber social deck (Z=16.36..28.96, X=-12.68..+12.68)
+    upperGroup.add(makeBox(24.80, 0.20, 12.00, matLawnLight, 0, 29.50, 22.66, false));
+    upperGroup.add(makeBox(19.60, 0.14, 9.20, matWood, -1.20, 29.64, 22.66, false));
+    // 2. Frameless glass wind-screen balustrade with slim charcoal handrail around +6 Roof Garden
+    upperGroup.add(makeBox(25.00, 1.12, 0.10, matGlass, 0, 30.08, 16.46, false));
+    upperGroup.add(makeBox(25.00, 1.12, 0.10, matGlass, 0, 30.08, 28.86, false));
+    upperGroup.add(makeBox(0.10, 1.12, 12.40, matGlass, 12.50, 30.08, 22.66, false));
+    upperGroup.add(makeBox(0.10, 1.12, 12.40, matGlass, -12.50, 30.08, 22.66, false));
+    upperGroup.add(makeBox(25.00, 0.08, 0.14, matCharcoalSteel, 0, 30.66, 16.46, false));
+    upperGroup.add(makeBox(25.00, 0.08, 0.14, matCharcoalSteel, 0, 30.66, 28.86, false));
+    // 3. UNIFIED STAFF ROOF PAVILION (+29.40..+33.40m): Core 1 (X=+9.58, Z=20.16, 5.10x6.00m) clad in dark walnut + brass ribs
+    //    forms the sculptural West anchor of ONE sleek cantilevered canopy covering the outdoor staff cafe & lounge!
+    const sPavTop = 33.40;
+    upperGroup.add(makeBox(5.10, 3.82, 6.00, matDarkWalnut, 9.58, 31.31, 20.16, true));
+    [17.30, 18.73, 20.16, 21.59, 23.02].forEach(rz => {
+      upperGroup.add(makeBox(5.18, 3.76, 0.06, matWarmBrass, 9.58, 31.31, rz, false));
+    });
+    // Smoked-glass sliding exit doors on East face of Core 1 (X=+6.98) opening directly onto Staff Roof Garden
+    upperGroup.add(makeBox(0.10, 3.35, 4.20, matDarkGlass, 6.98, 31.14, 20.16, false));
+    upperGroup.add(makeBox(0.14, 0.08, 4.30, matWarmBrass, 6.98, 32.85, 20.16, false));
+    // Unified cantilevered charcoal & brushed-brass floating canopy blade (X=-2.60..+12.30, Z=17.00..23.36, Y=33.34)
+    upperGroup.add(makeBox(14.90, 0.22, 6.36, matCharcoalSteel, 4.85, sPavTop - 0.06, 20.18, true));
+    upperGroup.add(makeBox(14.96, 0.06, 6.42, matWarmBrass, 4.85, sPavTop - 0.19, 20.18, false));
+    for (let lz = 17.50; lz <= 22.86; lz += 0.88) {
+      upperGroup.add(makeBox(9.20, 0.08, 0.12, matWarmBrass, 2.20, sPavTop - 0.25, lz, false));
+    }
+    // Two razor-thin charcoal steel columns supporting the East cantilever end (X=-2.30)
+    [17.35, 23.00].forEach(cz => {
+      upperGroup.add(makeBox(0.18, 3.65, 0.18, matCharcoalSteel, -2.30, 31.35, cz, true));
+    });
+    // Outdoor Staff Espresso Bar + Communal Walnut Work-Tables under the cantilevered canopy (X=-1.4..+5.4)
+    upperGroup.add(makeBox(2.20, 1.02, 0.85, matLimestone, 4.80, 30.22, 20.16, true));
+    upperGroup.add(makeBox(2.26, 0.08, 0.90, matWarmBrass, 4.80, 30.76, 20.16, false));
+    [0.20, -1.30].forEach(tx => {
+      upperGroup.add(makeBox(0.95, 0.74, 3.40, matWood, tx, 30.08, 20.16, false));
+      upperGroup.add(makeBox(0.45, 0.44, 3.20, matLimestone, tx + 0.85, 29.93, 20.16, false));
+    });
+    // 4. Open East & North Sun-Deck Lounge facing the Courtyard & Schelling Bridge below (X=-10.2..-3.6)
+    upperGroup.add(makeBox(4.80, 0.42, 0.90, matLimestone, -6.80, 29.92, 21.80, false));
+    upperGroup.add(makeBox(4.65, 0.06, 0.80, matWood, -6.80, 30.16, 21.80, false));
+    upperGroup.add(makeBox(4.80, 0.42, 0.90, matLimestone, -6.80, 29.92, 25.00, false));
+    upperGroup.add(makeBox(4.65, 0.06, 0.80, matWood, -6.80, 30.16, 25.00, false));
+    upperGroup.add(makeBox(3.40, 0.34, 1.15, matCharcoalSteel, -6.80, 29.88, 23.40, false));
+    const sRoofGlow = new THREE.PointLight(0xffd79e, 0.75, 22);
+    sRoofGlow.position.set(2.0, 32.4, 20.2);
+    upperGroup.add(sRoofGlow);
+    // 5. Lush Perimeter Shrub Beds & 3 Sculptural Roof Trees (clear of Core 1 & Pavilion)
+    upperGroup.add(makeShrubBed(23.4, 1.3, 0, 29.62, 27.95));
+    upperGroup.add(makeShrubBed(14.5, 1.2, -4.5, 29.62, 17.25));
+    upperGroup.add(makeShrubBed(2.0, 9.6, -11.3, 29.62, 22.66));
+    [[-10.4, 26.8, 0.82], [-10.4, 18.4, 0.80], [10.4, 26.8, 0.80]].forEach(([tx, tz, sc]) => {
+      upperGroup.add(makeArchTree(tx, 29.66, tz, sc));
+    });
+
+    // Enhanced +5 Stepped Breakout Terrace overlooking the Diagrid Bridge Skylight:
+    // Timber deck + linear cooling water strip (brass coping) + stepped stone/timber amphitheater benches
+    upperGroup.add(makeBox(25.0, 0.18, 5.7, matWood, 0, 21.49, 36.96, false));
+    upperGroup.add(makeBox(11.4, 0.16, 1.15, matWarmBrass, 2.30, 21.64, 38.65, false));
+    upperGroup.add(makeBox(11.0, 0.18, 0.90, matWater, 2.30, 21.66, 38.65, false));
+    upperGroup.add(makeShrubBed(5.6, 1.4, 9.6, 21.56, 38.8));
+    upperGroup.add(makeShrubBed(7.4, 1.4, -8.2, 21.56, 38.8));
+    // Stepped amphitheater seating facing North toward the Diagrid skylight & Alborz
+    upperGroup.add(makeBox(9.2, 0.44, 0.95, matLimestone, 2.30, 21.80, 35.60, false));
+    upperGroup.add(makeBox(9.2, 0.08, 0.92, matWood, 2.30, 22.05, 35.60, false));
+    upperGroup.add(makeBox(9.2, 0.86, 0.85, matLimestone, 2.30, 22.01, 34.70, false));
+    upperGroup.add(makeBox(9.2, 0.08, 0.82, matWood, 2.30, 22.47, 34.70, false));
+    upperGroup.add(makeBox(25.0, 1.05, 0.10, matGlass, 0, 22.05, 39.80, false));
+    // Shared +6 North Courtyard Terrace
+    upperGroup.add(makeBox(25.0, 0.18, 4.7, matWood, 0, 25.49, 31.46, false));
+    upperGroup.add(makeShrubBed(23.6, 1.4, 0, 25.56, 32.9));
+    upperGroup.add(makeBox(25.0, 1.05, 0.10, matGlass, 0, 26.05, 33.80, false));
+
+    // === NORTH BLOCK +7/+8: DYNAMIC KINETIC EXECUTIVE CROWN (SOLID <-> SOFT/TRANSPARENT) + FULL ROOF GARDEN ===
+    // South face (Courtyard): BIPV Solar Glass (+7/+8); North face (Alborz): Ultra-clear Low-E (zero BIPV)
+    upperGroup.add(makeTectonicFloor(25.36, 4.20, 27.10, 0, 29.40, 80.81, {
+      solidShell: matDarkGlass, slabMat: matCharcoalSteel, southFaceMat: matBIPVGlass, northFaceMat: matClearLowE, noMullions: false
+    }));
+    upperGroup.add(makeTectonicFloor(25.36, 4.50, 20.60, 0, 33.60, 80.06, {
+      solidShell: matDarkGlass, slabMat: matCharcoalSteel, southFaceMat: matBIPVGlass, northFaceMat: matClearLowE, noMullions: false
+    }));
+    // Warm Executive Boardroom interior glow visible when kinetic louvers open
+    const boardGlow = new THREE.PointLight(0xffdca8, 0.95, 34);
+    boardGlow.position.set(0, 35.8, 80.06);
+    upperGroup.add(boardGlow);
+
+    // Dynamic Kinetic Folding/Rotating Louver Skin on +7 (South Z=67.14, North Z=94.48) & +8 (South Z=69.64, North Z=90.48)
+    // At 0% -> panels close flush into a solid obsidian monolith; at 100% -> parametric undulating soft wave revealing BIPV glass!
+    const kineticPanels = [];
+    function addKineticRow(yCenter, h, zPos, phaseOffset) {
+      const count = 22;
+      const totalW = 24.80;
+      const step = totalW / count;
+      for (let i = 0; i < count; i++) {
+        const px = -totalW / 2 + step * (i + 0.5);
+        const pivot = new THREE.Group();
+        pivot.position.set(px, yCenter, zPos);
+        // Main obsidian-charcoal kinetic blade + warm brushed-brass edge reveal
+        const blade = makeBox(step * 0.96, h, 0.14, matCharcoalSteel, 0, 0, 0, true);
+        const brassTrim = makeBox(0.06, h, 0.16, matWarmBrass, step * 0.46, 0, 0, false);
+        pivot.add(blade, brassTrim);
+        upperGroup.add(pivot);
+        kineticPanels.push({ pivot, normX: i / (count - 1), phaseOffset });
+      }
+    }
+    addKineticRow(31.50, 3.95, 67.14, 0.0);  // +7 Courtyard South
+    addKineticRow(31.50, 3.95, 94.48, 0.7);  // +7 Naseri/Alborz North
+    addKineticRow(35.85, 4.25, 69.64, 1.4);  // +8 Boardroom South
+    addKineticRow(35.85, 4.25, 90.48, 2.1);  // +8 Boardroom Alborz North
+
+    // Alborz-facing Green Terrace (+8 setback at Z=90.36..94.36)
+    upperGroup.add(makeBox(24.8, 0.20, 3.8, matWood, 0, 33.72, 92.36, false));
+    upperGroup.add(makeShrubBed(23.4, 1.3, 0, 33.80, 93.4));
+    upperGroup.add(makeBox(24.8, 1.05, 0.10, matGlass, 0, 34.30, 94.26, false));
+
+    // === FULL EXECUTIVE ROOF GARDEN ON +8 ROOF (+38.10m, 25.36 x 20.60m — PV Panels Removed; Replaced by Facade BIPV Glass) ===
+    // 1. Base waterproof lawn & warm timber lounge deck
+    upperGroup.add(makeBox(24.6, 0.22, 19.8, matLawnLight, 0, 38.21, 80.06, false));
+    upperGroup.add(makeBox(16.8, 0.14, 13.6, matWood, 0, 38.36, 80.06, false));
+    // 1:1 Scale Figures on +8 Executive Roof Garden
+    upperGroup.add(
+      makeScalePerson(-2.2, 38.43, 77.2, 0.5, false),
+      makeScalePerson(-1.4, 38.43, 77.6, -0.7, true),
+      makeScalePerson(1.8, 38.43, 83.2, 2.1, false)
+    );
+    // 2. Perimeter frameless glass wind-screen balustrade with charcoal handrail
+    upperGroup.add(makeBox(25.0, 1.15, 0.10, matGlass, 0, 38.80, 90.26, false));
+    upperGroup.add(makeBox(25.0, 1.15, 0.10, matGlass, 0, 38.80, 69.86, false));
+    upperGroup.add(makeBox(0.10, 1.15, 20.4, matGlass, 12.50, 38.80, 80.06, false));
+    upperGroup.add(makeBox(0.10, 1.15, 20.4, matGlass, -12.50, 38.80, 80.06, false));
+    upperGroup.add(makeBox(25.0, 0.08, 0.14, matCharcoalSteel, 0, 39.40, 90.26, false));
+    upperGroup.add(makeBox(25.0, 0.08, 0.14, matCharcoalSteel, 0, 39.40, 69.86, false));
+    // 3. UNIFIED ARCHITECTURAL VIP ROOF PAVILION (+38.10..+42.10m — 4.00m MRL Overrun concealed inside ONE sculptural floating canopy!)
+    //    Core 4 VIP Elevator (X=+4.80, Z=82.06) acts as the warm dark-walnut & smoked-glass architectural spine holding up the cantilevered canopy.
+    //    Core 3 stops cleanly at +29.40m (ZERO secondary mechanical box on the roof!).
+    const pavYTop = 42.10;
+    // Sculptural Dark-Walnut & Smoked-Glass VIP Core Spine (2.50 x 6.20m, +38.10..+41.92m)
+    upperGroup.add(makeBox(2.50, 3.82, 6.20, matDarkWalnut, 4.80, 40.01, 82.06, true));
+    // Vertical brushed-brass architectural reveal ribs along the walnut spine
+    [79.20, 80.65, 82.06, 83.47, 84.92].forEach(rz => {
+      upperGroup.add(makeBox(2.58, 3.76, 0.06, matWarmBrass, 4.80, 40.01, rz, false));
+    });
+    // Frameless smoked-glass VIP arrival foyer sliding doors on East face of Core 4 (X=+3.48)
+    upperGroup.add(makeBox(0.10, 3.40, 4.40, matDarkGlass, 3.48, 39.85, 82.06, false));
+    upperGroup.add(makeBox(0.14, 0.08, 4.50, matWarmBrass, 3.48, 41.58, 82.06, false));
+    // ONE unified ultra-thin cantilevered charcoal & brass Floating Canopy Blade (X=-5.40..+6.40, Z=77.60..85.60, Y=42.02)
+    // Seamlessly caps the VIP elevator overrun on the West and floats effortlessly over the Executive Lounge on the East!
+    upperGroup.add(makeBox(11.80, 0.22, 8.00, matCharcoalSteel, 0.50, pavYTop - 0.06, 81.60, true));
+    upperGroup.add(makeBox(11.86, 0.06, 8.06, matWarmBrass, 0.50, pavYTop - 0.19, 81.60, false));
+    // Slatted warm brushed-brass soffit ribs under the cantilevered lounge wing (X=-5.0..+3.2)
+    for (let lz = 78.20; lz <= 85.00; lz += 0.85) {
+      upperGroup.add(makeBox(8.20, 0.08, 0.12, matWarmBrass, -0.90, pavYTop - 0.25, lz, false));
+    }
+    // Two razor-thin charcoal steel columns supporting the East cantilever edge (X=-5.05)
+    [78.00, 85.20].forEach(cz => {
+      upperGroup.add(makeBox(0.18, 3.65, 0.18, matCharcoalSteel, -5.05, 40.05, cz, true));
+    });
+    // Minimalist Executive Lounge seating & low monolithic fire-pit table under the unified floating canopy (X=-0.90, Z=81.60)
+    upperGroup.add(makeBox(4.80, 0.44, 0.92, matLimestone, -0.90, 38.66, 79.40, false));
+    upperGroup.add(makeBox(4.65, 0.06, 0.82, matWood, -0.90, 38.91, 79.40, false));
+    upperGroup.add(makeBox(4.80, 0.44, 0.92, matLimestone, -0.90, 38.66, 83.80, false));
+    upperGroup.add(makeBox(4.65, 0.06, 0.82, matWood, -0.90, 38.91, 83.80, false));
+    upperGroup.add(makeBox(3.20, 0.36, 1.30, matCharcoalSteel, -0.90, 38.62, 81.60, false));
+    const roofGlow = new THREE.PointLight(0xffd79e, 0.85, 24);
+    roofGlow.position.set(-0.60, 41.1, 81.60);
+    upperGroup.add(roofGlow);
+    // 4. Linear Alborz Reflecting Mirror Pool along South/East lounge edge (X=-1.80, Z=74.80 — clean reflection & zero clash!)
+    upperGroup.add(makeBox(9.20, 0.16, 2.40, matWarmBrass, -1.80, 38.48, 74.80, false));
+    upperGroup.add(makeBox(8.86, 0.18, 2.06, matWater, -1.80, 38.50, 74.80, false));
+    // 5. Continuous Uninterrupted Perimeter Shrub Beds & 4 Sculptural Roof Trees framing the Alborz view
+    upperGroup.add(makeShrubBed(23.2, 1.8, 0, 38.32, 88.8));
+    upperGroup.add(makeShrubBed(23.2, 1.8, 0, 38.32, 71.3));
+    upperGroup.add(makeShrubBed(2.4, 15.0, 10.6, 38.32, 80.06));
+    upperGroup.add(makeShrubBed(2.4, 15.0, -10.6, 38.32, 80.06));
+    [[9.8, 87.2, 0.88], [-9.8, 87.2, 0.88], [9.8, 73.0, 0.85], [-9.8, 73.0, 0.85]].forEach(([tx, tz, sc]) => {
+      upperGroup.add(makeArchTree(tx, 38.36, tz, sc));
+    });
+
+    // Step 5 Group: Dramatic Architectural Lighting & Brushed-Brass Accent Blades (Sculpted Zafar Prow)
+    const facadeGroup = new THREE.Group();
+    root.add(facadeGroup);
+
+    const cnGlow1 = new THREE.PointLight(0xffd28e, 1.10, 34);
+    cnGlow1.position.set(2.3, 14.5, 17.0);
+    const cnGlow2 = new THREE.PointLight(0xffd28e, 0.90, 28);
+    cnGlow2.position.set(-7.28, 15.2, 16.0);
+    const entGlow = new THREE.PointLight(0xffd79e, 1.15, 30);
+    entGlow.position.set(2.3, 5.2, 16.2);
+    facadeGroup.add(cnGlow1, cnGlow2, entGlow);
+
+    // Cores & Non-Intersecting VIP Spine (Architectural X-Ray Circulation System)
+    const coresGroup = new THREE.Group();
+    root.add(coresGroup);
+
+    function makeCoreShaft(w, h, d, x, yCenter, z, colorHex) {
+      const g = new THREE.Group();
+      const shaftMat = new THREE.MeshStandardMaterial({
+        color: colorHex, roughness: 0.35, metalness: 0.15,
+        transparent: true, opacity: 0.58, depthWrite: false
+      });
+      const mesh = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), shaftMat);
+      mesh.position.set(x, yCenter, z);
+      mesh.renderOrder = 10;
+      const edges = new THREE.LineSegments(
+        new THREE.EdgesGeometry(new THREE.BoxGeometry(w, h, d)),
+        new THREE.LineBasicMaterial({ color: colorHex, transparent: true, opacity: 0.95 })
+      );
+      edges.position.set(x, yCenter, z);
+      edges.renderOrder = 11;
+      g.add(mesh, edges);
+
+      // Architectural floor-level ring markers along shaft
+      const yBottom = yCenter - h / 2;
+      for (let fy = yBottom + 4.2; fy < yCenter + h / 2; fy += 4.0) {
+        const ring = new THREE.LineSegments(
+          new THREE.EdgesGeometry(new THREE.BoxGeometry(w + 0.12, 0.08, d + 0.12)),
+          new THREE.LineBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.55 })
+        );
+        ring.position.set(x, fy, z);
+        ring.renderOrder = 11;
+        g.add(ring);
+      }
+      return g;
+    }
+
+    function makeFlowTube(points, colorHex, radius = 0.28) {
+      const curve = new THREE.CatmullRomCurve3(points, false, 'catmullrom', 0.15);
+      const tube = new THREE.Mesh(
+        new THREE.TubeGeometry(curve, 64, radius, 10, false),
+        new THREE.MeshBasicMaterial({ color: colorHex })
+      );
+      tube.renderOrder = 12;
+      return tube;
+    }
+
+    function makeNodeMarker(x, y, z, colorHex, r = 0.85) {
+      const m = new THREE.Mesh(
+        new THREE.SphereGeometry(r, 16, 16),
+        new THREE.MeshBasicMaterial({ color: colorHex })
+      );
+      m.position.set(x, y, z);
+      m.renderOrder = 12;
+      return m;
+    }
+
+    // 1. Public & Staff Core Shafts (Steel Blue #2f5d8c) — 100% inside 8.20m bays, zero axis collision
+    // Core 1: South-West Main Core (Bay A-B West +X & Bay 1-2: Z=17.16..23.16, center Z=20.16)
+    coresGroup.add(makeCoreShaft(5.1, 49.6, 6.0, 9.58, 8.6, 20.16, 0x2f5d8c));
+    // Core 2: South-East Bypass + 2nd Fire Stair (Bay C-D East -X & Bay 3-4: Z=31.76..39.96, center Z=35.86)
+    coresGroup.add(makeCoreShaft(3.6, 37.6, 7.2, -10.45, 2.6, 35.86, 0x2f5d8c));
+    // Core 3: North-East Staff Core (Bay C-D East -X & Bay 6-7: Z=77.96..86.16, center Z=82.06)
+    coresGroup.add(makeCoreShaft(4.0, 45.6, 7.2, -10.25, 6.6, 82.06, 0x2f5d8c));
+
+    // Public/Staff Circulation Spine (Zafar -> South-West Core -> Schelling Bridge -> North-East Staff Core)
+    coresGroup.add(makeFlowTube([
+      new THREE.Vector3(2.30, 0.8, 8.0),
+      new THREE.Vector3(4.50, 1.2, 18.0),
+      new THREE.Vector3(9.58, 1.8, 20.16),
+      new THREE.Vector3(9.58, 15.6, 20.16),
+      new THREE.Vector3(2.30, 15.6, 39.96),
+      new THREE.Vector3(2.30, 15.6, 69.76),
+      new THREE.Vector3(-10.25, 15.6, 82.06),
+      new THREE.Vector3(-10.25, 27.4, 82.06)
+    ], 0x2f5d8c, 0.24));
+    // Staff Roof Garden Branch (Core 1 -> +6 Staff Roof Garden at +30.6m)
+    coresGroup.add(makeFlowTube([
+      new THREE.Vector3(9.58, 15.6, 20.16),
+      new THREE.Vector3(9.58, 30.6, 20.16),
+      new THREE.Vector3(5.20, 30.6, 20.16)
+    ], 0x2f5d8c, 0.22));
+    coresGroup.add(makeNodeMarker(5.20, 30.6, 20.16, 0x2f5d8c, 0.80));
+    // Fast East Bypass Path (South-East Core -> +2 Bypass Bridge -> North-East Staff Core)
+    coresGroup.add(makeFlowTube([
+      new THREE.Vector3(-10.45, 10.6, 35.86),
+      new THREE.Vector3(-10.50, 10.6, 39.96),
+      new THREE.Vector3(-10.50, 10.6, 69.76),
+      new THREE.Vector3(-10.25, 10.6, 82.06)
+    ], 0x2f5d8c, 0.18));
+
+    // 2. Dedicated Non-Intersecting VIP Spine (Crimson #C81D25)
+    // Tucked flush against Axis B (+6.05..+3.55, center X=+4.80) inside Bay 6-7 (Z=82.06), continuous to raft (-16.20m)
+    coresGroup.add(makeCoreShaft(2.5, 58.3, 6.2, 4.80, 12.95, 82.06, 0xc81d25));
+
+    // Animated VIP Elevator Cab inside the Crimson Spine
+    const vipCab = new THREE.Mesh(
+      new THREE.BoxGeometry(1.9, 2.8, 4.2),
+      new THREE.MeshBasicMaterial({ color: 0xffffff })
+    );
+    vipCab.add(new THREE.LineSegments(
+      new THREE.EdgesGeometry(new THREE.BoxGeometry(2.0, 2.9, 4.3)),
+      new THREE.LineBasicMaterial({ color: 0xc81d25 })
+    ));
+    vipCab.position.set(4.80, 31.5, 82.06);
+    vipCab.renderOrder = 12;
+    coresGroup.add(vipCab);
+
+    // VIP Flow Path: Naseri West Ramp (+9.58) -> Exit Ramp (Z=64.5) -> -1 VIP Drop-off (-1.5) -> VIP Shaft (+4.80, 82.06) -> +7 & +8 Crown
+    coresGroup.add(makeFlowTube([
+      new THREE.Vector3(9.58, 0.4, 95.5),
+      new THREE.Vector3(9.58, -2.0, 80.36),
+      new THREE.Vector3(9.58, -3.7, 64.5),
+      new THREE.Vector3(-1.5, -3.7, 64.5),
+      new THREE.Vector3(-1.5, -3.7, 81.50),
+      new THREE.Vector3(4.80, -3.2, 82.06),
+      new THREE.Vector3(4.80, 31.2, 82.06),
+      new THREE.Vector3(1.5, 31.2, 82.06)
+    ], 0xc81d25, 0.34));
+    // Branch to Floor +8 Executive Boardroom & Roof Garden (+38.10m)
+    coresGroup.add(makeFlowTube([
+      new THREE.Vector3(4.80, 31.2, 82.06),
+      new THREE.Vector3(4.80, 35.6, 82.06),
+      new THREE.Vector3(-4.0, 35.6, 82.06)
+    ], 0xc81d25, 0.30));
+    coresGroup.add(makeFlowTube([
+      new THREE.Vector3(4.80, 35.6, 82.06),
+      new THREE.Vector3(4.80, 39.4, 82.06),
+      new THREE.Vector3(1.2, 39.4, 82.06)
+    ], 0xc81d25, 0.28));
+
+    // VIP Key Nodes (-1 Drop-off, +7 Nash Crown, +8 Boardroom, +Roof Garden)
+    coresGroup.add(makeNodeMarker(-1.5, -3.5, 81.50, 0xc81d25, 0.95));
+    coresGroup.add(makeNodeMarker(1.5, 31.2, 82.06, 0xc81d25, 0.95));
+    coresGroup.add(makeNodeMarker(1.2, 39.4, 82.06, 0xc81d25, 0.90));
+    coresGroup.add(makeNodeMarker(-4.0, 35.6, 82.06, 0xc81d25, 0.95));
+
+    // 1. Axis Grid Group (آکس‌بندی ۸٫۲۰ م — visible both outside and inside building slabs)
+    const gridGroup = new THREE.Group();
+    root.add(gridGroup);
+    const gridMat = new THREE.LineBasicMaterial({
+      color: 0xc81d25, transparent: true, opacity: 0.68, depthTest: false, depthWrite: false
+    });
+    const xAxes = [12.68, 6.48, -1.88, -12.68]; // A(West)..D(East) (6.20 | 8.36 | 10.80 m)
+    const zAxesSouth = [15.36, 23.56, 31.76, 39.96]; // 1..4
+    const zAxesNorth = [69.76, 77.96, 86.16, 94.36]; // 5..8
+
+    function addAxisLine(p1, p2) {
+      const line = new THREE.Line(new THREE.BufferGeometry().setFromPoints([p1, p2]), gridMat);
+      line.renderOrder = 15;
+      gridGroup.add(line);
+    }
+
+    xAxes.forEach(x => {
+      addAxisLine(new THREE.Vector3(x, 0.35, 0), new THREE.Vector3(x, 0.35, 96.36));
+    });
+    [...zAxesSouth, ...zAxesNorth].forEach(z => {
+      addAxisLine(new THREE.Vector3(-13.18, 0.35, z), new THREE.Vector3(13.18, 0.35, z));
+    });
+
+    // 2. Structural System Group (ستون‌های بتنی، دال تخت پس‌کشیده، ۴ هسته برشی متقارن و تکیه‌گاه‌های پل)
+    const structGroup = new THREE.Group();
+    root.add(structGroup);
+    const colBaseMat = new THREE.MeshStandardMaterial({ color: 0x2a2a2a, roughness: 0.6 });
+    const colMidMat = new THREE.MeshStandardMaterial({ color: 0x3d3d3d, roughness: 0.55 });
+    const colTopMat = new THREE.MeshStandardMaterial({ color: 0x555555, roughness: 0.5 });
+    const colEdgeMat = new THREE.LineBasicMaterial({ color: 0x0b0b0b, transparent: true, opacity: 0.5 });
+    const ptSlabMat = new THREE.MeshStandardMaterial({
+      color: 0x6b6b66, roughness: 0.7, transparent: true, opacity: 0.24, depthWrite: false
+    });
+    const shearFillMat = new THREE.MeshStandardMaterial({
+      color: 0xc81d25, roughness: 0.45, transparent: true, opacity: 0.22, depthWrite: false
+    });
+    const shearMat = new THREE.LineBasicMaterial({ color: 0xc81d25, transparent: true, opacity: 0.92 });
+
+    // Step-Tapered 3D Concrete Columns (0.85m basement -> 0.70m lower -> 0.55m upper)
+    function addColumnSegment(x, z, yBot, yTop, size, mat) {
+      if (yTop <= yBot) return;
+      const h = yTop - yBot;
+      const geo = new THREE.BoxGeometry(size, h, size);
+      const col = new THREE.Mesh(geo, mat);
+      col.position.set(x, yBot + h / 2, z);
+      col.renderOrder = 10;
+      const ed = new THREE.LineSegments(new THREE.EdgesGeometry(geo), colEdgeMat);
+      ed.renderOrder = 11;
+      col.add(ed);
+      structGroup.add(col);
+    }
+
+    function addTaperedColumn(x, z, yTop) {
+      addColumnSegment(x, z, -16.20, Math.min(0.0, yTop), 0.85, colBaseMat);
+      if (yTop > 0) addColumnSegment(x, z, 0.0, Math.min(21.40, yTop), 0.70, colMidMat);
+      if (yTop > 21.40) addColumnSegment(x, z, 21.40, yTop, 0.55, colTopMat);
+    }
+
+    xAxes.forEach(x => {
+      zAxesSouth.forEach(z => {
+        const yTop = (z === 39.96) ? 21.40 : (z === 31.76 ? 25.40 : 29.40);
+        addTaperedColumn(x, z, yTop);
+      });
+      zAxesNorth.forEach(z => {
+        const yTop = (z === 94.36) ? 33.60 : 38.10;
+        addTaperedColumn(x, z, yTop);
+      });
+      // Underground-only stub columns under Courtyard along Sunken Court walls (Z = 49.66 & 60.06)
+      [49.66, 60.06].forEach(z => {
+        addColumnSegment(x, z, -16.20, 0.0, 0.85, colBaseMat);
+      });
+    });
+
+    // Post-Tensioned (PT) Flat Slab Structural Planes (no hanging beams)
+    function addPTSlabPlate(w, d, x, y, z) {
+      const geo = new THREE.BoxGeometry(w, 0.24, d);
+      const plate = new THREE.Mesh(geo, ptSlabMat);
+      plate.position.set(x, y, z);
+      plate.renderOrder = 5;
+      const ed = new THREE.LineSegments(
+        new THREE.EdgesGeometry(geo),
+        new THREE.LineBasicMaterial({ color: 0x333333, transparent: true, opacity: 0.48 })
+      );
+      ed.renderOrder = 6;
+      plate.add(ed);
+      structGroup.add(plate);
+    }
+    [0.0, 5.40, 13.40, 21.40].forEach(y => addPTSlabPlate(25.36, 24.60, 0, y, 27.66));
+    addPTSlabPlate(25.36, 18.60, 0, 25.40, 24.66);
+    addPTSlabPlate(25.36, 13.60, 0, 29.40, 22.16);
+    [0.0, 5.40, 13.40, 21.40, 29.40].forEach(y => addPTSlabPlate(25.36, 24.60, 0, y, 82.06));
+    addPTSlabPlate(25.36, 27.10, 0, 33.60, 80.81);
+    addPTSlabPlate(25.36, 20.60, 0, 38.10, 80.06);
+
+    // Raft Foundation Mat + Underground Rigid Retaining Box (-16.20m to 0.00m, centered Z=55.0 -> 14.70..95.30)
+    const raftGeo = new THREE.BoxGeometry(25.8, 0.55, 80.6);
+    const raft = new THREE.Mesh(raftGeo, colBaseMat);
+    raft.position.set(0, -16.48, 55.0);
+    raft.renderOrder = 9;
+    structGroup.add(raft);
+    const retainBox = new THREE.LineSegments(
+      new THREE.EdgesGeometry(new THREE.BoxGeometry(25.4, 16.2, 80.1)),
+      new THREE.LineBasicMaterial({ color: 0x262626, transparent: true, opacity: 0.55 })
+    );
+    retainBox.position.set(0, -8.10, 55.0);
+    retainBox.renderOrder = 9;
+    structGroup.add(retainBox);
+
+    // 4 Symmetric Shear-Wall Core Boxes — ALL continuous to raft foundation (-16.20m), cleanly inside 8.20m bays
+    [
+      [5.1, 49.6, 6.0, 9.58, 8.6, 20.16],
+      [3.6, 37.6, 7.2, -10.45, 2.6, 35.86],
+      [2.5, 58.3, 6.2, 4.80, 12.95, 82.06],
+      [4.0, 45.6, 7.2, -10.25, 6.6, 82.06]
+    ].forEach(([w, h, d, x, y, z]) => {
+      const geo = new THREE.BoxGeometry(w + 0.25, h, d + 0.25);
+      const box = new THREE.Mesh(geo, shearFillMat);
+      box.position.set(x, y, z);
+      box.renderOrder = 10;
+      const wire = new THREE.LineSegments(new THREE.EdgesGeometry(geo), shearMat);
+      wire.position.set(x, y, z);
+      wire.renderOrder = 11;
+      structGroup.add(box, wire);
+    });
+
+    // Schelling Bridge Seismic Bearings seated DIRECTLY on Columns B (-6.48) & C (+1.88) — zero transfer girder needed!
+    [6.48, -1.88].forEach(bx => {
+      // North Pin Bearing (Amber cylinder + base plate)
+      const pinBase = new THREE.Mesh(new THREE.BoxGeometry(1.3, 0.2, 1.3), colBaseMat);
+      pinBase.position.set(bx, 13.05, 69.76);
+      pinBase.renderOrder = 12;
+      const pin = new THREE.Mesh(
+        new THREE.CylinderGeometry(0.45, 0.45, 1.15, 16),
+        new THREE.MeshBasicMaterial({ color: 0xd48b28 })
+      );
+      pin.rotation.z = Math.PI / 2;
+      pin.position.set(bx, 13.45, 69.76);
+      pin.renderOrder = 12;
+      structGroup.add(pinBase, pin);
+
+      // South Sliding Elastomeric Pad (Crimson pad + steel base plate)
+      const slideBase = new THREE.Mesh(new THREE.BoxGeometry(1.4, 0.2, 1.6), colBaseMat);
+      slideBase.position.set(bx, 13.05, 39.96);
+      slideBase.renderOrder = 12;
+      const slider = new THREE.Mesh(
+        new THREE.BoxGeometry(1.15, 0.42, 1.35),
+        new THREE.MeshBasicMaterial({ color: 0xc81d25 })
+      );
+      slider.position.set(bx, 13.38, 39.96);
+      slider.renderOrder = 12;
+      structGroup.add(slideBase, slider);
+    });
+
+    // Sun Rays Group: Winter (30.8° grazing stepped South Block -> 27.7m shadow) & Summer (77.7° blocked by Zafar fins)
+    const winterSunGroup = new THREE.Group();
+    const summerSunGroup = new THREE.Group();
+    root.add(winterSunGroup, summerSunGroup);
+
+    function addRayArrow(group, pStart, pEnd, colorHex, radius = 0.08) {
+      const vec = new THREE.Vector3().subVectors(pEnd, pStart);
+      const len = vec.length();
+      const dir = vec.clone().normalize();
+      const up = new THREE.Vector3(0, 1, 0);
+
+      // Slender architectural sunbeam
+      const shaftLen = Math.max(0.1, len - 1.1);
+      const cyl = new THREE.Mesh(
+        new THREE.CylinderGeometry(radius, radius, shaftLen, 8),
+        new THREE.MeshBasicMaterial({ color: colorHex, transparent: true, opacity: 0.92 })
+      );
+      cyl.position.copy(pStart).addScaledVector(dir, shaftLen / 2);
+      cyl.quaternion.setFromUnitVectors(up, dir);
+      group.add(cyl);
+
+      const cone = new THREE.Mesh(
+        new THREE.ConeGeometry(radius * 4.2, 1.25, 10),
+        new THREE.MeshBasicMaterial({ color: colorHex })
+      );
+      cone.position.copy(pEnd).addScaledVector(dir, -0.62);
+      cone.quaternion.setFromUnitVectors(up, dir);
+      group.add(cone);
+    }
+
+    // Minimalist Swiss Architectural Solar Reticle (replaces toy sphere)
+    function addSunEmitter(group, pos, colorHex) {
+      const reticle = new THREE.Group();
+      const core = new THREE.Mesh(
+        new THREE.CircleGeometry(0.75, 24),
+        new THREE.MeshBasicMaterial({ color: colorHex, side: THREE.DoubleSide })
+      );
+      const innerRing = new THREE.Mesh(
+        new THREE.RingGeometry(1.15, 1.32, 32),
+        new THREE.MeshBasicMaterial({ color: colorHex, side: THREE.DoubleSide, transparent: true, opacity: 0.85 })
+      );
+      const outerRing = new THREE.Mesh(
+        new THREE.RingGeometry(1.85, 1.98, 32),
+        new THREE.MeshBasicMaterial({ color: colorHex, side: THREE.DoubleSide, transparent: true, opacity: 0.45 })
+      );
+      reticle.add(core, innerRing, outerRing);
+      for (let a = 0; a < 8; a++) {
+        const ang = (a * Math.PI) / 4;
+        const tick = new THREE.Mesh(
+          new THREE.PlaneGeometry(0.12, 0.55),
+          new THREE.MeshBasicMaterial({ color: colorHex, side: THREE.DoubleSide, transparent: true, opacity: 0.75 })
+        );
+        tick.position.set(Math.cos(ang) * 2.35, Math.sin(ang) * 2.35, 0);
+        tick.rotation.z = ang + Math.PI / 2;
+        reticle.add(tick);
+      }
+      reticle.position.copy(pos);
+      reticle.lookAt(0, 14, 48.18);
+      group.add(reticle);
+    }
+
+    // Architectural Protractor Arc showing exact solar altitude angle
+    function addAngleArc(group, origin, angleRad, radius, colorHex) {
+      const pts = [];
+      for (let i = 0; i <= 18; i++) {
+        const a = (i / 18) * angleRad;
+        pts.push(new THREE.Vector3(origin.x, origin.y + Math.sin(a) * radius, origin.z - Math.cos(a) * radius));
+      }
+      group.add(new THREE.Line(
+        new THREE.BufferGeometry().setFromPoints(pts),
+        new THREE.LineBasicMaterial({ color: colorHex, transparent: true, opacity: 0.85 })
+      ));
+      group.add(new THREE.Line(
+        new THREE.BufferGeometry().setFromPoints([
+          origin,
+          new THREE.Vector3(origin.x, origin.y, origin.z - radius * 1.15)
+        ]),
+        new THREE.LineBasicMaterial({ color: colorHex, transparent: true, opacity: 0.45 })
+      ));
+    }
+
+    function addLightSheet(group, pStart, pEnd, halfWidth, colorHex) {
+      const v0 = new THREE.Vector3(-halfWidth, pStart.y, pStart.z);
+      const v1 = new THREE.Vector3(halfWidth, pStart.y, pStart.z);
+      const v2 = new THREE.Vector3(halfWidth, pEnd.y, pEnd.z);
+      const v3 = new THREE.Vector3(-halfWidth, pEnd.y, pEnd.z);
+      const geo = new THREE.BufferGeometry();
+      geo.setAttribute('position', new THREE.Float32BufferAttribute([
+        v0.x, v0.y, v0.z, v1.x, v1.y, v1.z, v2.x, v2.y, v2.z,
+        v0.x, v0.y, v0.z, v2.x, v2.y, v2.z, v3.x, v3.y, v3.z
+      ], 3));
+      const sheet = new THREE.Mesh(geo, new THREE.MeshBasicMaterial({
+        color: colorHex, transparent: true, opacity: 0.08, side: THREE.DoubleSide, depthWrite: false
+      }));
+      sheet.renderOrder = 6;
+      group.add(sheet);
+    }
+
+    // 1. WINTER SUN (30.8°):
+    // A) Slips UNDER Zafar bronze awnings into South offices (passive winter solar gain)
+    // B) Sweeps OVER stepped Floor +6 edge (Z=28.96, Y=29.60) to illuminate Courtyard & North Block
+    const winterColor = 0xd48b28;
+    const winterRad = THREE.MathUtils.degToRad(30.8);
+    const winterDir = new THREE.Vector3(0, -Math.sin(winterRad), Math.cos(winterRad));
+    const wGrazeZ = 28.96;
+    const wGrazeY = 29.60;
+    const tToNorthFacade = (69.76 - wGrazeZ) / Math.cos(winterRad);
+    const tToBridge = (42.8 - wGrazeZ) / Math.cos(winterRad);
+    const wCenterStart = new THREE.Vector3(0, wGrazeY, wGrazeZ).addScaledVector(winterDir, -22);
+    const wSideEnd = new THREE.Vector3(0, wGrazeY, wGrazeZ).addScaledVector(winterDir, tToNorthFacade);
+
+    addSunEmitter(winterSunGroup, wCenterStart, winterColor);
+    addLightSheet(winterSunGroup, wCenterStart, wSideEnd, 8.5, winterColor);
+    addAngleArc(winterSunGroup, new THREE.Vector3(8, wGrazeY, wGrazeZ), winterRad, 4.2, winterColor);
+
+    [-8, 0, 8].forEach(x => {
+      const graze = new THREE.Vector3(x, wGrazeY, wGrazeZ);
+      const pStart = graze.clone().addScaledVector(winterDir, -22);
+      const tEnd = (x === 0) ? tToBridge : tToNorthFacade;
+      const pEnd = graze.clone().addScaledVector(winterDir, tEnd);
+      addRayArrow(winterSunGroup, pStart, pEnd, winterColor, 0.08);
+    });
+
+    // Winter Awning Interaction: 30.8° rays slipping UNDER Zafar awnings (+2, +4, +6) onto South glass
+    [13.12, 21.12, 29.12].forEach(yFin => {
+      const underTip = new THREE.Vector3(-2.5, yFin - 0.18, 14.16);
+      const pStart = underTip.clone().addScaledVector(winterDir, -10.5);
+      const tGlass = (15.65 - 14.16) / Math.cos(winterRad);
+      const pGlass = underTip.clone().addScaledVector(winterDir, tGlass);
+      addRayArrow(winterSunGroup, pStart, pGlass, winterColor, 0.065);
+      const gainBar = new THREE.Mesh(
+        new THREE.BoxGeometry(5.5, 0.42, 0.08),
+        new THREE.MeshBasicMaterial({ color: winterColor, transparent: true, opacity: 0.72 })
+      );
+      gainBar.position.set(-2.5, pGlass.y, 15.62);
+      winterSunGroup.add(gainBar);
+    });
+    addAngleArc(winterSunGroup, new THREE.Vector3(-2.5, 21.12 - 0.18, 14.16), winterRad, 3.2, winterColor);
+
+    // 2. SUMMER SUN (77.7°):
+    // A) Intercepted by Zafar bronze awnings (+2, +4, +6) before reaching glass
+    // B) Steep rays into Courtyard flanks & Schelling skylight
+    const summerColor = 0xc81d25;
+    const summerRad = THREE.MathUtils.degToRad(77.7);
+    const summerDir = new THREE.Vector3(0, -Math.sin(summerRad), Math.cos(summerRad));
+    const sFinCenterStart = new THREE.Vector3(0, 29.12, 14.76).addScaledVector(summerDir, -18);
+    const sFinCenterEnd = new THREE.Vector3(0, 29.12, 14.76);
+    addSunEmitter(summerSunGroup, sFinCenterStart, summerColor);
+    addLightSheet(summerSunGroup, sFinCenterStart, sFinCenterEnd, 8.5, summerColor);
+    addAngleArc(summerSunGroup, new THREE.Vector3(2.5, 29.12, 14.76), summerRad, 3.6, summerColor);
+
+    // Summer Awning Interaction: 77.7° rays blocked on top of Zafar awnings (+2, +4, +6)
+    [13.12, 21.12, 29.12].forEach(yFin => {
+      const finHit = new THREE.Vector3(2.5, yFin + 0.10, 14.65);
+      const pStart = finHit.clone().addScaledVector(summerDir, -10.5);
+      addRayArrow(summerSunGroup, pStart, finHit, summerColor, 0.065);
+      const shieldBar = new THREE.Mesh(
+        new THREE.BoxGeometry(5.5, 0.10, 0.95),
+        new THREE.MeshBasicMaterial({ color: summerColor, transparent: true, opacity: 0.72 })
+      );
+      shieldBar.position.set(2.5, yFin + 0.12, 14.72);
+      summerSunGroup.add(shieldBar);
+    });
+
+    [-8, 0, 8].forEach(x => {
+      const hitY = (x === 0) ? 21.55 : 0.30;
+      const courtHit = new THREE.Vector3(x, hitY, 54.86);
+      const pCourtStart = courtHit.clone().addScaledVector(summerDir, (x === 0) ? -18 : -36);
+      addRayArrow(summerSunGroup, pCourtStart, courtHit, summerColor, 0.075);
+    });
+
+    // 3D Floating Persian Labels
+    const labelDefs = [
+      { text: 'خیابان ظفر (جنوب — پیاده و ترافیک)', pos: new THREE.Vector3(0, 1.5, -6), cls: 'light', minStep: 1 },
+      { text: 'برج صلب هسته ۱ (دهانه A–B)', pos: new THREE.Vector3(9.58, 16.0, 14.5), cls: '', minStep: 2 },
+      { text: 'دره شلینگ + ورودی قیف چوبی', pos: new THREE.Vector3(2.30, 13.5, 16.0), cls: 'bronze', minStep: 2 },
+      { text: 'پلازای ظفر (۱۵٫۳۶ م) + پد آتش‌نشانی', pos: new THREE.Vector3(0, 2.2, 7.68), cls: 'light', minStep: 3 },
+      { text: 'حیاط عرضی (۲۹٫۸۰ م) + گودال باغچه', pos: new THREE.Vector3(0, 3, 54.86), cls: 'light', minStep: 3 },
+      { text: 'پل دیاگرید ذغالی نقطه شلینگ (+۳/+۴)', pos: new THREE.Vector3(2.30, 23.5, 54.86), cls: '', minStep: 4 },
+      { text: 'پوسته داینامیک هیئت‌مدیره (+۷/+۸) + روف‌گاردن بام', pos: new THREE.Vector3(0, 43.2, 80), cls: '', minStep: 5 },
+      { text: 'خیابان ناصری (شمال — رمپ و VIP)', pos: new THREE.Vector3(0, 1.5, 101), cls: 'light', minStep: 1 },
+    ];
+    const labelEls = labelDefs.map(d => {
+      const el = document.createElement('div');
+      el.className = 'lbl-3d ' + d.cls;
+      el.textContent = d.text;
+      labelsLayer.appendChild(el);
+      return { ...d, el };
+    });
+
+    // App State
+    const state = {
+      step: 6,
+      labels: false,
+      winterSun: false,
+      summerSun: false,
+      basement: false,
+      grid: false,
+      struct: false,
+      explode: false,
+      neighbors: false,
+      cores: false,
+      kineticOpen: 0.55,
+      kineticWave: true,
+      turntable: false
+    };
+
+    const stepNarratives = {
+      1: {
+        kicker: 'فصل ۰۱ از ۰۶ · توده صلب مبنا',
+        title: 'دو حجم صلب هم‌تراز (۵۰٪ سطح اشغال)',
+        text: 'تقسیم زمین ۹۶٫۳۶ متری به دو توده صلب ۲۴٫۶۰ متری در شمال و جنوب (۳ دهانه ۸٫۲۰ م) پیش از هرگونه کسر حجمی.'
+      },
+      2: {
+        kicker: 'فصل ۰۲ از ۰۶ · کسر حجمی و حفر',
+        title: 'حفر دره شلینگ، قیف چوبی و تونل رمپ VIP',
+        text: 'کسر حجمی دره متناوب شلینگ و ورودی قیف چوبی از جبهه ظفر و حفر تونل رمپ VIP در جبهه ناصری از دل دو توده صلب.'
+      },
+      3: {
+        kicker: 'فصل ۰۳ از ۰۶ · پلازا و حیاط مرکزی',
+        title: 'پلازای ۴ لایه ظفر و گودال باغچه VIP',
+        text: 'شکل‌گیری عرشه تراورتن ۱۵٫۳۶ متری ظفر (حوضچه آینه‌ای، محور پیاده، پل آبی و پد آتش‌نشانی) و حیاط ۲۹٫۸۰ متری با گودال باغچه.'
+      },
+      4: {
+        kicker: 'فصل ۰۴ از ۰۶ · پیوند استراتژیک',
+        title: 'پل دیاگرید شلینگ و آمفی‌تئاتر مرکزی',
+        text: 'اتصال دو بلوک در ترازهای +۳ و +۴ با خرپای الماسی فولادی ذغالی روی آکس‌های B و C، پله–آمفی‌تئاتر چوبی و پل بای‌پس +۲.'
+      },
+      5: {
+        kicker: 'فصل ۰۵ از ۰۶ · تاج داینامیک و بام سبز',
+        title: 'طبقات پله‌ای، پوسته داینامیک و روف‌گاردن VIP',
+        text: 'عقب‌نشینی پله‌ای +۵ و +۶ جنوبی با روف‌گاردن کارکنان، پوسته داینامیک صلب↔نرم هیئت‌مدیره (+۷/+۸) و پاویون معلق بام +۸ رو به البرز.'
+      },
+      6: {
+        kicker: 'فصل ۰۶ از ۰۶ · فاز نهایی',
+        title: 'نورپردازی معماری و مدل نهایی پلاک ۵۱',
+        text: 'تکمیل صحنه با نورپردازی دراماتیک دره شلینگ و ورودی قیف چوبی، در کنار کل مجموعه پلازا، پل دیاگرید، پوسته داینامیک و روف‌گاردن.'
+      }
+    };
+
+    const stepCameras = {
+      1: { theta: 2.36, phi: 1.06, radius: 162, target: [0, 12, 48.18] },
+      2: { theta: 2.58, phi: 1.10, radius: 138, target: [2, 12, 36] },
+      3: { theta: 2.70, phi: 1.12, radius: 122, target: [0, 4, 28] },
+      4: { theta: 1.72, phi: 1.08, radius: 112, target: [2, 16, 54] },
+      5: { theta: 1.48, phi: 1.12, radius: 132, target: [0, 22, 52] },
+      6: { theta: 2.36, phi: 1.12, radius: 146, target: [0, 14, 42.0] }
+    };
+
+    function focusCamera(preset) {
+      if (!preset) return;
+      camState.goalTheta = preset.theta;
+      camState.goalPhi = preset.phi;
+      camState.goalRadius = preset.radius;
+      camState.goalTarget.set(...preset.target);
+    }
+
+    function updateNarrative(stepNum) {
+      const box = document.getElementById('step-info');
+      const d = stepNarratives[stepNum];
+      if (!box || !d) return;
+      if (prefersReduced) {
+        document.getElementById('info-kicker').textContent = d.kicker;
+        document.getElementById('info-title').textContent = d.title;
+        document.getElementById('info-text').textContent = d.text;
+        return;
+      }
+      box.classList.add('is-updating');
+      setTimeout(() => {
+        document.getElementById('info-kicker').textContent = d.kicker;
+        document.getElementById('info-title').textContent = d.title;
+        document.getElementById('info-text').textContent = d.text;
+        box.classList.remove('is-updating');
+      }, 160);
+    }
+
+    // Physical drop-in & carving animation offsets for newly revealed steps
+    const dropOffsets = { carve: 0, plaza: 0, bridge: 0, upper: 0, facade: 0 };
+    let carveAnim = 0;
+    let prevStep = 6;
+
+    function applyState() {
+      if (!prefersReduced && state.step > prevStep) {
+        if (prevStep < 2 && state.step >= 2) { dropOffsets.carve = 1; carveAnim = 1; }
+        if (prevStep < 3 && state.step >= 3) dropOffsets.plaza = -6;
+        if (prevStep < 4 && state.step >= 4) dropOffsets.bridge = 16;
+        if (prevStep < 5 && state.step >= 5) dropOffsets.upper = 18;
+        if (prevStep < 6 && state.step >= 6) dropOffsets.facade = 1;
+      }
+      prevStep = state.step;
+
+      solidMassGroup.visible = state.step === 1;
+      baseBlocksGroup.visible = state.step >= 2;
+      plazaGroup.visible = state.step >= 3;
+      bridgeGroup.visible = state.step >= 4;
+      upperGroup.visible = state.step >= 5;
+      facadeGroup.visible = state.step >= 6;
+      basementGroup.visible = state.basement && state.step >= 3;
+      winterSunGroup.visible = state.winterSun && state.step >= 5;
+      summerSunGroup.visible = state.summerSun && state.step >= 6;
+      gridGroup.visible = state.grid;
+      structGroup.visible = state.struct;
+      neighborsGroup.visible = state.neighbors;
+      coresGroup.visible = state.cores;
+
+
+
+
+      // X-Ray Ghost Shell when Cores or Structural System is active
+      const xray = state.cores || state.struct;
+      matSlabCore.transparent = xray;
+      matSlabCore.opacity = xray ? 0.06 : 1;
+      matSlabCore.depthWrite = !xray;
+      matLimestone.transparent = xray;
+      matLimestone.opacity = xray ? 0.22 : 1;
+      matLimestone.depthWrite = !xray;
+      matConcrete.transparent = xray;
+      matConcrete.opacity = xray ? 0.22 : 1;
+      matConcrete.depthWrite = !xray;
+      matCrown.transparent = xray;
+      matCrown.opacity = xray ? 0.26 : 1;
+      matCrown.depthWrite = !xray;
+      matCharcoalSteel.transparent = xray;
+      matCharcoalSteel.opacity = xray ? 0.28 : 1;
+      matCharcoalSteel.depthWrite = !xray;
+      matWarmBrass.transparent = xray;
+      matWarmBrass.opacity = xray ? 0.30 : 1;
+      matWarmBrass.depthWrite = !xray;
+      matGlass.opacity = xray ? 0.14 : 0.44;
+      matGlass.depthWrite = !xray;
+      matDarkGlass.opacity = xray ? 0.14 : 0.52;
+      matDarkGlass.depthWrite = !xray;
+      matClearLowE.opacity = xray ? 0.10 : 0.24;
+      matClearLowE.depthWrite = !xray;
+      matBIPVGlass.opacity = xray ? 0.18 : 0.78;
+      matBIPVGlass.depthWrite = !xray;
+      const showBasement = state.basement && state.step >= 3;
+      matSite.transparent = showBasement;
+      matSite.opacity = showBasement ? 0.48 : 1;
+      matSite.depthWrite = !showBasement;
+      siteBase.renderOrder = showBasement ? 1 : 0;
+      [baseBlocksGroup, upperGroup, bridgeGroup, facadeGroup].forEach(grp => {
+        grp.traverse(obj => { if (obj.isMesh) obj.renderOrder = xray ? 1 : 0; });
+      });
+      [matSlabCore, matLimestone, matConcrete, matCrown, matCharcoalSteel, matWarmBrass, matGlass, matDarkGlass, matClearLowE, matBIPVGlass, matSite].forEach(m => { m.needsUpdate = true; });
+
+
+      updateNarrative(state.step);
+
+      document.querySelectorAll('.step-btn').forEach(b => {
+        b.classList.toggle('active', Number(b.dataset.step) === state.step);
+      });
+      const prevBtn = document.getElementById('btn-prev');
+      const nextBtn = document.getElementById('btn-next');
+      if (prevBtn) prevBtn.disabled = state.step <= 1;
+      if (nextBtn) nextBtn.disabled = state.step >= 6;
+    }
+
+    function goToStep(stepNum, moveCam = true) {
+      state.step = Math.max(1, Math.min(6, stepNum));
+      applyState();
+      if (moveCam) {
+        focusCamera(stepCameras[state.step]);
+        document.querySelectorAll('.cam-btn').forEach(b => b.classList.remove('active'));
+      }
+    }
+
+    document.querySelectorAll('.step-btn').forEach(btn => {
+      btn.addEventListener('click', () => goToStep(Number(btn.dataset.step)));
+    });
+    document.getElementById('btn-prev').addEventListener('click', () => goToStep(state.step - 1));
+    document.getElementById('btn-next').addEventListener('click', () => goToStep(state.step + 1));
+
+    const camPresets = {
+      iso:     { theta: 2.36, phi: 1.12, radius: 146, target: [0, 14, 42.0] },
+      section: { theta: Math.PI / 2, phi: Math.PI / 2 - 0.05, radius: 135, target: [0, 12, 48.18] },
+      top:     { theta: 0.001, phi: 0.09, radius: 155, target: [0, 0, 48.18] },
+      south:   { theta: Math.PI - 0.16, phi: 1.36, radius: 82, target: [0, 14, 24] },
+      north:   { theta: 0.02, phi: 1.30, radius: 105, target: [0, 16, 65] }
+    };
+    document.querySelectorAll('.cam-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const p = camPresets[btn.dataset.cam];
+        if (!p) return;
+        focusCamera(p);
+        document.querySelectorAll('.cam-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+      });
+    });
+
+    // Popover Drawers (Layers & Specs)
+    const popLayers = document.getElementById('pop-layers');
+    const popSpecs = document.getElementById('pop-specs');
+    const btnLayers = document.getElementById('btn-layers');
+    const btnSpecs = document.getElementById('btn-specs');
+
+    function closePopovers() {
+      popLayers.classList.remove('open');
+      popSpecs.classList.remove('open');
+      btnLayers.classList.remove('active');
+      btnSpecs.classList.remove('active');
+    }
+    btnLayers.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const willOpen = !popLayers.classList.contains('open');
+      closePopovers();
+      if (willOpen) { popLayers.classList.add('open'); btnLayers.classList.add('active'); }
+    });
+    btnSpecs.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const willOpen = !popSpecs.classList.contains('open');
+      closePopovers();
+      if (willOpen) { popSpecs.classList.add('open'); btnSpecs.classList.add('active'); }
+    });
+    document.querySelectorAll('[data-close]').forEach(b => {
+      b.addEventListener('click', closePopovers);
+    });
+    canvas.addEventListener('pointerdown', closePopovers);
+
+    // Slow Exhibition Turntable
+    const btnTurntable = document.getElementById('btn-turntable');
+    function toggleTurntable() {
+      state.turntable = !state.turntable;
+      btnTurntable.classList.toggle('active', state.turntable);
+    }
+    btnTurntable.addEventListener('click', toggleTurntable);
+
+    // Cinema / Fullscreen Mode
+    const btnCinema = document.getElementById('btn-cinema');
+    function toggleCinemaMode() {
+      const isCinema = document.body.classList.toggle('is-cinema');
+      btnCinema.classList.toggle('active', isCinema);
+      btnCinema.textContent = isCinema ? 'خروج از تمام‌صفحه' : 'تمام‌صفحه';
+      if (!prefersReduced) {
+        camState.goalRadius = isCinema
+          ? Math.max(45, camState.goalRadius * 0.90)
+          : Math.min(260, camState.goalRadius / 0.90);
+      }
+      if (isCinema) closePopovers();
+    }
+    btnCinema.addEventListener('click', toggleCinemaMode);
+
+    window.addEventListener('keydown', (e) => {
+      if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
+      if (e.key >= '1' && e.key <= '6') {
+        goToStep(Number(e.key));
+      } else if (e.key === 'ArrowLeft' || e.key === ' ') {
+        e.preventDefault();
+        goToStep(state.step < 6 ? state.step + 1 : 1);
+      } else if (e.key === 'ArrowRight') {
+        e.preventDefault();
+        goToStep(state.step > 1 ? state.step - 1 : 6);
+      } else if (e.key === 'h' || e.key === 'H' || e.key === 'f' || e.key === 'F') {
+        toggleCinemaMode();
+      } else if (e.key === 'r' || e.key === 'R') {
+        toggleTurntable();
+      } else if (e.key === 'Escape') {
+        closePopovers();
+        if (document.body.classList.contains('is-cinema')) toggleCinemaMode();
+      }
+    });
+
+    const toggleBindings = [
+      ['tog-labels', 'labels'],
+      ['tog-sun', 'winterSun'],
+      ['tog-summer', 'summerSun'],
+      ['tog-basement', 'basement'],
+      ['tog-grid', 'grid'],
+      ['tog-struct', 'struct'],
+      ['tog-explode', 'explode'],
+      ['tog-neighbors', 'neighbors'],
+      ['tog-cores', 'cores']
+    ];
+    toggleBindings.forEach(([id, key]) => {
+      const el = document.getElementById(id);
+      el.addEventListener('click', () => {
+        state[key] = !state[key];
+        el.classList.toggle('on', state[key]);
+        applyState();
+      });
+    });
+
+    const kineticSlider = document.getElementById('kinetic-slider');
+    const kineticReadout = document.getElementById('kinetic-readout');
+    const kineticWaveBtn = document.getElementById('tog-kinetic-wave');
+    function updateKineticReadout() {
+      const pct = Math.round(state.kineticOpen * 100);
+      if (pct <= 5) kineticReadout.textContent = 'صلب و بسته (۰٪)';
+      else if (pct >= 92) kineticReadout.textContent = 'نرم و شفاف (۱۰۰٪)';
+      else kineticReadout.textContent = `موج نیمه‌باز ${pct}٪`;
+    }
+    kineticSlider.addEventListener('input', () => {
+      state.kineticOpen = Number(kineticSlider.value) / 100;
+      state.kineticWave = false;
+      kineticWaveBtn.classList.remove('on');
+      updateKineticReadout();
+    });
+
+    kineticWaveBtn.addEventListener('click', () => {
+      state.kineticWave = !state.kineticWave;
+      kineticWaveBtn.classList.toggle('on', state.kineticWave);
+    });
+    updateKineticReadout();
+
+    // Time-of-Day Sun Scrub (06:00 East -> 12:00 South -> 18:00 West)
+    const sunSlider = document.getElementById('sun-slider');
+    const sunReadout = document.getElementById('sun-readout');
+    function updateSunHour(hour) {
+      const t = (hour - 6) / 12; // 0 (sunrise) .. 0.5 (noon) .. 1 (sunset)
+      const az = (0.5 - t) * Math.PI * 0.92; // -X East (Sunrise) -> 0 South (-Z Noon) -> +X West (Sunset)
+      const alt = Math.max(0.14, Math.sin(t * Math.PI) * 1.12);
+      const dist = 115;
+      sunLight.position.set(
+        -Math.sin(az) * Math.cos(alt) * dist,
+        Math.sin(alt) * dist,
+        48.18 - Math.cos(az) * Math.cos(alt) * dist
+      );
+      const warmth = 1 - Math.sin(t * Math.PI);
+      sunLight.color.setRGB(1.0, 0.97 - warmth * 0.22, 0.92 - warmth * 0.42);
+      sunLight.intensity = 0.65 + Math.sin(t * Math.PI) * 0.55;
+
+      const hh = Math.floor(hour);
+      const mm = Math.round((hour - hh) * 60);
+      const pad = (n) => String(n).padStart(2, '0');
+      const faDigits = (s) => s.replace(/\d/g, d => '۰۱۲۳۴۵۶۷۸۹'[d]);
+      const period = hour < 9 ? 'طلوع' : (hour < 12 ? 'صبح' : (hour < 15.5 ? 'بعدازظهر' : 'غروب'));
+      sunReadout.textContent = `${faDigits(pad(hh))}:${faDigits(pad(mm))} (${period})`;
+    }
+    sunSlider.addEventListener('input', () => updateSunHour(Number(sunSlider.value)));
+    updateSunHour(Number(sunSlider.value));
+
+    // Neighbor Buildings Opacity Slider
+    const neighborSlider = document.getElementById('neighbor-slider');
+    const neighborReadout = document.getElementById('neighbor-readout');
+    const neighborTogBtn = document.getElementById('tog-neighbors');
+    function updateNeighborOpacity(pct) {
+      const op = Math.max(0.05, Math.min(1, pct / 100));
+      matNeighbor.opacity = op;
+      matNeighbor.transparent = pct < 99;
+      matNeighbor.depthWrite = pct >= 99;
+      matNeighbor.needsUpdate = true;
+      neighborReadout.textContent = `${String(pct).replace(/\d/g, d => '۰۱۲۳۴۵۶۷۸۹'[d])}٪`;
+    }
+    neighborSlider.addEventListener('input', () => {
+      if (!state.neighbors) {
+        state.neighbors = true;
+        neighborTogBtn.classList.add('on');
+        applyState();
+      }
+      updateNeighborOpacity(Number(neighborSlider.value));
+    });
+    updateNeighborOpacity(Number(neighborSlider.value));
+
+    function resize() {
+      const main = canvas.parentElement;
+      const w = main.clientWidth;
+      const h = main.clientHeight;
+      renderer.setSize(w, h, false);
+      camera.aspect = w / Math.max(h, 1);
+      camera.fov = (w < h) ? 46 : 36;
+      camera.updateProjectionMatrix();
+    }
+    window.addEventListener('resize', resize);
+    if (window.ResizeObserver) {
+      new ResizeObserver(resize).observe(canvas.parentElement);
+    }
+    const btnCinemaExit = document.getElementById('btn-cinema-exit');
+    if (btnCinemaExit) {
+      btnCinemaExit.addEventListener('click', () => {
+        if (document.body.classList.contains('is-cinema')) {
+          document.getElementById('btn-cinema').click();
+        }
+      });
+    }
+    resize();
+    applyState();
+    updateCameraImmediate();
+
+    // Trigger opening choreography
+    requestAnimationFrame(() => {
+      document.body.classList.add('is-ready');
+    });
+
+    let explodeLerp = 0;
+    const projVec = new THREE.Vector3();
+    const clock = new THREE.Clock();
+
+    function animate() {
+      requestAnimationFrame(animate);
+      const delta = Math.min(clock.getDelta(), 0.1);
+      const camFactor = prefersReduced ? 1 : (1 - Math.pow(1 - 0.12, delta * 60));
+      const objFactor = prefersReduced ? 1 : (1 - Math.pow(1 - 0.1, delta * 60));
+
+      if (state.turntable && !camState.dragging && !prefersReduced) {
+        camState.goalTheta += delta * 0.14;
+      }
+
+      camState.theta += (camState.goalTheta - camState.theta) * camFactor;
+      camState.phi += (camState.goalPhi - camState.phi) * camFactor;
+      camState.radius += (camState.goalRadius - camState.radius) * camFactor;
+      camState.target.lerp(camState.goalTarget, camFactor);
+      updateCameraImmediate();
+
+      const targetExplode = state.explode ? 1 : 0;
+      explodeLerp += (targetExplode - explodeLerp) * objFactor;
+
+      // Animate Step 2 carving ghost (exact voids sliding horizontally straight out along -Z / +Z)
+      if (carveAnim > 0.005) {
+        carveAnim = Math.max(0, carveAnim - delta * 0.75);
+        const tOut = 1 - carveAnim;
+        const easeOut = 1 - Math.pow(1 - tOut, 3);
+        carveGhostGroup.visible = true;
+        carveFunnelVoid.position.z = 17.44 - easeOut * 14;
+        carvePocket0.position.z = 17.46 - Math.max(0, easeOut * 1.15 - 0.05) * 14;
+        carvePocket1.position.z = 17.46 - Math.max(0, easeOut * 1.15 - 0.10) * 14;
+        carvePocket2.position.z = 17.46 - Math.max(0, easeOut * 1.15 - 0.15) * 14;
+        carveNaseriVoid.position.z = 82.06 + easeOut * 16;
+        matCarveGhost.opacity = 0.72 * (1 - easeOut);
+      } else {
+        carveGhostGroup.visible = false;
+      }
+
+      dropOffsets.plaza *= (1 - objFactor);
+      dropOffsets.bridge *= (1 - objFactor);
+      dropOffsets.upper *= (1 - objFactor);
+      dropOffsets.facade *= (1 - objFactor);
+
+      basementGroup.position.y = -explodeLerp * 10;
+      plazaGroup.position.y = dropOffsets.plaza;
+      bridgeGroup.position.y = explodeLerp * 6 + dropOffsets.bridge;
+      upperGroup.position.y = explodeLerp * 13 + dropOffsets.upper;
+      facadeGroup.position.z = -explodeLerp * 6;
+      const fScale = 1 - dropOffsets.facade;
+      cnGlow1.intensity = 1.10 * fScale;
+      cnGlow2.intensity = 0.90 * fScale;
+      entGlow.intensity = 1.15 * fScale;
+
+      // Animate Kinetic Dynamic Facade on North Block +7/+8 (Solid <-> Soft Parametric Wave)
+      const tNow = clock.elapsedTime;
+      const baseOpen = (state.kineticWave && !prefersReduced)
+        ? (0.50 + 0.48 * Math.sin(tNow * 0.65))
+        : state.kineticOpen;
+      if (state.kineticWave && !prefersReduced) {
+        kineticSlider.value = Math.round(baseOpen * 100);
+        const pct = Math.round(baseOpen * 100);
+        kineticReadout.textContent = pct <= 8 ? 'صلب و بسته' : (pct >= 90 ? 'نرم و شفاف' : `موج زنده ${pct}٪`);
+      }
+      kineticPanels.forEach(p => {
+        // Parametric wave modulation across facade width (0 when fully closed -> solid monolith; organic soft wave when opening)
+        const waveMod = Math.sin(p.normX * Math.PI * 2.2 + p.phaseOffset + (state.kineticWave ? tNow * 1.1 : 0)) * 0.35;
+        const localOpen = Math.max(0, Math.min(1, baseOpen * (1 + waveMod * (1 - Math.abs(baseOpen - 0.5) * 1.6))));
+        p.pivot.rotation.y = localOpen * (Math.PI * 0.47);
+      });
+
+      // Animate VIP Elevator Cab smoothly between -1 (-2.1m) and +8 (+35.6m)
+      if (state.cores) {
+        const tCab = prefersReduced ? 0.85 : (Math.sin(clock.elapsedTime * 0.85) * 0.5 + 0.5);
+        vipCab.position.y = -2.1 + tCab * 41.6;
+      }
+
+      // Animate traffic cars smoothly along Zafar & Naseri Streets
+      if (!prefersReduced) {
+        trafficCars.forEach(c => {
+          c.mesh.position.x += c.dir * c.speed * delta;
+          if (c.dir > 0 && c.mesh.position.x > 36) c.mesh.position.x = -36;
+          if (c.dir < 0 && c.mesh.position.x < -36) c.mesh.position.x = 36;
+        });
+      }
+
+      renderer.render(scene, camera);
+
+      const w = canvas.clientWidth, h = canvas.clientHeight;
+      labelEls.forEach(item => {
+        if (!state.labels || state.step < item.minStep) {
+          item.el.style.opacity = '0';
+          return;
+        }
+        projVec.copy(item.pos);
+        if (item.minStep === 4) projVec.y += explodeLerp * 6 + dropOffsets.bridge;
+        if (item.minStep === 5) projVec.y += explodeLerp * 13 + dropOffsets.upper;
+        projVec.project(camera);
+        if (projVec.z > 1) {
+          item.el.style.opacity = '0';
+          return;
+        }
+        const sx = (projVec.x * 0.5 + 0.5) * w;
+        const sy = (-projVec.y * 0.5 + 0.5) * h;
+        item.el.style.left = sx + 'px';
+        item.el.style.top = sy + 'px';
+        item.el.style.opacity = '1';
+      });
+    }
+    animate();
+  </script>
+</body>
+</html>

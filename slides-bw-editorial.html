@@ -1,0 +1,2974 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>طراحی مجتمع اداری هلدینگ سرمایه‌گذاری با رویکرد نظریه بازی‌ها | نسخه ادیتوریال</title>
+  <style>
+    /* ==========================================================================
+       LOCAL @FONT-FACE — DORAN FANUM (INSTALLED USER FONTS)
+       ========================================================================== */
+    @font-face {
+      font-family: 'DoranFaNum';
+      font-weight: 300;
+      font-style: normal;
+      font-display: swap;
+      src: local('Doran FaNum Light'), local('DoranFaNum-Light'),
+           url('fonts/DoranFaNum-Light.ttf') format('truetype');
+    }
+    @font-face {
+      font-family: 'DoranFaNum';
+      font-weight: 400;
+      font-style: normal;
+      font-display: swap;
+      src: local('Doran FaNum'), local('Doran FaNum Regular'), local('DoranFaNum-Regular'),
+           url('fonts/DoranFaNum-Regular.ttf') format('truetype');
+    }
+    @font-face {
+      font-family: 'DoranFaNum';
+      font-weight: 500;
+      font-style: normal;
+      font-display: swap;
+      src: local('Doran FaNum Medium'), local('DoranFaNum-Medium'),
+           url('fonts/DoranFaNum-Medium.ttf') format('truetype');
+    }
+    @font-face {
+      font-family: 'DoranFaNum';
+      font-weight: 700;
+      font-style: normal;
+      font-display: swap;
+      src: local('Doran FaNum Bold'), local('DoranFaNum-Bold'),
+           url('fonts/DoranFaNum-Bold.ttf') format('truetype');
+    }
+    @font-face {
+      font-family: 'DoranFaNum';
+      font-weight: 800;
+      font-style: normal;
+      font-display: swap;
+      src: local('Doran FaNum ExtraBold'), local('DoranFaNum-ExtraBold'),
+           url('fonts/DoranFaNum-ExtraBold.ttf') format('truetype');
+    }
+    @font-face {
+      font-family: 'DoranFaNum';
+      font-weight: 900;
+      font-style: normal;
+      font-display: swap;
+      src: local('Doran FaNum Black'), local('DoranFaNum-Black'),
+           url('fonts/DoranFaNum-Black.ttf') format('truetype');
+    }
+
+    /* ==========================================================================
+       CSS VARIABLES — PURE MONOCHROME B&W EDITORIAL BLUEPRINT
+       ========================================================================== */
+    :root {
+      --bg-paper: #F6F6F4;
+      --bg-white: #FFFFFF;
+      --bg-tint: #EAEAE6;
+      --ink-black: #0B0B0B;
+      --ink-mid: #4A4A4A;
+      --ink-muted: #7A7A7A;
+      --line-hair: rgba(11, 11, 11, 0.22);
+      --line-solid: #0B0B0B;
+
+      --font-display: 'DoranFaNum', 'Doran FaNum', 'Doran', sans-serif;
+      --font-fa: 'DoranFaNum', 'Doran FaNum', 'Doran', sans-serif;
+      --font-mono: 'JetBrains Mono', 'Cascadia Mono', 'Consolas', monospace;
+      --font-en: 'Inter', 'Helvetica Neue', Arial, sans-serif;
+
+      --slide-w: 1920px;
+      --slide-h: 1080px;
+      --slide-scale: 1;
+
+      --ease-editorial: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-quart: cubic-bezier(0.25, 1, 0.5, 1);
+      --ease-quint: cubic-bezier(0.83, 0, 0.17, 1);
+      --ease-overshoot: cubic-bezier(0.34, 1.56, 0.64, 1);
+      --ease-whip: cubic-bezier(0.785, 0.135, 0.15, 0.86);
+    }
+
+    /* ==========================================================================
+       RESET & BASE
+       ========================================================================== */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      background: #1A1A1A;
+      color: var(--ink-black);
+      font-family: var(--font-fa);
+      letter-spacing: 0;
+      -webkit-font-smoothing: antialiased;
+      overflow: hidden;
+    }
+
+    h1, h2, h3, h4, .ed-title, .giant-num {
+      font-family: var(--font-display);
+      letter-spacing: 0;
+    }
+    p, li, td, th, span, div { letter-spacing: 0; }
+
+    .en-mono {
+      font-family: var(--font-mono);
+      direction: ltr;
+      unicode-bidi: isolate;
+      letter-spacing: 0.08em;
+    }
+    .en-sans {
+      font-family: var(--font-en);
+      direction: ltr;
+      unicode-bidi: isolate;
+      letter-spacing: 0.02em;
+    }
+
+    /* ==========================================================================
+       SCREEN DECK & SCROLL-SNAP
+       ========================================================================== */
+    .deck {
+      width: 100vw;
+      height: 100vh;
+      overflow-y: auto;
+      overflow-x: hidden;
+      scroll-snap-type: y mandatory;
+      scroll-behavior: smooth;
+      scrollbar-width: none;
+    }
+    .deck::-webkit-scrollbar { display: none; }
+
+    .slide-wrap {
+      width: 100vw;
+      height: 100vh;
+      scroll-snap-align: start;
+      scroll-snap-stop: always;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #1A1A1A;
+    }
+
+    .slide {
+      width: var(--slide-w);
+      height: var(--slide-h);
+      background-color: var(--bg-paper);
+      color: var(--ink-black);
+      position: relative;
+      overflow: hidden;
+      flex-shrink: 0;
+      transform: scale(var(--slide-scale));
+      transform-origin: center center;
+      display: flex;
+      flex-direction: column;
+      padding: 88px 136px 76px;
+    }
+
+    /* ==========================================================================
+       REFERENCE GRAPHIC SYSTEM (CORNER MARKS, RAILS, ORBITS, CAPSULES)
+       ========================================================================== */
+    .rail-left, .rail-right {
+      position: absolute;
+      top: 50%;
+      font-family: var(--font-mono);
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 0.28em;
+      color: transparent;
+      -webkit-text-stroke: 1px rgba(11, 11, 11, 0.38);
+      pointer-events: none;
+      white-space: nowrap;
+      z-index: 2;
+    }
+    .rail-left { left: 44px; transform: translate(-50%, -50%) rotate(-90deg); }
+    .rail-right { right: 44px; transform: translate(50%, -50%) rotate(90deg); }
+
+    .corner-tl { position: absolute; top: 34px; left: 38px; pointer-events: none; z-index: 2; }
+    .corner-tr { position: absolute; top: 34px; right: 38px; pointer-events: none; z-index: 2; }
+    .corner-bl { position: absolute; bottom: 34px; left: 38px; pointer-events: none; z-index: 2; }
+    .corner-br { position: absolute; bottom: 34px; right: 38px; pointer-events: none; z-index: 2; }
+
+    .bg-ornament { position: absolute; pointer-events: none; z-index: 1; opacity: 0.72; }
+
+    /* ==========================================================================
+       EDITORIAL HEADERS & LAYOUT ARCHETYPES
+       ========================================================================== */
+    .ed-head {
+      text-align: center;
+      margin-bottom: 44px;
+      position: relative;
+      z-index: 3;
+      flex-shrink: 0;
+    }
+    .ed-head.align-start { text-align: start; }
+
+    .ed-kicker {
+      font-size: 19px;
+      font-weight: 700;
+      color: var(--ink-muted);
+      margin-bottom: 8px;
+    }
+    .ed-title {
+      font-size: 56px;
+      font-weight: 900;
+      line-height: 1.38;
+      color: var(--ink-black);
+    }
+
+    .ed-body {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      position: relative;
+      z-index: 3;
+      min-height: 0;
+    }
+
+    .ed-foot {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 18px;
+      margin-top: 24px;
+      border-top: 1px solid var(--line-hair);
+      font-size: 17px;
+      color: var(--ink-muted);
+      position: relative;
+      z-index: 3;
+      flex-shrink: 0;
+    }
+
+    /* Archetype A: 2x2 Open Icon Grid ("RESOURCES" style - NO boxes!) */
+    .open-grid-2x2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 56px 96px;
+      padding: 16px 24px;
+    }
+    .open-item {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 12px;
+    }
+    .open-item h3 {
+      font-size: 28px;
+      font-weight: 900;
+      color: var(--ink-black);
+    }
+    .open-item p {
+      font-size: 21px;
+      line-height: 1.65;
+      color: var(--ink-mid);
+      max-width: 620px;
+    }
+
+    /* Archetype B: Horizontal Timeline ("A TIMELINE ALWAYS WORKS FINE" style) */
+    .timeline-row {
+      display: grid;
+      gap: 36px;
+      width: 100%;
+      position: relative;
+    }
+    .timeline-row.cols-4 { grid-template-columns: repeat(4, 1fr); }
+    .timeline-row.cols-5 { grid-template-columns: repeat(5, 1fr); }
+    .timeline-line {
+      height: 2px;
+      background: var(--ink-black);
+      width: 100%;
+      margin: 26px 0 30px;
+      position: relative;
+    }
+    .timeline-step-label {
+      font-family: var(--font-display);
+      font-size: 26px;
+      font-weight: 900;
+      margin-bottom: 10px;
+    }
+    .timeline-step-text {
+      font-size: 20px;
+      line-height: 1.65;
+      color: var(--ink-mid);
+    }
+
+    /* Archetype C: 60/40 Asymmetric Drafting Split (Stacked Callouts | Open Drafting Zone) */
+    .capsule-layout {
+      display: grid;
+      grid-template-columns: 0.82fr 1.18fr;
+      grid-template-rows: auto auto;
+      align-content: center;
+      gap: 24px 56px;
+      align-items: center;
+      height: 100%;
+    }
+    .capsule-side:first-child { grid-column: 1; grid-row: 1; align-self: end; }
+    .capsule-side:last-child  { grid-column: 1; grid-row: 2; align-self: start; }
+    .capsule-side:first-child:nth-last-child(2) { grid-column: 1; grid-row: 1 / span 2; align-self: center; }
+    .capsule-frame {
+      grid-column: 2;
+      grid-row: 1 / span 2;
+      align-self: center;
+      width: 100%;
+      height: 100%;
+      max-height: 640px;
+      border: none;
+      border-inline-start: 1px solid var(--line-hair);
+      border-radius: 0;
+      background-color: transparent;
+      background-image: radial-gradient(rgba(11, 11, 11, 0.14) 1px, transparent 1px);
+      background-size: 28px 28px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px 36px;
+      position: relative;
+    }
+    .capsule-frame::before,
+    .capsule-frame::after {
+      content: "+";
+      position: absolute;
+      font-family: var(--font-mono);
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--ink-black);
+      line-height: 1;
+    }
+    .capsule-frame::before { top: 6px; inset-inline-end: 10px; }
+    .capsule-frame::after { bottom: 6px; inset-inline-end: 10px; }
+    .capsule-frame svg {
+      max-width: 100%;
+      max-height: 590px;
+      width: auto;
+      height: auto;
+    }
+    .capsule-side {
+      display: flex;
+      flex-direction: column;
+      gap: 26px;
+    }
+    .callout-block .num-row {
+      display: flex;
+      align-items: baseline;
+      gap: 14px;
+      margin-bottom: 4px;
+    }
+    .callout-block .c-num {
+      font-family: var(--font-display);
+      font-size: 26px;
+      font-weight: 900;
+    }
+    .callout-block .c-title {
+      font-family: var(--font-display);
+      font-size: 24px;
+      font-weight: 900;
+    }
+    .callout-block p {
+      font-size: 19px;
+      line-height: 1.6;
+      color: var(--ink-mid);
+    }
+
+    /* Archetype D: Target Circle Profile ("STUDENT FILE" style) */
+    .target-layout {
+      display: grid;
+      grid-template-columns: 1fr 440px 1fr;
+      gap: 56px;
+      align-items: center;
+      height: 100%;
+    }
+    .target-ring {
+      width: 420px;
+      height: 420px;
+      border-radius: 50%;
+      border: 14px solid var(--ink-black);
+      background: var(--bg-white);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      box-shadow: inset 0 0 0 12px var(--bg-paper), inset 0 0 0 14px var(--ink-black);
+    }
+    .star-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+    .star-list li {
+      font-size: 22px;
+      line-height: 1.6;
+      color: var(--ink-mid);
+      padding-inline-start: 28px;
+      position: relative;
+    }
+    .star-list li::before {
+      content: "✦";
+      position: absolute;
+      inset-inline-start: 0;
+      top: 0;
+      color: var(--ink-black);
+      font-size: 18px;
+    }
+    .star-list li strong { color: var(--ink-black); }
+
+    /* Open Editorial Table */
+    .ed-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 21px;
+      line-height: 1.6;
+    }
+    .ed-table th {
+      text-align: start;
+      padding: 16px 18px;
+      border-top: 2.5px solid var(--ink-black);
+      border-bottom: 2.5px solid var(--ink-black);
+      font-weight: 900;
+    }
+    .ed-table td {
+      padding: 15px 18px;
+      border-bottom: 1px solid var(--line-hair);
+      color: var(--ink-mid);
+    }
+    .ed-table td strong { color: var(--ink-black); }
+    .ed-table tr.is-highlighted td {
+      background: var(--bg-tint);
+      color: var(--ink-black);
+      font-weight: 800;
+    }
+
+    /* ==========================================================================
+       MOTION & INTERACTIVE CONTROLS (ARCHETYPE: EDITORIAL ARCHITECTURAL)
+       ========================================================================== */
+    .corner-tl, .corner-tr, .corner-bl, .corner-br {
+      opacity: 0;
+      transition: transform 0.62s var(--ease-editorial), opacity 0.45s var(--ease-quart);
+    }
+    .corner-tl { transform: translate3d(-12px, -12px, 0) scale(0.9); }
+    .corner-tr { transform: translate3d(12px, -12px, 0) scale(0.9); }
+    .corner-bl { transform: translate3d(-12px, 12px, 0) scale(0.9); }
+    .corner-br { transform: translate3d(12px, 12px, 0) scale(0.9); }
+    .slide.is-active .corner-tl,
+    .slide.is-active .corner-tr,
+    .slide.is-active .corner-bl,
+    .slide.is-active .corner-br {
+      opacity: 1;
+      transform: translate3d(0, 0, 0) scale(1);
+    }
+
+    .rail-left, .rail-right {
+      opacity: 0;
+      transition: opacity 0.55s var(--ease-quart) 0.12s, transform 0.68s var(--ease-editorial) 0.08s;
+    }
+    .rail-left { transform: translate(-50%, -44%) rotate(-90deg); }
+    .rail-right { transform: translate(50%, -56%) rotate(90deg); }
+    .slide.is-active .rail-left { opacity: 1; transform: translate(-50%, -50%) rotate(-90deg); }
+    .slide.is-active .rail-right { opacity: 1; transform: translate(50%, -50%) rotate(90deg); }
+
+    .ed-kicker {
+      opacity: 0;
+      transform: translate3d(0, 10px, 0);
+      transition: transform 0.52s var(--ease-editorial) 0.04s, opacity 0.45s var(--ease-quart) 0.04s;
+    }
+    .slide.is-active .ed-kicker {
+      opacity: 1;
+      transform: translate3d(0, 0, 0);
+    }
+
+    .reveal-line {
+      overflow: hidden;
+      display: block;
+      padding-block: 0.14em;
+      margin-block: -0.14em;
+    }
+    .reveal-line > span {
+      display: block;
+      transform: translate3d(0, 108%, 0);
+      opacity: 0;
+      transition: transform 0.72s var(--ease-editorial) 0.08s, opacity 0.52s var(--ease-quart) 0.08s;
+      will-change: transform, opacity;
+    }
+    .slide.is-active .reveal-line > span { transform: translate3d(0, 0, 0); opacity: 1; }
+
+    .stagger-item {
+      opacity: 0;
+      transform: translate3d(0, 20px, 0);
+      transition: transform 0.62s var(--ease-editorial), opacity 0.5s var(--ease-quart);
+      transition-delay: calc(min(var(--d, 0) * 65ms, 340ms) + 120ms);
+    }
+    .slide.is-active .stagger-item { opacity: 1; transform: translate3d(0, 0, 0); }
+
+    .clip-reveal {
+      clip-path: inset(0 0 0 100%);
+      opacity: 0.01;
+      transition: clip-path 0.78s var(--ease-quint) 0.16s, opacity 0.35s var(--ease-quart) 0.16s;
+      will-change: clip-path;
+    }
+    .slide.is-active .clip-reveal { clip-path: inset(0 0 0 0); opacity: 1; }
+
+    /* Self-drawing hairlines (RTL origin: right) */
+    .ed-foot {
+      border-top-color: transparent;
+    }
+    .ed-foot::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 1px;
+      background: var(--line-hair);
+      transform: scaleX(0);
+      transform-origin: right center;
+      transition: transform 0.75s var(--ease-editorial) 0.24s;
+    }
+    .slide.is-active .ed-foot::before { transform: scaleX(1); }
+    .ed-foot > span {
+      opacity: 0;
+      transform: translate3d(0, 6px, 0);
+      transition: opacity 0.45s var(--ease-quart) 0.32s, transform 0.5s var(--ease-editorial) 0.32s;
+    }
+    .slide.is-active .ed-foot > span { opacity: 1; transform: translate3d(0, 0, 0); }
+
+    .timeline-line {
+      transform: scaleX(0);
+      transform-origin: right center;
+      transition: transform 0.65s var(--ease-editorial);
+      transition-delay: calc(min(var(--td, 0) * 75ms, 300ms) + 200ms);
+    }
+    .slide.is-active .timeline-line { transform: scaleX(1); }
+
+    /* Cascading star-list items, callouts, open-items, glossary cards, table rows */
+    .star-list li {
+      opacity: 0;
+      transform: translate3d(14px, 0, 0);
+      transition: transform 0.52s var(--ease-editorial), opacity 0.42s var(--ease-quart);
+      transition-delay: calc(min(var(--li, 0) * 55ms, 330ms) + 200ms);
+    }
+    .slide.is-active .star-list li { opacity: 1; transform: translate3d(0, 0, 0); }
+
+    .callout-block {
+      opacity: 0;
+      transform: translate3d(16px, 0, 0);
+      transition: transform 0.58s var(--ease-editorial), opacity 0.46s var(--ease-quart);
+      transition-delay: calc(min(var(--ci, 0) * 70ms, 280ms) + 180ms);
+    }
+    .slide.is-active .callout-block { opacity: 1; transform: translate3d(0, 0, 0); }
+    .callout-block .c-num {
+      display: inline-block;
+      transition: transform 0.35s var(--ease-quart);
+    }
+    .callout-block:hover .c-num { transform: translate3d(-4px, 0, 0); }
+
+    .open-item {
+      opacity: 0;
+      transform: translate3d(0, 18px, 0);
+      transition: transform 0.58s var(--ease-editorial), opacity 0.46s var(--ease-quart);
+      transition-delay: calc(min(var(--oi, 0) * 70ms, 280ms) + 180ms);
+    }
+    .slide.is-active .open-item { opacity: 1; transform: translate3d(0, 0, 0); }
+
+    .ed-table tbody tr {
+      opacity: 0;
+      transform: translate3d(0, 12px, 0);
+      transition: transform 0.48s var(--ease-editorial), opacity 0.38s var(--ease-quart), background-color 0.2s var(--ease-quart);
+      transition-delay: calc(min(var(--ri, 0) * 48ms, 320ms) + 180ms);
+    }
+    .slide.is-active .ed-table tbody tr { opacity: 1; transform: translate3d(0, 0, 0); }
+    .ed-table tbody tr:hover td { background: rgba(11, 11, 11, 0.035); }
+    .ed-table td { transition: opacity 0.28s var(--ease-quart), background-color 0.2s var(--ease-quart); }
+
+    .glossary-card {
+      opacity: 0;
+      transform: translate3d(0, 14px, 0);
+      transition: transform 0.52s var(--ease-editorial), opacity 0.42s var(--ease-quart);
+      transition-delay: calc(min(var(--gi, 0) * 45ms, 320ms) + 160ms);
+    }
+    .slide.is-active .glossary-card { opacity: 1; transform: translate3d(0, 0, 0); }
+
+    .case-photo-box img {
+      transition: transform 0.55s var(--ease-editorial);
+    }
+    .case-photo-box:hover img {
+      transform: scale(1.045);
+    }
+
+    /* Slide 01: Cover Horizon Rule & Ambient Architectural Ornaments */
+    .horizon-line {
+      transform: scaleX(0);
+      transform-origin: center center;
+      transition: transform 0.85s var(--ease-editorial) 0.22s;
+    }
+    .slide.is-active .horizon-line { transform: scaleX(1); }
+    .horizon-star {
+      opacity: 0;
+      transform: scale(0.3) rotate(-45deg);
+      transition: transform 0.72s var(--ease-overshoot) 0.26s, opacity 0.45s var(--ease-quart) 0.26s;
+    }
+    .slide.is-active .horizon-star { opacity: 1; transform: scale(1) rotate(0deg); }
+
+    .slide.is-active .bg-ornament-orbit { animation: orbitDrift 9s ease-in-out infinite; }
+    .slide.is-active .bg-ornament-reticle { animation: reticleFloat 7.5s ease-in-out infinite; }
+    .slide.is-active .bg-ornament-reticle-b { animation: reticleFloat 8.5s ease-in-out 1.4s infinite reverse; }
+    .slide.is-active .bg-ornament-stars path {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: starPulse 3.8s var(--ease-quint) infinite;
+    }
+    .slide.is-active .bg-ornament-stars path:nth-child(2) { animation-delay: 0.45s; }
+    .slide.is-active .bg-ornament-stars path:nth-child(3) { animation-delay: 0.9s; }
+    .slide.is-active .bg-ornament-stars path:nth-child(4) { animation-delay: 1.35s; }
+    .slide.is-active .corner-star-spin {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: slowQuarterTurn 16s linear infinite;
+    }
+
+    /* Slide 02: Giant 01 & Comparison rows */
+    .giant-num {
+      display: inline-block;
+      opacity: 0;
+      transform: translate3d(0, 28px, 0) scale(0.94);
+      transition: transform 0.78s var(--ease-editorial) 0.05s, opacity 0.55s var(--ease-quart) 0.05s;
+    }
+    .slide.is-active .giant-num { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+
+    .svg-seq-item {
+      opacity: 0;
+      transform: translate3d(0, 14px, 0);
+      transition: transform 0.58s var(--ease-editorial), opacity 0.45s var(--ease-quart);
+      transition-delay: calc(var(--si, 0) * 110ms + 220ms);
+    }
+    .slide.is-active .svg-seq-item { opacity: 1; transform: translate3d(0, 0, 0); }
+
+    /* Slide 03 & 18: Plot 51 Beacon & Schelling Pulse */
+    .slide.is-active .beacon-pulse {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: beaconPulse 2.8s var(--ease-editorial) infinite;
+    }
+    .slide.is-active .schelling-glow {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: subtleBreath 3.4s ease-in-out infinite;
+    }
+
+    /* Slide 04: Donut Sweep */
+    .donut-arc-75 {
+      stroke-dasharray: 0 911;
+      transition: stroke-dasharray 1.15s var(--ease-editorial) 0.25s;
+    }
+    .slide.is-active .donut-arc-75 {
+      stroke-dasharray: 683 911;
+    }
+
+    /* Slide 07: Exponential Chart Polyline */
+    .scale-polyline {
+      stroke-dasharray: 1400;
+      stroke-dashoffset: 1400;
+      transition: stroke-dashoffset 1.25s var(--ease-editorial) 0.28s;
+    }
+    .slide.is-active .scale-polyline {
+      stroke-dashoffset: 0;
+    }
+
+    /* Slide 08: Cars rolling into 8.20m bay */
+    .bay-car {
+      opacity: 0;
+      transition: transform 0.72s var(--ease-editorial), opacity 0.48s var(--ease-quart);
+    }
+    .bay-car-1 { transform: translate(-28px, 355px); transition-delay: 0.28s; }
+    .bay-car-2 { transform: translate(191px, 378px); transition-delay: 0.40s; }
+    .bay-car-3 { transform: translate(410px, 355px); transition-delay: 0.52s; }
+    .slide.is-active .bay-car-1 { opacity: 1; transform: translate(92px, 355px); }
+    .slide.is-active .bay-car-2 { opacity: 1; transform: translate(191px, 355px); }
+    .slide.is-active .bay-car-3 { opacity: 1; transform: translate(290px, 355px); }
+
+    /* Slide 10 & 12 & 18 & 22: Animated dashed circulation / solar / wind flow */
+    .slide.is-active .flow-dash {
+      animation: dashMarch 1.8s linear infinite;
+    }
+    .slide.is-active .flow-dash-slow {
+      animation: dashMarch 3.2s linear infinite;
+    }
+
+    /* Slide 13: SWOT Matrix Radial Unfold */
+    .swot-center-badge {
+      opacity: 0;
+      transform: translate(-50%, -50%) scale(0.55);
+      transition: transform 0.62s var(--ease-overshoot) 0.18s, opacity 0.4s var(--ease-quart) 0.18s;
+    }
+    .slide.is-active .swot-center-badge {
+      opacity: 1;
+      transform: translate(-50%, -50%) scale(1);
+    }
+    .swot-quad {
+      opacity: 0;
+      transition: transform 0.66s var(--ease-editorial), opacity 0.5s var(--ease-quart);
+    }
+    .swot-s { transform-origin: bottom left; transform: scale(0.92) translate3d(-12px, 12px, 0); transition-delay: 0.24s; }
+    .swot-w { transform-origin: bottom right; transform: scale(0.92) translate3d(12px, 12px, 0); transition-delay: 0.31s; }
+    .swot-o { transform-origin: top left; transform: scale(0.92) translate3d(-12px, -12px, 0); transition-delay: 0.38s; }
+    .swot-t { transform-origin: top right; transform: scale(0.92) translate3d(12px, -12px, 0); transition-delay: 0.45s; }
+    .slide.is-active .swot-quad {
+      opacity: 1;
+      transform: scale(1) translate3d(0, 0, 0);
+    }
+
+    /* Slide 16: Target Ring Concentric Entrance */
+    .target-ring {
+      opacity: 0;
+      transform: scale(0.84) rotate(-6deg);
+      transition: transform 0.82s var(--ease-editorial) 0.16s, opacity 0.55s var(--ease-quart) 0.16s;
+    }
+    .slide.is-active .target-ring { opacity: 1; transform: scale(1) rotate(0deg); }
+
+    /* Slide 19: Movable Coalition Wall subtle sliding demo */
+    .slide.is-active .coalition-wall-demo {
+      animation: coalitionSlide 4.2s var(--ease-quint) infinite;
+    }
+
+    /* Slide 20: Congestion Equilibrium Occupancy Bars */
+    .occ-bar {
+      transform-box: fill-box;
+      transform-origin: left center;
+      transform: scaleX(0);
+      transition: transform 0.95s var(--ease-editorial);
+    }
+    .slide.is-active .occ-bar-1 { transform: scaleX(1); transition-delay: 0.28s; }
+    .slide.is-active .occ-bar-2 { transform: scaleX(1); transition-delay: 0.42s; }
+    .slide.is-active .occ-bar-3 { transform: scaleX(1); transition-delay: 0.56s; }
+
+    /* SVG Auto-Trace Helper */
+    .svg-trace-ready {
+      transition: stroke-dashoffset 0.9s var(--ease-editorial), opacity 0.35s var(--ease-quart);
+    }
+
+    @keyframes orbitDrift {
+      0%, 100% { transform: translate3d(0, 0, 0) rotate(0deg); }
+      50% { transform: translate3d(6px, -8px, 0) rotate(3deg); }
+    }
+    @keyframes reticleFloat {
+      0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+      50% { transform: translate3d(0, -7px, 0) scale(1.04); }
+    }
+    @keyframes starPulse {
+      0%, 100% { transform: scale(1); opacity: 0.85; }
+      50% { transform: scale(1.22); opacity: 1; }
+    }
+    @keyframes slowQuarterTurn {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    @keyframes beaconPulse {
+      0%, 100% { transform: scale(1); stroke-width: 2.8; }
+      50% { transform: scale(1.04); stroke-width: 3.6; }
+    }
+    @keyframes subtleBreath {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.025); }
+    }
+    @keyframes dashMarch {
+      from { stroke-dashoffset: 26; }
+      to { stroke-dashoffset: 0; }
+    }
+    @keyframes coalitionSlide {
+      0%, 20%, 100% { transform: translate3d(0, 0, 0); }
+      45%, 65% { transform: translate3d(14px, 0, 0); }
+    }
+
+    .hud-nav {
+      position: fixed;
+      bottom: 16px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: rgba(255, 255, 255, 0.94);
+      border: 1.5px solid var(--ink-black);
+      padding: 8px 14px;
+      font-family: var(--font-mono);
+      font-size: 13px;
+      color: var(--ink-black);
+      direction: ltr;
+    }
+    .hud-btn {
+      background: transparent;
+      border: 1px solid var(--line-hair);
+      color: var(--ink-black);
+      width: 32px;
+      height: 32px;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      font-size: 15px;
+      transition: background-color 0.14s var(--ease-quart), color 0.14s var(--ease-quart), transform 0.12s var(--ease-quart);
+    }
+    .hud-btn:hover { background: var(--ink-black); color: var(--bg-white); }
+    .hud-btn:active { transform: scale(0.92); }
+
+    .hud-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 4px;
+      background: var(--ink-black);
+      z-index: 101;
+      transform-origin: left center;
+      transform: scaleX(0.0476);
+      transition: transform 0.42s var(--ease-editorial);
+      will-change: transform;
+    }
+
+    #scenarioTabs {
+      position: relative;
+      display: flex;
+      gap: 8px;
+      isolation: isolate;
+    }
+    .tab-btn {
+      position: relative;
+      font-family: var(--font-fa);
+      font-size: 17px;
+      font-weight: 700;
+      padding: 8px 18px;
+      background: transparent;
+      color: var(--ink-black);
+      border: 1.5px solid var(--ink-black);
+      cursor: pointer;
+      transition: color 0.18s var(--ease-quart), background-color 0.18s var(--ease-quart), transform 0.12s var(--ease-quart);
+    }
+    .tab-btn:active { transform: scale(0.96); }
+    .tab-btn.active { color: var(--bg-white); }
+    .tab-btn:not(.active):hover { background: rgba(11, 11, 11, 0.08); }
+    .tab-flip-pill {
+      position: absolute;
+      inset: 0;
+      background: var(--ink-black);
+      z-index: -1;
+      pointer-events: none;
+    }
+
+    .layer-step {
+      cursor: pointer;
+      padding: 18px;
+      border-top: 3px solid transparent;
+      transition: background-color 0.2s var(--ease-quart), border-color 0.2s var(--ease-quart), transform 0.22s var(--ease-editorial);
+    }
+    .layer-step:hover { transform: translate3d(0, -3px, 0); }
+    .layer-step.is-selected {
+      background: var(--bg-white);
+      border-top-color: var(--ink-black);
+    }
+    .svg-layer {
+      transition: opacity 0.28s var(--ease-quart), transform 0.36s var(--ease-editorial);
+    }
+
+    /* ==========================================================================
+       CASE STUDY MEDIA & AERIAL MAPS
+       ========================================================================== */
+    .case-media-row {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 10px;
+      margin-bottom: 14px;
+      width: 100%;
+    }
+    .case-photo-box {
+      border: 1.5px solid var(--ink-black);
+      background: #EAEAE6;
+      overflow: hidden;
+      height: 148px;
+      position: relative;
+    }
+    .case-photo-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: grayscale(100%) contrast(1.08);
+      display: block;
+    }
+    .case-diagram-box {
+      border: 1.5px solid var(--ink-black);
+      background: #FFFFFF;
+      height: 148px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 6px;
+    }
+    .case-diagram-caption {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--ink-mid);
+      margin-top: 2px;
+      text-align: center;
+    }
+    .dual-visual-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 18px;
+      width: 100%;
+      height: 100%;
+      align-items: center;
+    }
+    .aerial-card {
+      border: 1.5px solid var(--ink-black);
+      background: #FFFFFF;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    .aerial-card-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 6px 12px;
+      border-bottom: 1.5px solid var(--ink-black);
+      background: #F6F6F4;
+      font-size: 13px;
+      font-weight: 800;
+    }
+    .print-only { display: none; }
+
+    /* ==========================================================================
+       REDUCED MOTION & PRINT / PDF EXPORT (EXACT 1920x1080)
+       ========================================================================== */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+      .reveal-line > span, .stagger-item, .corner-tl, .corner-tr, .corner-bl, .corner-br,
+      .rail-left, .rail-right, .ed-kicker, .ed-foot > span, .star-list li, .callout-block,
+      .open-item, .ed-table tbody tr, .glossary-card, .giant-num, .svg-seq-item,
+      .swot-quad, .swot-center-badge, .target-ring {
+        opacity: 1 !important;
+      }
+      .reveal-line > span, .stagger-item, .corner-tl, .corner-tr, .corner-bl, .corner-br,
+      .ed-kicker, .ed-foot > span, .star-list li, .callout-block, .open-item,
+      .ed-table tbody tr, .glossary-card, .giant-num, .svg-seq-item,
+      .swot-quad, .target-ring, .horizon-line, .timeline-line, .occ-bar {
+        transform: none !important;
+      }
+      .swot-center-badge { transform: translate(-50%, -50%) !important; }
+      .bay-car-1 { opacity: 1 !important; transform: translate(92px, 355px) !important; }
+      .bay-car-2 { opacity: 1 !important; transform: translate(191px, 355px) !important; }
+      .bay-car-3 { opacity: 1 !important; transform: translate(290px, 355px) !important; }
+      .donut-arc-75 { stroke-dasharray: 683 911 !important; }
+      .scale-polyline, .svg-trace-ready { stroke-dashoffset: 0 !important; }
+      .ed-foot::before { transform: scaleX(1) !important; }
+      .clip-reveal { clip-path: none !important; opacity: 1 !important; }
+    }
+
+    @page { size: 1920px 1080px; margin: 0; }
+
+    @media print {
+      html, body {
+        width: 1920px !important;
+        height: auto !important;
+        overflow: visible !important;
+        background: #F6F6F4 !important;
+        print-color-adjust: exact !important;
+        -webkit-print-color-adjust: exact !important;
+      }
+      .hud-nav, .hud-progress, .no-print, #scenarioTabs { display: none !important; }
+      .print-only { display: inline !important; }
+      .deck {
+        width: 1920px !important;
+        height: auto !important;
+        overflow: visible !important;
+        scroll-snap-type: none !important;
+        display: block !important;
+      }
+      .slide-wrap {
+        width: 1920px !important;
+        height: 1080px !important;
+        display: block !important;
+        break-after: page !important;
+        page-break-after: always !important;
+      }
+      .slide-wrap:last-child { break-after: auto !important; page-break-after: auto !important; }
+      .slide {
+        width: 1920px !important;
+        height: 1080px !important;
+        transform: none !important;
+        print-color-adjust: exact !important;
+        -webkit-print-color-adjust: exact !important;
+      }
+      .reveal-line > span, .stagger-item, .corner-tl, .corner-tr, .corner-bl, .corner-br,
+      .rail-left, .rail-right, .ed-kicker, .ed-foot > span, .star-list li, .callout-block,
+      .open-item, .ed-table tbody tr, .glossary-card, .giant-num, .svg-seq-item,
+      .swot-quad, .target-ring {
+        opacity: 1 !important;
+        transition: none !important;
+        animation: none !important;
+      }
+      .reveal-line > span, .stagger-item, .corner-tl, .corner-tr, .corner-bl, .corner-br,
+      .ed-kicker, .ed-foot > span, .star-list li, .callout-block, .open-item,
+      .ed-table tbody tr, .glossary-card, .giant-num, .svg-seq-item,
+      .swot-quad, .target-ring, .horizon-line, .timeline-line, .occ-bar {
+        transform: none !important;
+      }
+      .swot-center-badge { opacity: 1 !important; transform: translate(-50%, -50%) !important; }
+      .bay-car-1 { opacity: 1 !important; transform: translate(92px, 355px) !important; }
+      .bay-car-2 { opacity: 1 !important; transform: translate(191px, 355px) !important; }
+      .bay-car-3 { opacity: 1 !important; transform: translate(290px, 355px) !important; }
+      .donut-arc-75 { stroke-dasharray: 683 911 !important; }
+      .scale-polyline, .svg-trace-ready { stroke-dashoffset: 0 !important; animation: none !important; }
+      .ed-foot::before { transform: scaleX(1) !important; }
+      .clip-reveal { clip-path: none !important; opacity: 1 !important; transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Shared SVG Markers & Hatch -->
+  <svg aria-hidden="true" style="position:absolute; width:0; height:0; overflow:hidden;">
+    <defs>
+      <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+        <path d="M 0 1 L 10 5 L 0 9 z" fill="#0B0B0B"/>
+      </marker>
+      <marker id="arr-muted" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+        <path d="M 0 1 L 10 5 L 0 9 z" fill="#7A7A7A"/>
+      </marker>
+      <pattern id="hatch" width="10" height="10" patternTransform="rotate(45 0 0)" patternUnits="userSpaceOnUse">
+        <line x1="0" y1="0" x2="0" y2="10" stroke="rgba(11,11,11,0.2)" stroke-width="2"/>
+      </pattern>
+    </defs>
+  </svg>
+
+  <div class="hud-progress" id="hudProgress"></div>
+  <nav class="hud-nav" aria-label="Slide Navigation">
+    <button class="hud-btn" id="prevBtn" title="Previous Slide">←</button>
+    <span id="hudCounter">01 / 21</span>
+    <button class="hud-btn" id="nextBtn" title="Next Slide">→</button>
+    <button class="hud-btn" id="printBtn" title="Export PDF">⎙</button>
+  </nav>
+
+  <main class="deck" id="deck">
+
+    <!-- ======================================================================
+         SLIDE 01: COVER (MINIMAL AIRY EDITORIAL MONOGRAPH)
+         ====================================================================== -->
+    <div class="slide-wrap">
+      <section class="slide is-active" data-slide="1" style="justify-content:center; align-items:center; text-align:center;">
+        <div class="rail-left">ARCHITECTURAL THESIS // PLOT 51</div>
+        <div class="rail-right">GAME THEORY MECHANISM DESIGN</div>
+
+        <!-- Delicate Corner Registration Marks -->
+        <svg class="corner-tl" width="52" height="38" viewBox="0 0 52 38" fill="none"><ellipse cx="26" cy="19" rx="24" ry="16" stroke="#0B0B0B" stroke-width="1.4"/><ellipse cx="26" cy="19" rx="10" ry="16" stroke="#0B0B0B" stroke-width="1.2"/><line x1="2" y1="19" x2="50" y2="19" stroke="#0B0B0B" stroke-width="1.2"/></svg>
+        <svg class="corner-tr corner-star-spin" width="40" height="40" viewBox="0 0 44 44"><path d="M22 2 Q22 22 42 22 Q22 22 22 42 Q22 22 2 22 Q22 22 22 2 Z" fill="#0B0B0B"/></svg>
+        <svg class="corner-bl corner-star-spin" width="40" height="40" viewBox="0 0 44 44"><path d="M22 2 Q22 22 42 22 Q22 22 22 42 Q22 22 2 22 Q22 22 22 2 Z" fill="#0B0B0B"/></svg>
+        <svg class="corner-br" width="52" height="42" viewBox="0 0 52 42" fill="none"><ellipse cx="26" cy="12" rx="22" ry="8" stroke="#0B0B0B" stroke-width="1.3"/><ellipse cx="26" cy="21" rx="22" ry="8" stroke="#0B0B0B" stroke-width="1.3"/><ellipse cx="26" cy="30" rx="22" ry="8" stroke="#0B0B0B" stroke-width="1.3"/></svg>
+
+        <!-- Minimalist Scattered Reticles & Sparkles in Open Space -->
+        <svg class="bg-ornament bg-ornament-orbit" style="top:150px; left:220px;" width="90" height="50" viewBox="0 0 90 50" fill="none"><ellipse cx="45" cy="25" rx="38" ry="10" transform="rotate(-18 45 25)" stroke="#0B0B0B" stroke-width="1.2"/><circle cx="74" cy="14" r="3" fill="#0B0B0B"/></svg>
+        <svg class="bg-ornament bg-ornament-reticle" style="top:170px; right:230px;" width="44" height="44" viewBox="0 0 48 48" fill="none"><circle cx="24" cy="24" r="10" stroke="#0B0B0B" stroke-width="1.3"/><line x1="24" y1="6" x2="24" y2="42" stroke="#0B0B0B" stroke-width="1.1"/><line x1="6" y1="24" x2="42" y2="24" stroke="#0B0B0B" stroke-width="1.1"/></svg>
+        <svg class="bg-ornament bg-ornament-reticle-b" style="bottom:160px; left:240px;" width="44" height="44" viewBox="0 0 48 48" fill="none"><circle cx="24" cy="24" r="10" stroke="#0B0B0B" stroke-width="1.3"/><line x1="24" y1="6" x2="24" y2="42" stroke="#0B0B0B" stroke-width="1.1"/><line x1="6" y1="24" x2="42" y2="24" stroke="#0B0B0B" stroke-width="1.1"/></svg>
+        <svg class="bg-ornament bg-ornament-stars" style="bottom:165px; right:220px;" width="110" height="24" viewBox="0 0 110 24"><path d="M12 2 Q12 12 22 12 Q12 12 12 22 Q12 12 2 12 Q12 12 12 2 Z" fill="#0B0B0B"/><path d="M38 2 Q38 12 48 12 Q38 12 38 22 Q38 12 28 12 Q38 12 38 2 Z" fill="#0B0B0B"/><path d="M64 2 Q64 12 74 12 Q64 12 64 22 Q64 12 54 12 Q64 12 64 2 Z" fill="#0B0B0B"/><path d="M90 2 Q90 12 100 12 Q90 12 90 22 Q90 12 80 12 Q90 12 90 2 Z" fill="#0B0B0B"/></svg>
+
+        <div style="position:relative; z-index:3; display:flex; flex-direction:column; align-items:center; max-width:1220px;">
+          <!-- Minimalist Top Eyebrow -->
+          <div class="stagger-item" style="--d:1; font-size:21px; font-weight:700; color:var(--ink-muted); margin-bottom:26px; display:flex; align-items:center; gap:16px;">
+            <span style="width:48px; height:1px; background:var(--ink-muted); display:inline-block;"></span>
+            <span>طراحی معماری نهایی — پلاک ۵۱ جردن</span>
+            <span style="width:48px; height:1px; background:var(--ink-muted); display:inline-block;"></span>
+          </div>
+
+          <!-- Monumental Centered Title on Pure Open Paper -->
+          <h1 class="reveal-line" style="font-size:84px; font-weight:900; line-height:1.44; color:#0B0B0B;">
+            <span>طراحی مجتمع اداری هلدینگ سرمایه‌گذاری با رویکرد نظریه بازی‌ها</span>
+          </h1>
+
+          <!-- Minimalist Horizon Rule with Center Diamond -->
+          <div style="display:flex; align-items:center; gap:20px; width:680px; margin:34px 0;">
+            <div class="horizon-line" style="flex:1; height:1px; background:#0B0B0B;"></div>
+            <svg class="horizon-star" width="16" height="16" viewBox="0 0 24 24"><path d="M12 1 Q12 12 23 12 Q12 12 12 23 Q12 12 1 12 Q12 12 12 1 Z" fill="#0B0B0B"/></svg>
+            <div class="horizon-line" style="flex:1; height:1px; background:#0B0B0B;"></div>
+          </div>
+
+          <!-- Subtitle -->
+          <p class="stagger-item" style="--d:2; font-size:26px; color:var(--ink-mid); max-width:840px; line-height:1.7;">
+            چطور یک ساختمان اداری بسازیم که هم باعث همکاری تیم‌ها شود و هم رازهای تجاری شرکت‌ها را حفظ کند؟
+          </p>
+
+          <!-- Clean 3-Column Academic Lockup -->
+          <div class="stagger-item" style="--d:3; margin-top:64px; display:grid; grid-template-columns: repeat(3, 1fr); width:880px; border-top:1px solid var(--line-hair); padding-top:26px; text-align:center;">
+            <div style="border-inline-end:1px solid var(--line-hair);">
+              <div style="font-size:15px; color:var(--ink-muted); margin-bottom:6px;">دانشجو</div>
+              <div style="font-size:23px; font-weight:900; color:#0B0B0B;">محسن مهرور</div>
+            </div>
+            <div style="border-inline-end:1px solid var(--line-hair);">
+              <div style="font-size:15px; color:var(--ink-muted); margin-bottom:6px;">استاد راهنما</div>
+              <div style="font-size:23px; font-weight:900; color:#0B0B0B;">دکتر کیا</div>
+            </div>
+            <div>
+              <div style="font-size:15px; color:var(--ink-muted); margin-bottom:6px;">دانشگاه</div>
+              <div style="font-size:23px; font-weight:900; color:#0B0B0B;">آزاد تهران شمال</div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ======================================================================
+         SLIDE 02: SECTION 01 + PROBLEM STATEMENT (REFERENCE "01" + TARGET)
+         ====================================================================== -->
+    <div class="slide-wrap">
+      <section class="slide" data-slide="2">
+        <div class="rail-right">01 // PROBLEM STATEMENT</div>
+        <svg class="corner-tr" width="40" height="40" viewBox="0 0 44 44"><path d="M22 2 Q22 22 42 22 Q22 22 22 42 Q22 22 2 22 Q22 22 22 2 Z" fill="#0B0B0B"/></svg>
+        <svg class="corner-bl" width="40" height="40" viewBox="0 0 44 44"><path d="M22 2 Q22 22 42 22 Q22 22 22 42 Q22 22 2 22 Q22 22 22 2 Z" fill="#0B0B0B"/></svg>
+
+        <div class="ed-body" style="display:grid; grid-template-columns: 1.05fr 0.95fr; gap:64px; align-items:center;">
+          <!-- Left: Giant 01 Editorial Opener -->
+          <div>
+            <div class="giant-num" style="font-size:150px; font-weight:900; line-height:0.95; margin-bottom:18px;">۰۱</div>
+            <h2 class="ed-title reveal-line" style="font-size:60px; margin-bottom:20px;"><span>مسئله اصلی: همکاری یا محرمانگی؟</span></h2>
+            <p class="stagger-item" style="--d:2; font-size:24px; line-height:1.7; color:var(--ink-mid); margin-bottom:26px;">
+              در یک هلدینگ، شرکت‌ها هم باید با هم مشورت کنند و هم نباید رقبا از قراردادهای محرمانه هم باخبر شوند.
+            </p>
+            <svg class="bg-ornament-stars stagger-item" style="--d:3" width="110" height="24" viewBox="0 0 110 24"><path d="M12 2 Q12 12 22 12 Q12 12 12 22 Q12 12 2 12 Q12 12 12 2 Z" fill="#0B0B0B"/><path d="M38 2 Q38 12 48 12 Q38 12 38 22 Q38 12 28 12 Q38 12 38 2 Z" fill="#0B0B0B"/><path d="M64 2 Q64 12 74 12 Q64 12 64 22 Q64 12 54 12 Q64 12 64 2 Z" fill="#0B0B0B"/><path d="M90 2 Q90 12 100 12 Q90 12 90 22 Q90 12 80 12 Q90 12 90 2 Z" fill="#0B0B0B"/></svg>
+          </div>
+
+          <!-- Right: Clean 3-Model Comparison SVG -->
+          <div class="clip-reveal">
+            <svg width="100%" height="520" viewBox="0 0 760 520">
+              <text x="380" y="30" fill="#7A7A7A" font-size="16" font-weight="700" text-anchor="middle" font-family="var(--font-fa)">چرا الگوهای متعارف تهران شکست می‌خورند؟</text>
+              <!-- Row 1 -->
+              <g class="svg-seq-item" style="--si:0">
+                <rect x="40" y="55" width="680" height="120" fill="#FFFFFF" stroke="#0B0B0B" stroke-width="1.5"/>
+                <line x1="220" y1="55" x2="220" y2="175" stroke="#0B0B0B" stroke-width="3"/>
+                <text x="130" y="122" fill="#0B0B0B" font-size="22" font-weight="900" text-anchor="middle" font-family="var(--font-fa)">طبقات بسته</text>
+                <text x="470" y="108" fill="#0B0B0B" font-size="20" font-weight="800" text-anchor="middle" font-family="var(--font-fa)">✕ شرکت‌ها از هم جدا می‌مانند</text>
+                <text x="470" y="138" fill="#7A7A7A" font-size="16" text-anchor="middle" font-family="var(--font-fa)">امنیت هست، اما هیچ همکاری شکل نمی‌گیرد</text>
+              </g>
+
+              <!-- Row 2 -->
+              <g class="svg-seq-item" style="--si:1">
+                <rect x="40" y="200" width="680" height="120" fill="#FFFFFF" stroke="#0B0B0B" stroke-width="1.5" stroke-dasharray="6 4"/>
+                <line x1="220" y1="200" x2="220" y2="320" stroke="#0B0B0B" stroke-dasharray="6 4"/>
+                <text x="130" y="267" fill="#0B0B0B" font-size="22" font-weight="900" text-anchor="middle" font-family="var(--font-fa)">دفاتر کاملاً باز</text>
+                <text x="470" y="253" fill="#0B0B0B" font-size="20" font-weight="800" text-anchor="middle" font-family="var(--font-fa)">✕ رازهای کاری لو می‌روند</text>
+                <text x="470" y="283" fill="#7A7A7A" font-size="16" text-anchor="middle" font-family="var(--font-fa)">مهمان‌ها و رقبا همدیگر را می‌بینند و تمرکز از بین می‌رود</text>
+              </g>
+
+              <!-- Row 3: Solution -->
+              <g class="svg-seq-item" style="--si:2">
+                <rect x="40" y="345" width="680" height="145" fill="#0B0B0B"/>
+                <text x="130" y="425" fill="#FFF" font-size="22" font-weight="900" text-anchor="middle" font-family="var(--font-fa)">نظریه بازی‌ها</text>
+                <line x1="220" y1="365" x2="220" y2="470" stroke="#444"/>
+                <text x="470" y="405" fill="#FFF" font-size="22" font-weight="900" text-anchor="middle" font-family="var(--font-fa)">✓ طراحی فضا برای هدایت رفتار</text>
+                <text x="470" y="440" fill="#CCC" font-size="17" text-anchor="middle" font-family="var(--font-fa)">مسیرهای جدا برای محرمانگی + فضاهای مشترک برای همکاری</text>
+              </g>
+            </svg>
+          </div>
+        </div>
+
+        <footer class="ed-foot"><span>فصل صفر // بیان مسئله</span><span class="en-mono">02 / 21</span></footer>
+      </section>
+    </div>
+
+    <!-- ======================================================================
+         SLIDE 03: PLOT 51 FOOTPRINT (REFERENCE "CENTRAL CAPSULE" LAYOUT)
+         ====================================================================== -->
+    <div class="slide-wrap">
+      <section class="slide" data-slide="3">
+        <div class="rail-left">PLOT 51 // FOOTPRINT</div>
+        <svg class="corner-tl" width="34" height="34" viewBox="0 0 34 34" fill="none"><path d="M2 14V2H14M20 2H32V14M32 20V32H20M14 32H2V20" stroke="#0B0B0B" stroke-width="1.8"/></svg>
+        <svg class="corner-br" width="38" height="38" viewBox="0 0 44 44"><path d="M22 2 Q22 22 42 22 Q22 22 22 42 Q22 22 2 22 Q22 22 22 2 Z" fill="#0B0B0B"/></svg>
+
+        <header class="ed-head">
+          <div class="ed-kicker">شناسنامه پروژه و هندسه سایت</div>
+          <h2 class="ed-title reveal-line"><span>هندسه و توده‌گذاری پلاک ۵۱</span></h2>
+        </header>
+
+        <div class="ed-body">
+          <div class="capsule-layout">
+            <!-- Stacked Callouts 01-04 -->
+            <div class="capsule-side stagger-item" style="--d:1">
+              <div class="callout-block">
+                <div class="num-row"><span class="c-num">۰۱</span><span class="c-title">موقعیت و اندازه زمین</span></div>
+                <p>جردن، بین ظفر و ناصری، پلاک ۵۱؛ زمین دو بر با عرض <strong>۲۶٫۳۶ متر</strong> و طول <strong>۹۶٫۳۶ متر</strong> (۲٬۵۴۰ م.م).</p>
+              </div>
+              <div class="callout-block">
+                <div class="num-row"><span class="c-num">۰۲</span><span class="c-title">دو بلوک اصلی</span></div>
+                <p>نصف زمین (۴۸٫۲ متر طول) را می‌سازیم؛ برای اینکه پلان‌ها ریز نشوند، ساختمان را در <strong>۲ بلوک شمالی و جنوبی</strong> جمع می‌کنیم.</p>
+              </div>
+              <div class="callout-block">
+                <div class="num-row"><span class="c-num">۰۳</span><span class="c-title">حیاط میانی و پلازا</span></div>
+                <p>نصف دیگر زمین (۴۸٫۲ متر) فضای باز می‌ماند که می‌شود یک حیاط عمیق وسط دو بلوک و یک پلازا رو به خیابان ظفر.</p>
+              </div>
+              <div class="callout-block">
+                <div class="num-row"><span class="c-num">۰۴</span><span class="c-title">نورگیری بهتر</span></div>
+                <p>جهت شمالی–جنوبی زمین کمک می‌کند آفتاب تند غربی کمترین مزاحمت را داشته باشد و نور دو بلوک یکدست باشد.</p>
+              </div>
+            </div>
+
+            <!-- Open Drafting Zone: Aerial Map + Scaled Architectural Plan -->
+            <div class="capsule-frame clip-reveal" style="padding:18px 22px;">
+              <div class="dual-visual-grid">
+                <!-- Real Satellite Aerial View of Plot 51 -->
+                <div class="aerial-card">
+                  <div class="aerial-card-head">
+                    <span>تصویر هوایی واقعی محدوده</span>
+                    <span class="en-mono" style="font-size:11px;">35.7692°N 51.4148°E</span>
+                  </div>
+                  <svg viewBox="0 0 420 460" width="100%" height="460" style="display:block; direction:ltr;">
+                    <image href="assets/site-aerial-zoom.jpg" x="0" y="0" width="420" height="460" preserveAspectRatio="xMidYMid slice"/>
+                    <!-- Subtle dark scrim for crisp labels -->
+                    <rect x="0" y="0" width="420" height="460" fill="rgba(255,255,255,0.10)"/>
+                    <!-- Naseri Street (North) - aligned to actual street -->
+                    <line x1="0" y1="186" x2="420" y2="264" stroke="#0B0B0B" stroke-width="4" stroke-opacity="0.65"/>
+                    <rect x="116" y="170" width="186" height="22" rx="3" fill="#0B0B0B"/>
+                    <text x="209" y="185" fill="#FFF" font-size="12" font-weight="800" text-anchor="middle" direction="rtl" font-family="var(--font-fa)">خیابان سعید ناصری (شمال)</text>
+                    <!-- Zafar Street (South) - aligned to actual street -->
+                    <line x1="0" y1="297" x2="420" y2="366" stroke="#0B0B0B" stroke-width="5" stroke-opacity="0.65"/>
+                    <rect x="108" y="346" width="204" height="22" rx="3" fill="#0B0B0B"/>
+                    <text x="210" y="361" fill="#FFF" font-size="12" font-weight="800" text-anchor="middle" direction="rtl" font-family="var(--font-fa)">خیابان ظفر / دستگردی (جنوب)</text>
+                    <!-- Jordan / Nelson Mandela Blvd (West) -->
+                    <rect x="10" y="248" width="110" height="22" rx="3" fill="#FFF" stroke="#0B0B0B" stroke-width="1.5"/>
+                    <text x="65" y="263" fill="#0B0B0B" font-size="11" font-weight="800" text-anchor="middle" direction="rtl" font-family="var(--font-fa)">← محور جردن (غرب)</text>
+                    <!-- Plot 51 Red Highlighted Footprint (35.7692122, 51.4148101) -->
+                    <polygon class="beacon-pulse" points="142,214 175,220 156,322 123,316" fill="rgba(198,40,40,0.45)" stroke="#C62828" stroke-width="2.8"/>
+                    <rect x="192" y="252" width="84" height="36" rx="4" fill="#C62828"/>
+                    <text x="234" y="268" fill="#FFF" font-size="13" font-weight="900" text-anchor="middle" direction="rtl" font-family="var(--font-fa)">پلاک ۵۱</text>
+                    <text x="234" y="282" fill="#FFE0E0" font-size="10" font-weight="700" text-anchor="middle" direction="rtl" font-family="var(--font-fa)">۲٬۵۴۰ م.م</text>
+                    <line x1="166" y1="270" x2="192" y2="270" stroke="#C62828" stroke-width="2.5"/>
+                    <!-- North Badge -->
+                    <circle cx="38" cy="40" r="18" fill="#FFF" stroke="#0B0B0B" stroke-width="1.8"/>
+                    <path d="M38 50 L38 28" stroke="#0B0B0B" stroke-width="2" marker-end="url(#arr)"/>
+                    <text x="38" y="22" fill="#0B0B0B" font-size="10" font-weight="900" text-anchor="middle" font-family="var(--font-mono)">N</text>
+                  </svg>
+                </div>
+
+                <!-- Scaled Architectural Plan -->
+                <svg width="100%" height="480" viewBox="0 0 460 580">
+                  <!-- North Arrow -->
+                  <path d="M230 38 L230 10" stroke="#0B0B0B" stroke-width="2" marker-end="url(#arr)"/>
+                  <text x="230" y="54" fill="#0B0B0B" font-size="14" font-weight="800" text-anchor="middle" font-family="var(--font-fa)">شمال: خیابان ناصری (سواره و VIP)</text>
+
+                  <!-- North Block -->
+                  <g class="svg-seq-item" style="--si:0">
+                    <rect x="115" y="75" width="230" height="120" fill="#0B0B0B"/>
+                    <text x="230" y="132" fill="#FFF" font-size="20" font-weight="900" text-anchor="middle" font-family="var(--font-fa)">بلوک شمالی</text>
+                    <text x="230" y="158" fill="#CCC" font-size="14" text-anchor="middle" font-family="var(--font-fa)">~ ۲۴٫۱ متر</text>
+                  </g>
+
+                  <!-- Transverse Courtyard -->
+                  <g class="svg-seq-item" style="--si:1">
+                    <rect x="115" y="205" width="230" height="125" fill="url(#hatch)" stroke="#0B0B0B" stroke-width="2" stroke-dasharray="6 4"/>
+                    <circle class="schelling-glow" cx="230" cy="267" r="48" fill="#FFF" stroke="#0B0B0B" stroke-width="2"/>
+                    <text x="230" y="264" fill="#0B0B0B" font-size="16" font-weight="900" text-anchor="middle" font-family="var(--font-fa)">حیاط عرضی</text>
+                    <text x="230" y="284" fill="#555" font-size="13" text-anchor="middle" font-family="var(--font-fa)">نقطه شلینگ</text>
+                  </g>
+
+                  <!-- South Block -->
+                  <g class="svg-seq-item" style="--si:2">
+                    <rect x="115" y="340" width="230" height="120" fill="#6E6E6E"/>
+                    <text x="230" y="397" fill="#FFF" font-size="20" font-weight="900" text-anchor="middle" font-family="var(--font-fa)">بلوک جنوبی</text>
+                    <text x="230" y="423" fill="#EEE" font-size="14" text-anchor="middle" font-family="var(--font-fa)">~ ۲۴٫۱ متر</text>
+                  </g>
+
+                  <!-- Zafar Plaza -->
+                  <g class="svg-seq-item" style="--si:3">
+                    <rect x="115" y="470" width="230" height="58" fill="url(#hatch)" stroke="#0B0B0B"/>
+                    <text x="230" y="505" fill="#0B0B0B" font-size="16" font-weight="800" text-anchor="middle" font-family="var(--font-fa)">پلازای ورودی ظفر</text>
+                    <text x="230" y="556" fill="#0B0B0B" font-size="14" font-weight="800" text-anchor="middle" font-family="var(--font-fa)">جنوب: خیابان ظفر (پیاده)</text>
+                  </g>
+                </svg>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <footer class="ed-foot"><span>تکمیل دانشجو: ثبت پهنه دقیق طرح تفصیلی از دستور نقشه منطقه ۳</span><span class="en-mono">03 / 21</span></footer>
+      </section>
+    </div>
+
+    <!-- ======================================================================
+         SLIDE 04: PERCENTAGES & OCCUPANCY (REFERENCE "LET'S USE PERCENTAGES")
+         ====================================================================== -->
+    <div class="slide-wrap">
+      <section class="slide" data-slide="4">
+        <div class="rail-right">AREA ALLOCATION</div>
+        <svg class="corner-tl" width="34" height="34" viewBox="0 0 34 34" fill="none"><path d="M2 14V2H14M20 2H32V14M32 20V32H20M14 32H2V20" stroke="#0B0B0B" stroke-width="1.8"/></svg>
+
+        <header class="ed-head">
+          <div class="ed-kicker">نسبت‌های کلان زمین و زیربنا</div>
+          <h2 class="ed-title reveal-line"><span>نسبت فضای ساخت و مفید</span></h2>
+        </header>
+
+        <div class="ed-body" style="align-items:center; justify-content:center; gap:44px;">
+          <!-- Reference Donut with Clean Non-Overlapping Callouts -->
+          <div class="clip-reveal">
+            <svg width="1360" height="430" viewBox="0 0 1360 430" style="direction:ltr;">
+              <!-- Donut centered at x=680, y=215; outer radius = 145 + 32 = 177 (x: 503..857) -->
+              <circle cx="680" cy="215" r="145" fill="none" stroke="#CCCCCC" stroke-width="64"/>
+              <circle class="donut-arc-75" cx="680" cy="215" r="145" fill="none" stroke="#0B0B0B" stroke-width="64"
+                      stroke-dasharray="683 911" transform="rotate(-90 680 215)"/>
+
+              <!-- Left Callout: 25% (Points to Gray 25% Top-Left Arc) -->
+              <line x1="535" y1="145" x2="395" y2="145" stroke="#0B0B0B" stroke-width="2"/>
+              <circle cx="535" cy="145" r="5" fill="#0B0B0B"/>
+              <text class="count-up-fa" data-target="25" data-suffix="٪" x="200" y="160" fill="#0B0B0B" font-size="68" font-weight="900" text-anchor="middle" font-family="var(--font-display)">۲۵٪</text>
+              <text x="200" y="212" fill="#0B0B0B" font-size="25" font-weight="800" text-anchor="middle" direction="rtl" font-family="var(--font-fa)">مشاعات و هسته‌ها</text>
+              <text x="200" y="246" fill="#4A4A4A" font-size="18" text-anchor="middle" direction="rtl" font-family="var(--font-fa)">پلکان دودبند، آسانسورها و شفت‌های تأسیسات</text>
+
+              <!-- Right Callout: 75% (Points to Black 75% Right/Bottom Arc) -->
+              <line x1="825" y1="145" x2="965" y2="145" stroke="#0B0B0B" stroke-width="2"/>
+              <circle cx="825" cy="145" r="5" fill="#0B0B0B"/>
+              <text class="count-up-fa" data-target="75" data-suffix="٪" x="1160" y="160" fill="#0B0B0B" font-size="68" font-weight="900" text-anchor="middle" font-family="var(--font-display)">۷۵٪</text>
+              <text x="1160" y="212" fill="#0B0B0B" font-size="25" font-weight="800" text-anchor="middle" direction="rtl" font-family="var(--font-fa)">زیربنای مفید اداری</text>
+              <text x="1160" y="246" fill="#4A4A4A" font-size="18" text-anchor="middle" direction="rtl" font-family="var(--font-fa)">۷٬۶۲۰ م.م (۸ طبقه) تا ۹٬۵۲۵ م.م (۱۰ طبقه)</text>
+            </svg>
+          </div>
+
+          <!-- Clean Bottom Strip -->
+          <div class="stagger-item" style="--d:2; display:grid; grid-template-columns: repeat(3, 1fr); gap:48px; width:1280px; border-top:2px solid #0B0B0B; padding-top:26px; text-align:center;">
+            <div><div style="font-size:34px; font-weight:900;">۵۰٪ (۱٬۲۷۰ م.م)</div><div style="font-size:19px; color:var(--ink-mid);">سطح اشغال هر طبقه روی زمین</div></div>
+            <div><div style="font-size:34px; font-weight:900;">۸۰٪ (۲٬۰۳۲ م.م)</div><div style="font-size:19px; color:var(--ink-mid);">سطح اشغال ۵ تا ۶ طبقه زیرزمین</div></div>
+            <div><div style="font-size:34px; font-weight:900;">۵ تا ۶ طبقه زیرزمین</div><div style="font-size:19px; color:var(--ink-mid);">نیازمند سیستم ایمنی و اطفای حریق کامل</div></div>
+          </div>
+        </div>
+
+        <footer class="ed-foot"><span>مبنای ورود به برنامه فیزیکی</span><span class="en-mono">04 / 21</span></footer>
+      </section>
+    </div>
+
+    <!-- ======================================================================
+         SLIDE 05: NUMERICAL PROGRAM (INTERACTIVE OPEN EDITORIAL TABLE)
+         ====================================================================== -->
+    <div class="slide-wrap">
+      <section class="slide" data-slide="5">
+        <div class="rail-left">NUMERICAL PROGRAM</div>
+        <header class="ed-head" style="display:flex; justify-content:space-between; align-items:flex-end; text-align:start; margin-bottom:28px;">
+          <div>
+            <div class="ed-kicker">برآورد عددی مقدماتی</div>
+            <h2 class="ed-title reveal-line"><span>مقایسه ۸ و ۱۰ طبقه</span></h2>
+          </div>
+          <div id="scenarioTabs" class="no-print">
+            <button class="tab-btn active" data-scenario="both"><span class="tab-flip-pill" id="tabFlipPill"></span>هر دو</button>
+            <button class="tab-btn" data-scenario="8">۸ طبقه</button>
+            <button class="tab-btn" data-scenario="10">۱۰ طبقه</button>
+          </div>
+        </header>
+
+        <div class="ed-body stagger-item" style="--d:1">
+          <table class="ed-table" id="scenarioTable">
+            <thead>
+              <tr><th>پارامتر برآورد</th><th class="col-8">سناریوی ۸ طبقه</th><th class="col-10">سناریوی ۱۰ طبقه</th><th>مبنای محاسبه</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>سطح اشغال هر طبقه</strong></td><td class="col-8">۱٬۲۷۰ م.م</td><td class="col-10">۱٬۲۷۰ م.م</td><td>۵۰٪ از ۲٬۵۴۰ م.م زمین</td></tr>
+              <tr><td><strong>زیربنای ناخالص روی زمین</strong></td><td class="col-8">۱۰٬۱۶۰ م.م</td><td class="col-10">۱۲٬۷۰۰ م.م</td><td>سطح اشغال × طبقات</td></tr>
+              <tr><td><strong>زیربنای مفید اداری (۷۵٪)</strong></td><td class="col-8">۷٬۶۲۰ م.م</td><td class="col-10">۹٬۵۲۵ م.م</td><td>کسر ۲۵٪ مشاعات</td></tr>
+              <tr><td><strong>ظرفیت کارمندان</strong></td><td class="col-8">۵۱۰ تا ۶۳۵ نفر</td><td class="col-10">۶۳۵ تا ۷۹۵ نفر</td><td>۱۲ تا ۱۵ م.م / نفر</td></tr>
+              <tr><td><strong>پارکینگ مورد نیاز</strong></td><td class="col-8">حدود ۲۰۰ واحد</td><td class="col-10">حدود ۲۴۸ واحد</td><td>۱ به ۵۰ م.م + ۳۰٪ مراجعین (۱۰–۱۳ توان‌یاب)</td></tr>
+              <tr><td><strong>طبقات زیرزمین</strong></td><td class="col-8">۴٫۵ تا ۵ طبقه</td><td class="col-10">۵ تا ۶ طبقه</td><td>با موتورخانه و لابی VIP تراز ۱-</td></tr>
+              <tr class="is-highlighted"><td><strong>زیربنای کل مجموعه</strong></td><td class="col-8">۱۸٬۳۰۰–۲۰٬۳۰۰ م.م</td><td class="col-10">۲۱٬۰۰۰–۲۳٬۰۰۰ م.م</td><td>مجموع روی زمین و زیرزمین‌ها</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <footer class="ed-foot"><span>به دلیل عمق زیاد زیرزمین‌ها، پیش‌بینی ایمنی حریق کامل الزامی است</span><span class="en-mono">05 / 21</span></footer>
+      </section>
+    </div>
+
+    <!-- ======================================================================
+         SLIDE 06: INTERNATIONAL CASE STUDIES (OPEN ICON GRID - NO BOXES)
+         ====================================================================== -->
+    <div class="slide-wrap">
+      <section class="slide" data-slide="6">
+        <div class="rail-right">GLOBAL PRECEDENTS</div>
+        <svg class="corner-bl" width="38" height="38" viewBox="0 0 44 44"><path d="M22 2 Q22 22 42 22 Q22 22 22 42 Q22 22 2 22 Q22 22 22 2 Z" fill="#0B0B0B"/></svg>
+
+        <header class="ed-head">
+          <div class="ed-kicker">فصل ۱ // تحلیل نمونه‌های موردی بین‌المللی</div>
+          <h2 class="ed-title reveal-line"><span>بررسی نمونه‌های جهانی</span></h2>
+        </header>
+
+        <div class="ed-body">
+          <div class="timeline-row cols-3 stagger-item" style="--d:1; grid-template-columns: repeat(3, 1fr); gap:42px;">
+            <div>
+              <div class="case-media-row">
+                <div class="case-photo-box"><img src="assets/case-bloomberg.jpg" alt="ساختمان بلومبرگ لندن"/></div>
+                <div class="case-diagram-box">
+                  <svg width="110" height="100" viewBox="0 0 110 100" fill="none">
+                    <!-- Bloomberg Plan: 2-part mass + central vortex oval + arcade -->
+                    <rect x="10" y="14" width="90" height="72" rx="14" stroke="#0B0B0B" stroke-width="2" fill="url(#hatch)"/>
+                    <ellipse cx="55" cy="50" rx="22" ry="16" fill="#FFF" stroke="#0B0B0B" stroke-width="2"/>
+                    <path d="M40 50 C45 36, 65 36, 70 50 C65 64, 45 64, 40 50" stroke="#0B0B0B" stroke-width="1.8" stroke-dasharray="3 2"/>
+                    <line x1="10" y1="50" x2="100" y2="50" stroke="#0B0B0B" stroke-width="1.5" stroke-dasharray="4 3"/>
+                  </svg>
+                  <div class="case-diagram-caption">پلان: رمپ مارپیچ + گذر همکف</div>
+                </div>
+              </div>
+              <div class="timeline-line" style="margin:14px 0 18px;"></div>
+              <div class="timeline-step-label">۰۱. بلومبرگ لندن (۱۰۲ هزار م.م)</div>
+              <p class="timeline-step-text"><strong>ایده:</strong> گره تلاقی یکتا (<span class="en-sans">Pantry</span>) و گذر عمومی همکف.<br/><strong>نقد:</strong> تک‌شرکته و تمام‌باز؛ با محرمانگی هلدینگ ایرانی ناسازگار است.</p>
+            </div>
+            <div>
+              <div class="case-media-row">
+                <div class="case-photo-box"><img src="assets/case-the-edge.jpg" alt="ساختمان دی‌اج آمستردام"/></div>
+                <div class="case-diagram-box">
+                  <svg width="110" height="100" viewBox="0 0 110 100" fill="none">
+                    <!-- The Edge Section: 15-story angled atrium + south solar slope -->
+                    <polygon points="16,84 16,18 94,40 94,84" fill="#FFF" stroke="#0B0B0B" stroke-width="2"/>
+                    <polygon points="32,84 32,24 72,35 72,84" fill="url(#hatch)" stroke="#0B0B0B" stroke-width="1.5"/>
+                    <line x1="16" y1="52" x2="94" y2="52" stroke="#999" stroke-width="1"/>
+                    <line x1="16" y1="68" x2="94" y2="68" stroke="#999" stroke-width="1"/>
+                    <path d="M84 12 L68 28" stroke="#0B0B0B" stroke-width="1.8" marker-end="url(#arr)"/>
+                  </svg>
+                  <div class="case-diagram-caption">مقطع: آتریوم ۱۵ طبقه خورشیدی</div>
+                </div>
+              </div>
+              <div class="timeline-line" style="margin:14px 0 18px;"></div>
+              <div class="timeline-step-label">۰۲. دی‌اج آمستردام (۴۰ هزار م.م)</div>
+              <p class="timeline-step-text"><strong>ایده:</strong> تنوع فضاهای کاری و توزیع هوشمند تراکم.<br/><strong>نقد:</strong> آتریوم ۱۵ طبقه باز با مبحث ۳ حریق و آکوستیک تهران در تضاد است.</p>
+            </div>
+            <div>
+              <div class="case-media-row">
+                <div class="case-photo-box"><img src="assets/03_case_siemens_hq_munich.jpg" alt="دفتر مرکزی زیمنس مونیخ"/></div>
+                <div class="case-diagram-box">
+                  <svg width="110" height="100" viewBox="0 0 110 100" fill="none">
+                    <!-- Siemens Plan: Spine + 4 open courtyards + central covered atrium -->
+                    <rect x="12" y="18" width="86" height="64" stroke="#0B0B0B" stroke-width="2" fill="#0B0B0B"/>
+                    <rect x="20" y="24" width="26" height="22" fill="#FFF"/>
+                    <rect x="64" y="24" width="26" height="22" fill="#FFF"/>
+                    <rect x="20" y="54" width="26" height="22" fill="#FFF"/>
+                    <rect x="64" y="54" width="26" height="22" fill="#FFF"/>
+                    <rect x="49" y="24" width="12" height="52" fill="#EAEAE6"/>
+                    <line x1="12" y1="50" x2="98" y2="50" stroke="#FFF" stroke-width="2.5"/>
+                  </svg>
+                  <div class="case-diagram-caption">پلان: ستون فقرات + ۴ حیاط</div>
+                </div>
+              </div>
+              <div class="timeline-line" style="margin:14px 0 18px;"></div>
+              <div class="timeline-step-label">۰۳. زیمنس مونیخ (۴۵ هزار م.م)</div>
+              <p class="timeline-step-text"><strong>ایده:</strong> شکستن توده با حیاط میانی و ستون فقرات حرکتی.<br/><strong>نقد:</strong> همکف جردن نمی‌تواند بدون خط امنیت تماماً عمومی شود.</p>
+            </div>
+          </div>
+        </div>
+
+        <footer class="ed-foot"><span>منابع: <bdi>ArchDaily</bdi>، <bdi>Dezeen</bdi>، <bdi>Designboom</bdi>، <bdi>Henning Larsen</bdi></span><span class="en-mono">06 / 21</span></footer>
+      </section>
+    </div>
+
+    <!-- ======================================================================
+         SLIDE 07: IRANIAN CASE STUDIES & SCALE CHART
+         ====================================================================== -->
+    <div class="slide-wrap">
+      <section class="slide" data-slide="7">
+        <div class="rail-left">LOCAL PRECEDENTS &amp; SCALE</div>
+        <header class="ed-head">
+          <div class="ed-kicker">فصل ۱ // نمونه‌های تهران و مقایسه مقیاس</div>
+          <h2 class="ed-title reveal-line"><span>نمونه‌های ایرانی و مقیاس طرح</span></h2>
+        </header>
+
+        <div class="ed-body" style="gap:28px;">
+          <div class="open-grid-2x2 stagger-item" style="--d:1; padding:0; gap:40px;">
+            <div class="open-item" style="gap:10px;">
+              <div class="case-media-row" style="margin-bottom:4px;">
+                <div class="case-photo-box" style="height:132px;"><img src="assets/04_case_kohan_ceram_tehran.jpg" alt="ساختمان کهن‌سرام تهران"/></div>
+                <div class="case-diagram-box" style="height:132px;">
+                  <svg width="110" height="88" viewBox="0 0 110 88" fill="none">
+                    <!-- Kohan Ceram Section: 5m central green void + 60cm brick louver -->
+                    <rect x="16" y="12" width="78" height="66" stroke="#0B0B0B" stroke-width="2" fill="#FFF"/>
+                    <rect x="46" y="12" width="18" height="66" fill="url(#hatch)" stroke="#0B0B0B" stroke-width="1.5"/>
+                    <line x1="16" y1="34" x2="46" y2="34" stroke="#999"/><line x1="64" y1="34" x2="94" y2="34" stroke="#999"/>
+                    <line x1="16" y1="56" x2="46" y2="56" stroke="#999"/><line x1="64" y1="56" x2="94" y2="56" stroke="#999"/>
+                    <line x1="98" y1="14" x2="98" y2="76" stroke="#0B0B0B" stroke-width="2.5" stroke-dasharray="4 3"/>
+                  </svg>
+                  <div class="case-diagram-caption">مقطع: وید سبز ۵م + لوور آجری</div>
+                </div>
+              </div>
+              <h3>۰۴. کهن‌سرام تهران (۱٬۰۵۰ م.م)</h3>
+              <p>آجر عینکی، وید سبز ۵ متری و لوور ۶۰ سانتی (۶۷٪ نور مطلوب). <strong>محدودیت:</strong> زمین یک‌دوازدهم پلاک ۵۱ و فاقد پارکینگ چندطبقه.</p>
+            </div>
+            <div class="open-item" style="gap:10px;">
+              <div class="case-media-row" style="margin-bottom:4px;">
+                <div class="case-photo-box" style="height:132px;"><img src="assets/project-0462_06-474x711.jpg" alt="ساختمان پارک‌وی تهران"/></div>
+                <div class="case-diagram-box" style="height:132px;">
+                  <svg width="110" height="88" viewBox="0 0 130 88" fill="none">
+                    <!-- Parkway Facade Section: Green slits & acoustic/pollution buffer -->
+                    <rect x="22" y="10" width="86" height="68" stroke="#0B0B0B" stroke-width="2" fill="#FFF"/>
+                    <rect x="30" y="20" width="70" height="12" fill="url(#hatch)" stroke="#0B0B0B" stroke-width="1.2"/>
+                    <rect x="30" y="42" width="70" height="12" fill="url(#hatch)" stroke="#0B0B0B" stroke-width="1.2"/>
+                    <path d="M8 26 L20 26 M8 48 L20 48" stroke="#7A7A7A" stroke-width="1.8" stroke-dasharray="2 2"/>
+                  </svg>
+                  <div class="case-diagram-caption">جداره: شکاف سبز و سپر آلودگی</div>
+                </div>
+              </div>
+              <h3>۰۵. ساختمان پارک‌وی (۲٬۳۷۳ م.م)</h3>
+              <p>استتار در برابر آلودگی و شکاف‌های سبز نما. <strong>محدودیت:</strong> ۸ تا ۱۰ برابر کوچک‌تر از پلاک ۵۱؛ صرفاً مرجع جداره است.</p>
+            </div>
+          </div>
+
+          <div class="clip-reveal">
+            <svg width="100%" height="250" viewBox="0 0 1560 270">
+              <line x1="80" y1="210" x2="1480" y2="210" stroke="#0B0B0B" stroke-width="2"/>
+              <line x1="80" y1="25" x2="80" y2="210" stroke="#0B0B0B" stroke-width="2"/>
+              <polyline class="scale-polyline" points="200,200 480,193 780,140 1100,89 1390,24" fill="none" stroke="#0B0B0B" stroke-width="4"/>
+              <circle cx="200" cy="200" r="8" fill="#7A7A7A"/>
+              <circle cx="480" cy="193" r="8" fill="#7A7A7A"/>
+              <circle class="beacon-pulse" cx="780" cy="140" r="15" fill="#0B0B0B" stroke="#F6F6F4" stroke-width="4"/>
+              <circle cx="1100" cy="89" r="8" fill="#7A7A7A"/>
+              <circle cx="1390" cy="24" r="8" fill="#7A7A7A"/>
+              <text x="200" y="242" fill="#4A4A4A" font-size="18" text-anchor="middle" font-family="var(--font-fa)">کهن‌سرام (۱ هزار)</text>
+              <text x="480" y="242" fill="#4A4A4A" font-size="18" text-anchor="middle" font-family="var(--font-fa)">پارک‌وی (۲٫۳ هزار)</text>
+              <text x="780" y="242" fill="#0B0B0B" font-size="22" font-weight="900" text-anchor="middle" font-family="var(--font-fa)">پلاک ۵۱ (۱۸ تا ۲۳ هزار م.م)</text>
+              <text x="1100" y="242" fill="#4A4A4A" font-size="18" text-anchor="middle" font-family="var(--font-fa)">دی‌اج / زیمنس (۴۵ هزار)</text>
+              <text x="1390" y="242" fill="#4A4A4A" font-size="18" text-anchor="middle" font-family="var(--font-fa)">بلومبرگ (۱۰۲ هزار)</text>
+            </svg>
+          </div>
+        </div>
+
+        <footer class="ed-foot"><span>منابع: <bdi>CAOI</bdi> و <bdi>Iranian Architect</bdi></span><span class="en-mono">07 / 21</span></footer>
+      </section>
+    </div>
+
+    <!-- ======================================================================
+         SLIDE 08: STANDARDS & STRUCTURAL BAY (CENTRAL CAPSULE)
+         ====================================================================== -->
+    <div class="slide-wrap">
+      <section class="slide" data-slide="8">
+        <div class="rail-right">STANDARDS // 8.20M BAY</div>
+        <header class="ed-head">
+          <div class="ed-kicker">فصل ۲-۱ // استانداردهای بین‌المللی (نویفرت و تایم‌سیور)</div>
+          <h2 class="ed-title reveal-line"><span>مدول سازه‌ای و ارتفاع طبقات</span></h2>
+        </header>
+
+        <div class="ed-body">
+          <div class="capsule-layout">
+            <div class="capsule-side stagger-item" style="--d:1">
+              <div class="callout-block">
+                <div class="num-row"><span class="c-num">۰۱</span><span class="c-title">ابعاد فضاهای کاری</span></div>
+                <p>میز کار <strong>۸–۱۲ م.م</strong>؛ اتاق مدیران ۱۵–۲۵ م.م؛ هیئت‌مدیره ۳۰–۵۰ م.م؛ اتاق جلسات ۲–۲٫۵ م.م برای هر نفر.</p>
+              </div>
+              <div class="callout-block">
+                <div class="num-row"><span class="c-num">۰۲</span><span class="c-title">دهانه ۸٫۲۰ متری</span></div>
+                <p>فاصله ستون‌ها طوری انتخاب شده که در زیرزمین <strong>۳ خودرو</strong> راحت بین دو ستون جا بگیرند (۷ متر فضای آزاد).</p>
+              </div>
+            </div>
+
+            <div class="capsule-frame clip-reveal">
+              <svg width="470" height="540" viewBox="0 0 470 540" style="direction:ltr;">
+                <!-- Top Concrete Slab -->
+                <rect x="45" y="48" width="380" height="16" fill="#0B0B0B"/>
+                <text x="235" y="34" fill="#0B0B0B" font-size="15" font-weight="800" text-anchor="middle" direction="rtl" font-family="var(--font-fa)">سقف بتنی نمایان + صفحات جاذب صدا</text>
+
+                <!-- Suspended Acoustic Baffles -->
+                <line x1="115" y1="64" x2="115" y2="76" stroke="#0B0B0B" stroke-width="1.2"/>
+                <rect x="109" y="76" width="12" height="26" fill="#7A7A7A"/>
+                <line x1="175" y1="64" x2="175" y2="76" stroke="#0B0B0B" stroke-width="1.2"/>
+                <rect x="169" y="76" width="12" height="26" fill="#7A7A7A"/>
+                <line x1="235" y1="64" x2="235" y2="76" stroke="#0B0B0B" stroke-width="1.2"/>
+                <rect x="229" y="76" width="12" height="26" fill="#7A7A7A"/>
+                <line x1="295" y1="64" x2="295" y2="76" stroke="#0B0B0B" stroke-width="1.2"/>
+                <rect x="289" y="76" width="12" height="26" fill="#7A7A7A"/>
+                <line x1="355" y1="64" x2="355" y2="76" stroke="#0B0B0B" stroke-width="1.2"/>
+                <rect x="349" y="76" width="12" height="26" fill="#7A7A7A"/>
+
+                <!-- Office Zone: Desk + Person Silhouette + Height Dimension -->
+                <text x="220" y="138" fill="#0B0B0B" font-size="19" font-weight="900" text-anchor="middle" direction="rtl" font-family="var(--font-fa)">فضای اداری</text>
+                <!-- Desk & Monitor -->
+                <rect x="120" y="196" width="110" height="6" fill="#0B0B0B"/>
+                <line x1="130" y1="202" x2="130" y2="230" stroke="#0B0B0B" stroke-width="3"/>
+                <line x1="220" y1="202" x2="220" y2="230" stroke="#0B0B0B" stroke-width="3"/>
+                <rect x="155" y="170" width="38" height="22" fill="#EAEAE6" stroke="#0B0B0B" stroke-width="1.5"/>
+                <line x1="174" y1="192" x2="174" y2="196" stroke="#0B0B0B" stroke-width="2"/>
+                <!-- Person Silhouette -->
+                <circle cx="295" cy="158" r="9" fill="#0B0B0B"/>
+                <path d="M282 195 C282 174, 308 174, 308 195 L306 230 L284 230 Z" fill="#0B0B0B"/>
+                <!-- Office Height Dimension -->
+                <line x1="408" y1="68" x2="408" y2="226" stroke="#0B0B0B" stroke-width="1.5" marker-start="url(#arr)" marker-end="url(#arr)"/>
+                <text x="418" y="150" fill="#4A4A4A" font-size="12" font-weight="700" text-anchor="middle" transform="rotate(-90 418 150)" font-family="var(--font-fa)">۳٫۸۰–۴٫۲۰ م</text>
+
+                <!-- Raised Floor (Clean White Pill Label over Hatch) -->
+                <rect x="45" y="230" width="380" height="28" fill="url(#hatch)" stroke="#0B0B0B" stroke-width="1.5"/>
+                <rect x="105" y="234" width="260" height="20" rx="10" fill="#FFFFFF"/>
+                <text x="235" y="248" fill="#0B0B0B" font-size="12" font-weight="800" text-anchor="middle" direction="rtl" font-family="var(--font-fa)">عبور تأسیسات از زیر کف (۳۵ سانتی‌متر)</text>
+
+                <!-- Parking Slab (Flat, No Beams) -->
+                <rect x="45" y="270" width="380" height="18" fill="#4A4A4A"/>
+                <text x="235" y="310" fill="#0B0B0B" font-size="14" font-weight="800" text-anchor="middle" direction="rtl" font-family="var(--font-fa)">سقف بدون تیر مزاحم (حفظ ۲٫۴۰ م ارتفاع مفید)</text>
+
+                <!-- Structural Columns -->
+                <rect x="45" y="288" width="28" height="148" fill="#0B0B0B"/>
+                <rect x="397" y="288" width="28" height="148" fill="#0B0B0B"/>
+                <!-- Ground Line -->
+                <line x1="35" y1="436" x2="435" y2="436" stroke="#0B0B0B" stroke-width="2"/>
+
+                <!-- 3 Car Silhouettes (Front/Rear Architectural View) -->
+                <!-- Car 1 -->
+                <g class="bay-car bay-car-1">
+                  <path d="M14 26 L22 6 H66 L74 26 Z" fill="#EAEAE6" stroke="#0B0B0B" stroke-width="1.8"/>
+                  <rect x="4" y="26" width="80" height="32" rx="6" fill="#EAEAE6" stroke="#0B0B0B" stroke-width="1.8"/>
+                  <rect x="12" y="58" width="14" height="10" rx="2" fill="#0B0B0B"/>
+                  <rect x="62" y="58" width="14" height="10" rx="2" fill="#0B0B0B"/>
+                  <circle cx="16" cy="40" r="4" fill="#0B0B0B"/>
+                  <circle cx="72" cy="40" r="4" fill="#0B0B0B"/>
+                  <text x="44" y="45" fill="#0B0B0B" font-size="12" font-weight="800" text-anchor="middle" font-family="var(--font-fa)">۱</text>
+                </g>
+                <!-- Car 2 -->
+                <g class="bay-car bay-car-2">
+                  <path d="M14 26 L22 6 H66 L74 26 Z" fill="#EAEAE6" stroke="#0B0B0B" stroke-width="1.8"/>
+                  <rect x="4" y="26" width="80" height="32" rx="6" fill="#EAEAE6" stroke="#0B0B0B" stroke-width="1.8"/>
+                  <rect x="12" y="58" width="14" height="10" rx="2" fill="#0B0B0B"/>
+                  <rect x="62" y="58" width="14" height="10" rx="2" fill="#0B0B0B"/>
+                  <circle cx="16" cy="40" r="4" fill="#0B0B0B"/>
+                  <circle cx="72" cy="40" r="4" fill="#0B0B0B"/>
+                  <text x="44" y="45" fill="#0B0B0B" font-size="12" font-weight="800" text-anchor="middle" font-family="var(--font-fa)">۲</text>
+                </g>
+                <!-- Car 3 -->
+                <g class="bay-car bay-car-3">
+                  <path d="M14 26 L22 6 H66 L74 26 Z" fill="#EAEAE6" stroke="#0B0B0B" stroke-width="1.8"/>
+                  <rect x="4" y="26" width="80" height="32" rx="6" fill="#EAEAE6" stroke="#0B0B0B" stroke-width="1.8"/>
+                  <rect x="12" y="58" width="14" height="10" rx="2" fill="#0B0B0B"/>
+                  <rect x="62" y="58" width="14" height="10" rx="2" fill="#0B0B0B"/>
+                  <circle cx="16" cy="40" r="4" fill="#0B0B0B"/>
+                  <circle cx="72" cy="40" r="4" fill="#0B0B0B"/>
+                  <text x="44" y="45" fill="#0B0B0B" font-size="12" font-weight="800" text-anchor="middle" font-family="var(--font-fa)">۳</text>
+                </g>
+
+                <!-- Span Dimension -->
+                <line x1="73" y1="462" x2="397" y2="462" stroke="#0B0B0B" stroke-width="2" marker-start="url(#arr)" marker-end="url(#arr)"/>
+                <text x="235" y="490" fill="#0B0B0B" font-size="16" font-weight="900" text-anchor="middle" direction="rtl" font-family="var(--font-fa)">دهانه آزاد ۷٫۰۰ م (مدول ۸٫۲۰ م)</text>
+              </svg>
+            </div>
+
+            <div class="capsule-side stagger-item" style="--d:2">
+              <div class="callout-block">
+                <div class="num-row"><span class="c-num">۰۳</span><span class="c-title">چیدمان ستون در زیرزمین</span></div>
+                <p>در عرض زمین، فاصله ستون‌ها با مسیر حرکت خودرو و رمپ هماهنگ شده تا ستونی وسط راه نیفتد.</p>
+              </div>
+              <div class="callout-block">
+                <div class="num-row"><span class="c-num">۰۴</span><span class="c-title">عمق نورگیری ۶–۷ م</span></div>
+                <p>فاصله میزها از پنجره حداکثر ۶ تا ۷ متر است تا نور طبیعی به عمق فضا برسد.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <footer class="ed-foot"><span>استانداردهای بین‌المللی و سازه پارکینگ</span><span class="en-mono">08 / 21</span></footer>
+      </section>
+    </div>
+
+    <!-- ======================================================================
+         SLIDE 09: BUILDING CODES (REFERENCE 2x2 "RESOURCES" GRID)
+         ====================================================================== -->
+    <div class="slide-wrap">
+      <section class="slide" data-slide="9">
+        <div class="rail-left">NATIONAL BUILDING CODES</div>
+        <header class="ed-head">
+          <div class="ed-kicker">فصل ۲-۲ و ۲-۳ // مقررات ملی ساختمان ایران</div>
+          <h2 class="ed-title reveal-line"><span>ضوابط و مقررات ساختمان</span></h2>
+        </header>
+
+        <div class="ed-body">
+          <div class="open-grid-2x2 stagger-item" style="--d:1">
+            <div class="open-item">
+              <svg width="48" height="48" viewBox="0 0 48 48" fill="none"><path d="M24 4L42 38H6L24 4Z" stroke="#0B0B0B" stroke-width="2.5"/><line x1="24" y1="18" x2="24" y2="28" stroke="#0B0B0B" stroke-width="2.5"/><circle cx="24" cy="33" r="1.5" fill="#0B0B0B"/></svg>
+              <h3>مبحث سوم: ایمنی و فرار از حریق</h3>
+              <p>پیش‌بینی ۲ پله فرار دودبند با دسترسی استاندارد، محدود کردن آتریوم به ۲–۳ طبقه با جداره شیشه‌ای مقاوم حریق، و جدا کردن لابی مهمانان ویژه از پارکینگ.</p>
+            </div>
+            <div class="open-item">
+              <svg width="48" height="48" viewBox="0 0 48 48" fill="none"><rect x="6" y="10" width="36" height="28" stroke="#0B0B0B" stroke-width="2.5"/><line x1="18" y1="10" x2="18" y2="38" stroke="#0B0B0B" stroke-width="2"/></svg>
+              <h3>مبحث چهارم: ابعاد راهرو و نور</h3>
+              <p>حداقل عرض راهرو ۱٫۴۰ متر، حداقل ارتفاع مفید ۲٫۴۰ متر، و تأمین سطح پنجره کافی برای نورگیری فضاهای کار.</p>
+            </div>
+            <div class="open-item">
+              <svg width="48" height="48" viewBox="0 0 48 48" fill="none"><rect x="10" y="6" width="28" height="36" stroke="#0B0B0B" stroke-width="2.5"/><path d="M24 14L18 22H30L24 14Z" fill="#0B0B0B"/><path d="M24 34L18 26H30L24 34Z" fill="#0B0B0B"/></svg>
+              <h3>مباحث ۱۵ و ۱۹: آسانسور و انرژی</h3>
+              <p>جدا کردن آسانسور مهمانان ویژه، کارمندان و باربر + استفاده از شیشه‌های دوجداره کم‌مصرف (<span class="en-sans">Low-E</span>) برای صرفه‌جویی انرژی.</p>
+            </div>
+            <div class="open-item">
+              <svg width="48" height="48" viewBox="0 0 48 48" fill="none"><path d="M6 36L20 12H42" stroke="#0B0B0B" stroke-width="2.5"/><circle cx="14" cy="36" r="4" stroke="#0B0B0B" stroke-width="2"/><circle cx="36" cy="36" r="4" stroke="#0B0B0B" stroke-width="2"/></svg>
+              <h3>رمپ پارکینگ و ارتفاع مفید</h3>
+              <p>رمپ دوطرفه ۵ متری با <strong>شیب ملایم در ابتدا و انتها</strong> (برای گیر نکردن خودروها) و حفظ ۲٫۴۰ متر ارتفاع آزاد در کل پارکینگ.</p>
+            </div>
+          </div>
+        </div>
+
+        <footer class="ed-foot"><span>انطباق کامل طراحی با مقررات ملی ساختمان</span><span class="en-mono">09 / 21</span></footer>
+      </section>
+    </div>
+
+    <!-- ======================================================================
+         SLIDE 10: TEHRAN CLIMATE (REFERENCE TARGET + SOLAR SECTION)
+         ====================================================================== -->
+    <div class="slide-wrap">
+      <section class="slide" data-slide="10">
+        <div class="rail-right">TEHRAN CLIMATE // 35.77°N</div>
+        <header class="ed-head">
+          <div class="ed-kicker">فصل ۳-۱ // اقلیم تهران و خرداقلیم جردن</div>
+          <h2 class="ed-title reveal-line"><span>تابش آفتاب و باد تهران</span></h2>
+        </header>
+
+        <div class="ed-body" style="display:grid; grid-template-columns: 1.25fr 0.75fr; gap:56px; align-items:center;">
+          <div class="clip-reveal">
+            <svg width="100%" height="500" viewBox="0 0 880 500" style="direction:ltr;">
+              <line x1="40" y1="430" x2="840" y2="430" stroke="#0B0B0B" stroke-width="2"/>
+              <rect x="65" y="140" width="240" height="290" fill="url(#hatch)" stroke="#0B0B0B" stroke-width="2.5"/>
+              <text x="185" y="290" fill="#0B0B0B" font-size="22" font-weight="900" text-anchor="middle" direction="rtl" font-family="var(--font-fa)">جبهه جنوب (ظفر)</text>
+              <rect x="305" y="140" width="66" height="14" fill="#0B0B0B"/>
+              <rect x="305" y="235" width="66" height="14" fill="#0B0B0B"/>
+              <rect x="305" y="330" width="66" height="14" fill="#0B0B0B"/>
+
+              <!-- Summer 77.7 deg -->
+              <line class="flow-dash" x1="445" y1="35" x2="355" y2="138" stroke="#0B0B0B" stroke-width="3.5" stroke-dasharray="8 5" marker-end="url(#arr)"/>
+              <circle cx="455" cy="28" r="14" fill="#0B0B0B"/>
+              <text x="670" y="36" fill="#0B0B0B" font-size="19" font-weight="900" text-anchor="middle" direction="rtl" font-family="var(--font-fa)">✕ تابستان ۷۷٫۷° — مهار با سایه‌بان</text>
+
+              <!-- Equinox 54.2 deg -->
+              <line class="flow-dash-slow" x1="635" y1="105" x2="320" y2="285" stroke="#7A7A7A" stroke-width="2" stroke-dasharray="5 5" marker-end="url(#arr-muted)"/>
+              <text x="720" y="108" fill="#4A4A4A" font-size="17" font-weight="700" text-anchor="middle" direction="rtl" font-family="var(--font-fa)">اعتدالین ۵۴٫۲°</text>
+
+              <!-- Winter 30.8 deg -->
+              <line class="flow-dash" x1="775" y1="205" x2="230" y2="420" stroke="#0B0B0B" stroke-width="3.5" stroke-dasharray="12 4" marker-end="url(#arr)"/>
+              <circle class="schelling-glow" cx="788" cy="200" r="12" fill="none" stroke="#0B0B0B" stroke-width="2.5"/>
+              <text x="650" y="388" fill="#0B0B0B" font-size="19" font-weight="900" text-anchor="middle" direction="rtl" font-family="var(--font-fa)">✓ زمستان ۳۰٫۸° — گرمایش غیرفعال</text>
+
+              <!-- Plan-View Wind Rose Inset (Perpendicular to N-S Section) -->
+              <g transform="translate(65, 16)">
+                <rect x="0" y="0" width="240" height="106" rx="6" fill="#FFFFFF" stroke="#0B0B0B" stroke-width="1.5"/>
+                <circle cx="54" cy="53" r="34" fill="#F6F6F4" stroke="#0B0B0B" stroke-width="1.5"/>
+                <!-- N-S Section Line -->
+                <line x1="54" y1="15" x2="54" y2="91" stroke="#7A7A7A" stroke-width="1.5" stroke-dasharray="3 2"/>
+                <text x="54" y="13" fill="#0B0B0B" font-size="10" font-weight="900" text-anchor="middle" font-family="var(--font-fa)">ش</text>
+                <text x="54" y="102" fill="#0B0B0B" font-size="10" font-weight="900" text-anchor="middle" font-family="var(--font-fa)">ج</text>
+                <text x="12" y="57" fill="#0B0B0B" font-size="10" font-weight="900" text-anchor="middle" font-family="var(--font-fa)">غ</text>
+                <text x="96" y="57" fill="#0B0B0B" font-size="10" font-weight="900" text-anchor="middle" font-family="var(--font-fa)">ق</text>
+                <!-- Prevailing West & SW Wind Arrows -->
+                <line x1="20" y1="53" x2="46" y2="53" stroke="#0B0B0B" stroke-width="3" marker-end="url(#arr)"/>
+                <line x1="28" y1="78" x2="48" y2="59" stroke="#0B0B0B" stroke-width="2.5" marker-end="url(#arr)"/>
+                <text x="168" y="38" fill="#0B0B0B" font-size="13" font-weight="900" text-anchor="middle" direction="rtl" font-family="var(--font-fa)">باد غالب در پلان</text>
+                <text x="168" y="58" fill="#4A4A4A" font-size="12" font-weight="700" text-anchor="middle" direction="rtl" font-family="var(--font-fa)">غربی و جنوب‌غربی</text>
+                <text x="168" y="78" fill="#7A7A7A" font-size="11" text-anchor="middle" direction="rtl" font-family="var(--font-fa)">(عمود بر صفحه مقطع)</text>
+              </g>
+              <text x="440" y="471" fill="#4A4A4A" font-size="15" font-weight="700" text-anchor="middle" direction="rtl" font-family="var(--font-fa)">مقطع شمالی–جنوبی جبهه ظفر (باد غالب عمود بر محور برش است)</text>
+            </svg>
+          </div>
+
+          <ul class="star-list stagger-item" style="--d:2">
+            <li><strong>تیپ اقلیمی:</strong> نیمه‌خشک سرد (<span class="en-sans">BSk</span>)؛ اوج دمای تابستان ۳۸–۴۰ درجه.</li>
+            <li><strong>خرداقلیم جردن (۱٬۴۰۰ م):</strong> ۲–۳ درجه خنک‌تر از مرکز با نسیم شبانه کوهستان به دشت.</li>
+            <li><strong>چالش محیطی:</strong> جزیره گرمایی، وارونگی زمستان (<span class="en-sans">PM2.5</span>)، ریزگرد و نویز.</li>
+            <li><strong>اولویت طراحی:</strong> دفع گرمای داخلی، کنترل خیرگی و فیلتراسیون هوای تازه.</li>
+          </ul>
+        </div>
+
+        <footer class="ed-foot"><span>تحلیل اقلیمی منطقه ۳ تهران</span><span class="en-mono">10 / 21</span></footer>
+      </section>
+    </div>
+
+    <!-- ======================================================================
+         SLIDE 11: CLIMATE SOLUTIONS (REFERENCE HORIZONTAL TIMELINE)
+         ====================================================================== -->
+    <div class="slide-wrap">
+      <section class="slide" data-slide="11">
+        <div class="rail-left">CLIMATE SOLUTIONS</div>
+        <header class="ed-head">
+          <div class="ed-kicker">فصل ۳-۲ // ماتریس راهکارهای کالبدی اقلیمی</div>
+          <h2 class="ed-title reveal-line"><span>راهکارهای اقلیمی ساختمان</span></h2>
+        </header>
+
+        <div class="ed-body">
+          <div class="timeline-row cols-5 stagger-item" style="--d:1">
+            <div>
+              <svg width="46" height="46" viewBox="0 0 46 46" fill="none"><rect x="8" y="8" width="30" height="30" stroke="#0B0B0B" stroke-width="2.2"/><line x1="8" y1="18" x2="38" y2="18" stroke="#0B0B0B" stroke-width="3"/></svg>
+              <div class="timeline-line"></div>
+              <div class="timeline-step-label">جبهه جنوب</div>
+              <p class="timeline-step-text">سایه‌بان افقی عمیق + شیشه سه‌جداره <span class="en-sans">Low-E</span> آکوستیک و آتش‌بند.</p>
+            </div>
+            <div>
+              <svg width="46" height="46" viewBox="0 0 46 46" fill="none"><rect x="8" y="8" width="30" height="30" stroke="#0B0B0B" stroke-width="2.2"/><line x1="23" y1="8" x2="23" y2="38" stroke="#0B0B0B" stroke-width="1.5"/></svg>
+              <div class="timeline-line"></div>
+              <div class="timeline-step-label">جبهه شمال</div>
+              <p class="timeline-step-text">شیشه <span class="en-sans">Low-E</span> تأییدشده در شبیه‌سازی مبحث ۱۹ برای نور بدون خیرگی.</p>
+            </div>
+            <div>
+              <svg width="46" height="46" viewBox="0 0 46 46" fill="none"><circle cx="23" cy="23" r="16" stroke="#0B0B0B" stroke-width="2.2"/><path d="M15 23H31M23 15V31" stroke="#0B0B0B" stroke-width="2"/></svg>
+              <div class="timeline-line"></div>
+              <div class="timeline-step-label">تهویه و هوای پاک</div>
+              <p class="timeline-step-text">تصفیه هوای آلوده جردن قبل از ورود به ساختمان و خنک‌سازی شبانه.</p>
+            </div>
+            <div>
+              <svg width="46" height="46" viewBox="0 0 46 46" fill="none"><line x1="8" y1="14" x2="38" y2="14" stroke="#0B0B0B" stroke-width="3"/><line x1="8" y1="32" x2="38" y2="32" stroke="#0B0B0B" stroke-width="3"/><line x1="16" y1="14" x2="16" y2="22" stroke="#0B0B0B" stroke-width="2"/><line x1="30" y1="14" x2="30" y2="22" stroke="#0B0B0B" stroke-width="2"/></svg>
+              <div class="timeline-line"></div>
+              <div class="timeline-step-label">کف و کنترل صدا</div>
+              <p class="timeline-step-text">عبور تأسیسات از زیر کف + صفحات جاذب صدا در سقف برای آرامش محیط.</p>
+            </div>
+            <div>
+              <svg width="46" height="46" viewBox="0 0 46 46" fill="none"><path d="M6 34L23 12L40 34H6Z" stroke="#0B0B0B" stroke-width="2.2"/></svg>
+              <div class="timeline-line"></div>
+              <div class="timeline-step-label">بام سبز + PV</div>
+              <p class="timeline-step-text">عایق حرارتی طبقه هیئت‌مدیره همراه با پنل فتوولتائیک مشاعات.</p>
+            </div>
+          </div>
+        </div>
+
+        <footer class="ed-foot"><span>حیاط عرضی + مینی‌آتریوم‌های ۲–۳ طبقه دودبند با شفت مستقل</span><span class="en-mono">11 / 21</span></footer>
+      </section>
+    </div>
+
+    <!-- ======================================================================
+         SLIDE 12: ACCESS & LEVEL -1 VIP (CENTRAL CAPSULE)
+         ====================================================================== -->
+    <div class="slide-wrap">
+      <section class="slide" data-slide="12">
+        <div class="rail-right">ACCESS &amp; LEVEL -1 VIP</div>
+        <header class="ed-head">
+          <div class="ed-kicker">فصل ۴-۱ و ۴-۲ // مسیرهای دسترسی و تفکیک ورودی‌ها</div>
+          <h2 class="ed-title reveal-line"><span>دسترسی‌ها و ورودی <span class="en-sans">VIP</span></span></h2>
+        </header>
+
+        <div class="ed-body">
+          <div class="capsule-layout">
+            <div class="capsule-side stagger-item" style="--d:1">
+              <div class="callout-block">
+                <div class="num-row"><span class="c-num">۰۱</span><span class="c-title">جبهه ظفر (جنوب)</span></div>
+                <p>پلازای عقب‌نشسته، ورودی پیاده و گالری و کافه تخصصی با <strong>خط امنیت همکف</strong>.</p>
+              </div>
+              <div class="callout-block">
+                <div class="num-row"><span class="c-num">۰۲</span><span class="c-title">شبکه حمل‌ونقل</span></div>
+                <p>دسترسی از بزرگراه‌های مدرس، همت، نیایش، ولیعصر و مترو میرداماد و شهید حقانی.</p>
+              </div>
+            </div>
+
+            <div class="capsule-frame clip-reveal" style="padding:18px 22px;">
+              <div class="dual-visual-grid">
+                <!-- Real Access Network Map -->
+                <div class="aerial-card">
+                  <div class="aerial-card-head">
+                    <span>نقشه واقعی معابر و حمل‌ونقل همگانی</span>
+                    <span class="en-mono" style="font-size:11px;">JORDAN // ZAFAR</span>
+                  </div>
+                  <div style="background:#FFFFFF; display:flex; align-items:center; justify-content:center; overflow:hidden; padding:6px;">
+                    <img src="assets/site-transit-map.jpg" alt="نقشه دسترسی و شبکه حمل‌ونقل پلاک ۵۱" style="width:100%; height:auto; max-height:460px; object-fit:contain; display:block;"/>
+                  </div>
+                </div>
+
+                <!-- Circulation Diagram -->
+                <svg width="100%" height="480" viewBox="0 0 460 580" style="direction:ltr;">
+                  <!-- North Street Pill -->
+                  <rect x="110" y="34" width="240" height="40" rx="20" fill="#EAEAE6" stroke="#0B0B0B" stroke-width="1.5"/>
+                  <text x="230" y="59" fill="#0B0B0B" font-size="15" font-weight="800" text-anchor="middle" direction="rtl" font-family="var(--font-fa)">شمال: خیابان ناصری (سواره)</text>
+
+                  <!-- Arrow down from Naseri to Ramp -->
+                  <path d="M135 74 L135 106" stroke="#0B0B0B" stroke-width="2.5" marker-end="url(#arr)"/>
+
+                  <!-- Site Boundary Frame -->
+                  <rect x="64" y="112" width="332" height="356" rx="16" fill="#FFFFFF" stroke="#0B0B0B" stroke-width="1.5" stroke-dasharray="4 4"/>
+
+                  <!-- 5m Ramp -->
+                  <rect x="82" y="128" width="104" height="106" rx="8" fill="#0B0B0B"/>
+                  <text x="134" y="174" fill="#FFF" font-size="15" font-weight="900" text-anchor="middle" direction="rtl" font-family="var(--font-fa)">رمپ ۵ متری</text>
+                  <text x="134" y="198" fill="#CCC" font-size="12" text-anchor="middle" direction="rtl" font-family="var(--font-fa)">انشعاب در تراز ۱-</text>
+
+                  <!-- Fork 1: VIP Lobby -->
+                  <path d="M186 154 L214 154" stroke="#0B0B0B" stroke-width="2.5" marker-end="url(#arr)"/>
+                  <rect x="220" y="128" width="158" height="48" rx="6" fill="#FFFFFF" stroke="#0B0B0B" stroke-width="2"/>
+                  <text x="299" y="157" fill="#0B0B0B" font-size="14" font-weight="900" text-anchor="middle" direction="rtl" font-family="var(--font-fa)">لابی VIP تراز ۱-</text>
+
+                  <!-- Fork 2: Staff Parking -->
+                  <path class="flow-dash" d="M186 210 L214 210" stroke="#7A7A7A" stroke-width="2" stroke-dasharray="4 3" marker-end="url(#arr-muted)"/>
+                  <rect x="220" y="186" width="158" height="48" rx="6" fill="#EAEAE6" stroke="#7A7A7A"/>
+                  <text x="299" y="215" fill="#4A4A4A" font-size="13" font-weight="700" text-anchor="middle" direction="rtl" font-family="var(--font-fa)">پارکینگ کارمندان (۲- تا ۶-)</text>
+
+                  <!-- Connector VIP to Sunken Court -->
+                  <path class="flow-dash-slow" d="M299 176 L299 252" stroke="#0B0B0B" stroke-width="1.8" stroke-dasharray="3 3"/>
+
+                  <!-- Sunken Court -->
+                  <rect x="82" y="256" width="296" height="58" rx="29" fill="#0B0B0B"/>
+                  <text x="230" y="290" fill="#FFF" font-size="15" font-weight="900" text-anchor="middle" direction="rtl" font-family="var(--font-fa)">گودال باغچه (نور طبیعی تراز ۱- VIP)</text>
+
+                  <!-- Security Line -->
+                  <line x1="82" y1="344" x2="378" y2="344" stroke="#0B0B0B" stroke-width="4"/>
+                  <rect x="165" y="330" width="130" height="24" rx="12" fill="#F6F6F4" stroke="#0B0B0B" stroke-width="1.5"/>
+                  <text x="230" y="346" fill="#0B0B0B" font-size="13" font-weight="900" text-anchor="middle" direction="rtl" font-family="var(--font-fa)">خط امنیت همکف</text>
+
+                  <!-- Public Plaza -->
+                  <rect x="82" y="366" width="296" height="84" rx="8" fill="url(#hatch)" stroke="#0B0B0B" stroke-dasharray="5 4"/>
+                  <text x="230" y="405" fill="#0B0B0B" font-size="16" font-weight="900" text-anchor="middle" direction="rtl" font-family="var(--font-fa)">پلازای عمومی + گالری</text>
+                  <text x="230" y="429" fill="#4A4A4A" font-size="12" text-anchor="middle" direction="rtl" font-family="var(--font-fa)">توقف شهروندان پیش از خط امنیت</text>
+
+                  <!-- Arrow up from Zafar to Plaza -->
+                  <path d="M230 506 L230 474" stroke="#0B0B0B" stroke-width="2.5" marker-end="url(#arr)"/>
+
+                  <!-- South Street Pill -->
+                  <rect x="110" y="508" width="240" height="40" rx="20" fill="#EAEAE6" stroke="#0B0B0B" stroke-width="1.5"/>
+                  <text x="230" y="533" fill="#0B0B0B" font-size="15" font-weight="800" text-anchor="middle" direction="rtl" font-family="var(--font-fa)">جنوب: خیابان ظفر (پیاده)</text>
+                </svg>
+              </div>
+            </div>
+
+            <div class="capsule-side stagger-item" style="--d:2">
+              <div class="callout-block">
+                <div class="num-row"><span class="c-num">۰۳</span><span class="c-title">انشعاب فوری تراز ۱-</span></div>
+                <p>رمپ خطی ۵ متری ناصری بلافاصله در تراز ۱- به مسیر کارمندان و لابی <span class="en-sans">VIP</span> منشعب می‌شود.</p>
+              </div>
+              <div class="callout-block">
+                <div class="num-row"><span class="c-num">۰۴</span><span class="c-title">گودال باغچه <span class="en-sans">VIP</span></span></div>
+                <p>تأمین نور طبیعی لابی <span class="en-sans">VIP</span> بدون کاهش ۲٫۴۰ متر ارتفاع مفید پارکینگ زیر حیاط.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <footer class="ed-foot"><span>جانمایی بارانداز با سپر بصری در سمت مقابل رمپ ناصری</span><span class="en-mono">12 / 21</span></footer>
+      </section>
+    </div>
+
+    <!-- ======================================================================
+         SLIDE 13: SWOT ANALYSIS (ARCHITECTURAL CROSSHAIR MATRIX)
+         ====================================================================== -->
+    <div class="slide-wrap">
+      <section class="slide" data-slide="13">
+        <div class="rail-right">SWOT MATRIX // INTERNAL × EXTERNAL</div>
+        <svg class="corner-tl" width="34" height="34" viewBox="0 0 34 34" fill="none"><path d="M2 14V2H14M20 2H32V14M32 20V32H20M14 32H2V20" stroke="#0B0B0B" stroke-width="1.8"/></svg>
+        <svg class="corner-br" width="38" height="38" viewBox="0 0 44 44"><path d="M22 2 Q22 22 42 22 Q22 22 22 42 Q22 22 2 22 Q22 22 22 2 Z" fill="#0B0B0B"/></svg>
+
+        <header class="ed-head" style="margin-bottom:26px;">
+          <div class="ed-kicker">فصل ۵-۱ // تحلیل عوامل داخلی و محیطی</div>
+          <h2 class="ed-title reveal-line"><span>تحلیل <span class="en-sans">SWOT</span> سایت</span></h2>
+        </header>
+
+        <div class="ed-body" style="position:relative; justify-content:center;">
+          <!-- Axis Labels -->
+          <div style="display:flex; justify-content:space-between; font-size:15px; font-weight:800; color:var(--ink-muted); margin-bottom:10px; padding:0 12px;">
+            <span>✦ عوامل مثبت و کمک‌کننده (HELPFUL)</span>
+            <span class="en-mono">INTERNAL FACTORS (عوامل درونی زمین)</span>
+            <span>چالش‌ها و محدودیت‌ها (HARMFUL) ✦</span>
+          </div>
+
+          <!-- 2x2 Architectural Crosshair Matrix -->
+          <div style="position:relative; display:grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; gap:20px; flex:1;">
+            <!-- Center Crosshair Target -->
+            <div class="swot-center-badge" style="position:absolute; top:50%; left:50%; width:108px; height:108px; border-radius:50%; background:#F6F6F4; border:2px solid #0B0B0B; display:flex; flex-direction:column; align-items:center; justify-content:center; z-index:4; box-shadow: 0 0 0 8px #F6F6F4;">
+              <span class="en-mono" style="font-size:18px; font-weight:900; letter-spacing:0.08em;">SWOT</span>
+              <span style="font-size:12px; color:var(--ink-muted);">پلاک ۵۱</span>
+            </div>
+
+            <!-- S: Strengths (Top-Right in RTL = Start) -->
+            <div class="swot-quad swot-s" style="background:#0B0B0B; color:#FFFFFF; padding:28px 34px; position:relative; overflow:hidden; display:flex; flex-direction:column; justify-content:space-between;">
+              <span class="en-sans" style="position:absolute; left:22px; bottom:-18px; font-size:150px; font-weight:900; color:rgba(255,255,255,0.08); line-height:1; pointer-events:none;">S</span>
+              <div>
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+                  <h3 style="font-size:28px; font-weight:900; color:#FFF;">نقاط قوت</h3>
+                  <span class="en-mono" style="font-size:13px; color:#AAA;">STRENGTHS</span>
+                </div>
+                <ul class="star-list" style="gap:10px;">
+                  <li style="font-size:19px; color:#E0E0E0;"><strong style="color:#FFF;">دو بر بودن زمین:</strong> جدایی کامل پیاده (ظفر) از سواره (ناصری).</li>
+                  <li style="font-size:19px; color:#E0E0E0;"><strong style="color:#FFF;">۵۰٪ سطح آزاد:</strong> فضای کافی برای پلازا و حیاط میانی عمیق.</li>
+                  <li style="font-size:19px; color:#E0E0E0;"><strong style="color:#FFF;">جهت شمالی–جنوبی:</strong> کاهش آفتاب تند غربی.</li>
+                </ul>
+              </div>
+            </div>
+
+            <!-- W: Weaknesses (Top-Left in RTL = End) -->
+            <div class="swot-quad swot-w" style="background:#FFFFFF; border:2px solid #0B0B0B; padding:28px 34px; position:relative; overflow:hidden; display:flex; flex-direction:column; justify-content:space-between;">
+              <span class="en-sans" style="position:absolute; left:22px; bottom:-18px; font-size:150px; font-weight:900; color:rgba(11,11,11,0.06); line-height:1; pointer-events:none;">W</span>
+              <div>
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+                  <h3 style="font-size:28px; font-weight:900;">نقاط ضعف</h3>
+                  <span class="en-mono" style="font-size:13px; color:var(--ink-muted);">WEAKNESSES</span>
+                </div>
+                <ul class="star-list" style="gap:10px;">
+                  <li style="font-size:19px;"><strong>کشیدگی شدید (۱:۳٫۶۵):</strong> نیاز به سازه نامتقارن در عرض ۲۶٫۳۶ م.</li>
+                  <li style="font-size:19px;"><strong>دیوارهای بسته شرقی–غربی:</strong> همجواری با پلاک‌های مجاور.</li>
+                  <li style="font-size:19px;"><strong>ساختمان عمیق:</strong> نیاز به ۲ پلکان دودبند و ۵–۶ طبقه زیرزمین.</li>
+                </ul>
+              </div>
+            </div>
+
+            <!-- O: Opportunities (Bottom-Right in RTL = Start) -->
+            <div class="swot-quad swot-o" style="background:#FFFFFF; border:2px solid #0B0B0B; padding:28px 34px; position:relative; overflow:hidden; display:flex; flex-direction:column; justify-content:space-between;">
+              <span class="en-sans" style="position:absolute; left:22px; bottom:-18px; font-size:150px; font-weight:900; color:rgba(11,11,11,0.06); line-height:1; pointer-events:none;">O</span>
+              <div>
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+                  <h3 style="font-size:28px; font-weight:900;">فرصت‌ها</h3>
+                  <span class="en-mono" style="font-size:13px; color:var(--ink-muted);">OPPORTUNITIES</span>
+                </div>
+                <ul class="star-list" style="gap:10px;">
+                  <li style="font-size:19px;"><strong>قطب مالی جردن:</strong> دسترسی نزدیک به مترو (میرداماد و حقانی) و <span class="en-sans">BRT</span> ولیعصر.</li>
+                  <li style="font-size:19px;"><strong>کمبود فضای سوم:</strong> نیاز شدید محور ظفر به پلازای پیاده.</li>
+                  <li style="font-size:19px;"><strong>ساختار دو بر:</strong> هم‌راستا با درخت تصمیم نظریه بازی‌ها.</li>
+                </ul>
+              </div>
+            </div>
+
+            <!-- T: Threats (Bottom-Left in RTL = End) -->
+            <div class="swot-quad swot-t" style="background: repeating-linear-gradient(-45deg, #EAEAE6, #EAEAE6 10px, #F4F4F1 10px, #F4F4F1 20px); border:1.5px solid #0B0B0B; padding:28px 34px; position:relative; overflow:hidden; display:flex; flex-direction:column; justify-content:space-between;">
+              <span class="en-sans" style="position:absolute; left:22px; bottom:-18px; font-size:150px; font-weight:900; color:rgba(11,11,11,0.07); line-height:1; pointer-events:none;">T</span>
+              <div>
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+                  <h3 style="font-size:28px; font-weight:900;">تهدیدها</h3>
+                  <span class="en-mono" style="font-size:13px; color:var(--ink-muted);">THREATS</span>
+                </div>
+                <ul class="star-list" style="gap:10px;">
+                  <li style="font-size:19px;"><strong>ترافیک ظفر و جردن:</strong> خطر سرریز بار ترافیکی به ناصری.</li>
+                  <li style="font-size:19px;"><strong>آلودگی و ریزگرد:</strong> وارونگی زمستان و نویز شهری.</li>
+                  <li style="font-size:19px;"><strong>همسایگان بلند:</strong> سایه‌اندازی و اشراف روی حیاط + خلوتی شبانه.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <div style="display:flex; justify-content:center; font-size:15px; font-weight:800; color:var(--ink-muted); margin-top:10px;">
+            <span class="en-mono">EXTERNAL FACTORS (عوامل بیرونی و شهری)</span>
+          </div>
+        </div>
+
+        <footer class="ed-foot"><span>تحلیل داخلی و محیطی پلاک ۵۱</span><span class="en-mono">13 / 21</span></footer>
+      </section>
+    </div>
+
+    <!-- ======================================================================
+         SLIDE 15: TOWS STRATEGIES (4-STEP HORIZONTAL TIMELINE)
+         ====================================================================== -->
+    <div class="slide-wrap">
+      <section class="slide" data-slide="15">
+        <div class="rail-left">TOWS STRATEGIES</div>
+        <header class="ed-head">
+          <div class="ed-kicker">فصل ۵-۲ // تبدیل تحلیل سایت به راهبرد طراحی</div>
+          <h2 class="ed-title reveal-line"><span>راهبردهای طراحی <span class="en-sans">TOWS</span></span></h2>
+        </header>
+
+        <div class="ed-body">
+          <div class="timeline-row cols-4 stagger-item" style="--d:1">
+            <div>
+              <div style="font-size:16px; font-weight:800;">راهبرد <span class="en-mono">WO</span> // ضعف و فرصت</div>
+              <div class="timeline-line"></div>
+              <div class="timeline-step-label">۲ بلوک و حیاط عرضی</div>
+              <p class="timeline-step-text">قفل توده در عرض ۲۶٫۳۶ م روی ۲ بلوک اصلی، ۱ حیاط عرضی عمیق و مینی‌آتریوم‌های دودبند.</p>
+            </div>
+            <div>
+              <div style="font-size:16px; font-weight:800;">راهبرد <span class="en-mono">ST</span> // قوت و تهدید</div>
+              <div class="timeline-line"></div>
+              <div class="timeline-step-label">رمپ ناصری و <span class="en-sans">VIP</span></div>
+              <p class="timeline-step-text">رمپ خطی ناصری با انشعاب فوری به لابی <span class="en-sans">VIP</span> تراز ۱- (گودال باغچه) و پلازای آکوستیک ظفر.</p>
+            </div>
+            <div>
+              <div style="font-size:16px; font-weight:800;">راهبرد <span class="en-mono">WT</span> // ضعف و تهدید</div>
+              <div class="timeline-line"></div>
+              <div class="timeline-step-label">مدول ۸٫۲۰ م و هسته</div>
+              <p class="timeline-step-text">مدول طولی ۸٫۲۰ م و دهانه عرضی نامتقارن با جانمایی هسته‌ها در دیوارهای بسته شرقی و غربی.</p>
+            </div>
+            <div>
+              <div style="font-size:16px; font-weight:800;">راهبرد <span class="en-mono">SO</span> // قوت و فرصت</div>
+              <div class="timeline-line"></div>
+              <div class="timeline-step-label">پلازای شهری ظفر</div>
+              <p class="timeline-step-text">فدا کردن متراژ تجاری همکف ظفر برای پلازای عمومی و گالری و کافه تخصصی با خط امنیت.</p>
+            </div>
+          </div>
+        </div>
+
+        <footer class="ed-foot"><span>جمع‌بندی راهبردهای کالبدی</span><span class="en-mono">14 / 21</span></footer>
+      </section>
+    </div>
+
+    <!-- ======================================================================
+         SLIDE 16: SOCIO-CULTURAL CONTEXT (REFERENCE "TARGET FILE" LAYOUT)
+         ====================================================================== -->
+    <div class="slide-wrap">
+      <section class="slide" data-slide="16">
+        <div class="rail-right">SOCIO-CULTURAL</div>
+        <header class="ed-head">
+          <div class="ed-kicker">فصل ۶ // بررسی مشخصات اجتماعی و فرهنگی</div>
+          <h2 class="ed-title reveal-line"><span>بافت جردن و فرهنگ کاری</span></h2>
+        </header>
+
+        <div class="ed-body">
+          <div class="target-layout">
+            <div>
+              <h3 style="font-size:30px; font-weight:900; margin-bottom:22px;">چالش‌ها</h3>
+              <ul class="star-list stagger-item" style="--d:1">
+                <li><strong>ریتم دوگانه:</strong> شلوغی اداری ۸ تا ۱۷ در برابر خلوتی شبانه.</li>
+                <li><strong>پارک حاشیه‌ای:</strong> اصطکاک خودروهای کارمندان با ساکنان ناصری.</li>
+                <li><strong>کمبود فضای سوم:</strong> نبود فضای مکث و گفت‌وگوی غیررسمی.</li>
+                <li><strong>محرمانگی و سلسله‌مراتب:</strong> حساسیت معاملات در کنار فرهنگ جزیره‌ای.</li>
+              </ul>
+            </div>
+
+            <div class="target-ring clip-reveal">
+              <svg width="110" height="110" viewBox="0 0 110 110" fill="none">
+                <circle cx="55" cy="36" r="14" stroke="#0B0B0B" stroke-width="3"/>
+                <path d="M26 84 C26 64, 84 64, 84 84" stroke="#0B0B0B" stroke-width="3"/>
+              </svg>
+              <div style="font-size:20px; font-weight:900; margin-top:10px;">تعادل اجتماعی</div>
+            </div>
+
+            <div>
+              <h3 style="font-size:30px; font-weight:900; margin-bottom:22px;">راه‌حل‌های پلاک ۵۱</h3>
+              <ul class="star-list stagger-item" style="--d:2">
+                <li><strong>فضای اشتراکی میانی:</strong> شکستن جزیره‌ای بودن در حیاط و پنتری.</li>
+                <li><strong>مسیرهای غیرمتقاطع:</strong> حفاظت از حریم مدیران و مهمانان VIP.</li>
+                <li><strong>پارکینگ کامل زیرزمین:</strong> حذف کامل پارک حاشیه‌ای از ناصری.</li>
+                <li><strong>پلازای زنده ظفر:</strong> ایجاد فضای سومِ شهری و باکیفیت برای شهروندان.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <footer class="ed-foot"><span>تلفیق فرهنگ سازمانی ایران با کیفیت فضای شهری</span><span class="en-mono">15 / 21</span></footer>
+      </section>
+    </div>
+
+    <!-- ======================================================================
+         SLIDE 17: GAME THEORY GLOSSARY (ALL 8 DEFINITIONS IN ONE OVERVIEW SLIDE)
+         ====================================================================== -->
+    <div class="slide-wrap">
+      <section class="slide" data-slide="17">
+        <div class="rail-left">GAME THEORY // GLOSSARY</div>
+        <svg class="corner-tl" width="34" height="34" viewBox="0 0 34 34" fill="none"><path d="M2 14V2H14M20 2H32V14M32 20V32H20M14 32H2V20" stroke="#0B0B0B" stroke-width="1.8"/></svg>
+        <svg class="corner-br" width="38" height="38" viewBox="0 0 44 44"><path d="M22 2 Q22 22 42 22 Q22 22 22 42 Q22 22 2 22 Q22 22 22 2 Z" fill="#0B0B0B"/></svg>
+
+        <header class="ed-head" style="margin-bottom:28px;">
+          <div class="ed-kicker">فصل ۷ // لغتنامه مفاهیم نظریه بازی‌ها پیش از نمایش دیاگرام‌ها</div>
+          <h2 class="ed-title reveal-line"><span>مفاهیم نظریه بازی‌ها</span></h2>
+        </header>
+
+        <div class="ed-body">
+          <div style="display:grid; grid-template-columns: 1fr 1fr; gap:24px 64px;">
+            <div class="glossary-card" style="--gi:0; border-bottom:1.5px solid var(--line-hair); padding-bottom:16px;">
+              <div style="display:flex; justify-content:space-between; align-items:baseline; margin-bottom:6px;">
+                <h3 style="font-size:24px; font-weight:900;">۰۱. نقطه شلینگ</h3>
+                <span class="en-mono" style="font-size:13px; color:var(--ink-muted);">SCHELLING POINT</span>
+              </div>
+              <p style="font-size:20px; line-height:1.55; color:var(--ink-mid);">نقطه‌ای شاخص که افراد بدون هماهنگی قبلی، خودبه‌خود آنجا جمع می‌شوند.</p>
+            </div>
+
+            <div class="glossary-card" style="--gi:1; border-bottom:1.5px solid var(--line-hair); padding-bottom:16px;">
+              <div style="display:flex; justify-content:space-between; align-items:baseline; margin-bottom:6px;">
+                <h3 style="font-size:24px; font-weight:900;">۰۵. چانه‌زنی نش</h3>
+                <span class="en-mono" style="font-size:13px; color:var(--ink-muted);">NASH BARGAINING</span>
+              </div>
+              <p style="font-size:20px; line-height:1.55; color:var(--ink-mid);">برابری کامل شرایط محیطی (نور، دید و دسترسی) برای هر دو طرفِ مذاکره.</p>
+            </div>
+
+            <div class="glossary-card" style="--gi:2; border-bottom:1.5px solid var(--line-hair); padding-bottom:16px;">
+              <div style="display:flex; justify-content:space-between; align-items:baseline; margin-bottom:6px;">
+                <h3 style="font-size:24px; font-weight:900;">۰۲. طراحی مکانیزم</h3>
+                <span class="en-mono" style="font-size:13px; color:var(--ink-muted);">MECHANISM DESIGN</span>
+              </div>
+              <p style="font-size:20px; line-height:1.55; color:var(--ink-mid);">چیدن قوانین فضا طوری که افراد با میل خودشان رفتار درست را انتخاب کنند.</p>
+            </div>
+
+            <div class="glossary-card" style="--gi:3; border-bottom:1.5px solid var(--line-hair); padding-bottom:16px;">
+              <div style="display:flex; justify-content:space-between; align-items:baseline; margin-bottom:6px;">
+                <h3 style="font-size:24px; font-weight:900;">۰۶. تعادل تراکم</h3>
+                <span class="en-mono" style="font-size:13px; color:var(--ink-muted);">CONGESTION EQUILIBRIUM</span>
+              </div>
+              <p style="font-size:20px; line-height:1.55; color:var(--ink-mid);">پخش شدن متعادل افراد در فضا وقتی شلوغی هر بخش از قبل قابل‌مشاهده باشد.</p>
+            </div>
+
+            <div class="glossary-card" style="--gi:4; border-bottom:1.5px solid var(--line-hair); padding-bottom:16px;">
+              <div style="display:flex; justify-content:space-between; align-items:baseline; margin-bottom:6px;">
+                <h3 style="font-size:24px; font-weight:900;">۰۳. دیوار چینی و ساختار اطلاعات</h3>
+                <span class="en-mono" style="font-size:13px; color:var(--ink-muted);">INFORMATION STRUCTURE</span>
+              </div>
+              <p style="font-size:20px; line-height:1.55; color:var(--ink-mid);">کنترل اینکه چه کسی حضور چه کسی را ببیند تا رازهای تجاری لو نروند.</p>
+            </div>
+
+            <div class="glossary-card" style="--gi:5; border-bottom:1.5px solid var(--line-hair); padding-bottom:16px;">
+              <div style="display:flex; justify-content:space-between; align-items:baseline; margin-bottom:6px;">
+                <h3 style="font-size:24px; font-weight:900;">۰۷. سیگنال‌دهی پرهزینه</h3>
+                <span class="en-mono" style="font-size:13px; color:var(--ink-muted);">COSTLY SIGNALING</span>
+              </div>
+              <p style="font-size:20px; line-height:1.55; color:var(--ink-mid);">پذیرفتن یک هزینه واقعی (مثل فدا کردن مغازه همکف) برای اثبات اعتبار برند.</p>
+            </div>
+
+            <div class="glossary-card" style="--gi:6; padding-bottom:8px;">
+              <div style="display:flex; justify-content:space-between; align-items:baseline; margin-bottom:6px;">
+                <h3 style="font-size:24px; font-weight:900;">۰۴. ائتلاف و کالاهای باشگاهی</h3>
+                <span class="en-mono" style="font-size:13px; color:var(--ink-muted);">COALITION &amp; CLUB GOODS</span>
+              </div>
+              <p style="font-size:20px; line-height:1.55; color:var(--ink-mid);">همکاری موقت بین شرکت‌ها و استفاده نوبتی از امکانات گران‌قیمت مشترک.</p>
+            </div>
+
+            <div class="glossary-card" style="--gi:7; padding-bottom:8px;">
+              <div style="display:flex; justify-content:space-between; align-items:baseline; margin-bottom:6px;">
+                <h3 style="font-size:24px; font-weight:900;">۰۸. بازی ترتیبی و درخت تصمیم</h3>
+                <span class="en-mono" style="font-size:13px; color:var(--ink-muted);">EXTENSIVE-FORM GAME</span>
+              </div>
+              <p style="font-size:20px; line-height:1.55; color:var(--ink-mid);">مسیرهای مرحله‌به‌مرحله که از همان ورودی، هر گروه را به شاخه خودش می‌برد.</p>
+            </div>
+          </div>
+        </div>
+
+        <footer class="ed-foot"><span>در ۴ اسلاید بعدی، پیاده‌سازی فضایی هر مفهوم را با دیاگرام می‌بینیم</span><span class="en-mono">16 / 21</span></footer>
+      </section>
+    </div>
+
+    <!-- ======================================================================
+         SLIDE 18: GAME THEORY 1-2 (CENTRAL CAPSULE PRIVILEGE INVERSION)
+         ====================================================================== -->
+    <div class="slide-wrap">
+      <section class="slide" data-slide="18">
+        <div class="rail-left">GAME THEORY // 01-02</div>
+        <header class="ed-head">
+          <div class="ed-kicker">فصل ۷ // پیاده‌سازی فضایی مفاهیم نظریه بازی‌ها (۱ از ۴)</div>
+          <h2 class="ed-title reveal-line"><span>نقطه شلینگ و طراحی مکانیزم</span></h2>
+        </header>
+
+        <div class="ed-body">
+          <div class="capsule-layout">
+            <div class="capsule-side stagger-item" style="--d:1">
+              <div class="callout-block">
+                <div class="num-row"><span class="c-num">۰۱</span><span class="c-title">نقطه شلینگ</span></div>
+                <p>یک نقطه شاخص وسط ساختمان (حیاط میانی و پنتری دوطبقه) که کارمندان خودبه‌خود آنجا جمع می‌شوند، بدون اینکه مجبور باشند.</p>
+              </div>
+              <div class="callout-block">
+                <div class="num-row"><span class="c-num">۰۲</span><span class="c-title">طراحی مکانیزم</span></div>
+                <p>طوری فضا را می‌چینیم که کارمندان به جای اجبار اداری، با میل خودشان در مسیر درست حرکت کنند.</p>
+              </div>
+            </div>
+
+            <div class="capsule-frame clip-reveal">
+              <svg width="460" height="520" viewBox="0 0 460 520" style="direction:ltr;">
+                <!-- TOP: Traditional Plan -->
+                <text x="230" y="28" fill="#7A7A7A" font-size="15" font-weight="800" text-anchor="middle" direction="rtl" font-family="var(--font-fa)">الگوی سنتی: بهترین نور در اتاق‌های بسته</text>
+                <!-- Sunlight arrow from top/side -->
+                <rect x="35" y="48" width="390" height="122" fill="#EAEAE6" stroke="#0B0B0B" stroke-width="1.5"/>
+                <rect x="48" y="62" width="112" height="94" fill="#CCCCCC" stroke="#0B0B0B"/>
+                <text x="104" y="106" fill="#0B0B0B" font-size="13" font-weight="800" text-anchor="middle" direction="rtl" font-family="var(--font-fa)">اتاق مدیر</text>
+                <text x="104" y="126" fill="#4A4A4A" font-size="11" text-anchor="middle" direction="rtl" font-family="var(--font-fa)">(نور عالی)</text>
+
+                <rect x="172" y="62" width="116" height="94" fill="#FFFFFF" stroke="#7A7A7A" stroke-dasharray="4 3"/>
+                <text x="230" y="113" fill="#7A7A7A" font-size="13" font-weight="700" text-anchor="middle" direction="rtl" font-family="var(--font-fa)">راهرو تاریک</text>
+
+                <rect x="300" y="62" width="112" height="94" fill="#CCCCCC" stroke="#0B0B0B"/>
+                <text x="356" y="106" fill="#0B0B0B" font-size="13" font-weight="800" text-anchor="middle" direction="rtl" font-family="var(--font-fa)">اتاق مدیر</text>
+                <text x="356" y="126" fill="#4A4A4A" font-size="11" text-anchor="middle" direction="rtl" font-family="var(--font-fa)">(نور عالی)</text>
+
+                <!-- Transition Arrow -->
+                <path d="M230 182 L230 222" stroke="#0B0B0B" stroke-width="3" marker-end="url(#arr)"/>
+
+                <!-- BOTTOM: Plot 51 Inversion -->
+                <text x="230" y="254" fill="#0B0B0B" font-size="17" font-weight="900" text-anchor="middle" direction="rtl" font-family="var(--font-fa)">پلاک ۵۱: اولویت نور با فضای مشترک</text>
+                <rect x="35" y="274" width="390" height="176" fill="#FFF" stroke="#0B0B0B" stroke-width="2.5"/>
+
+                <!-- Left Focus Boxes -->
+                <rect x="48" y="292" width="96" height="114" fill="#EAEAE6" stroke="#0B0B0B"/>
+                <text x="96" y="344" fill="#0B0B0B" font-size="13" font-weight="800" text-anchor="middle" direction="rtl" font-family="var(--font-fa)">باکس تمرکز</text>
+                <text x="96" y="364" fill="#555" font-size="11" text-anchor="middle" direction="rtl" font-family="var(--font-fa)">(منطقه آرام)</text>
+
+                <!-- Center Schelling Hub -->
+                <g class="schelling-glow">
+                  <rect x="154" y="292" width="152" height="114" fill="#0B0B0B"/>
+                  <text x="230" y="338" fill="#FFF" font-size="16" font-weight="900" text-anchor="middle" direction="rtl" font-family="var(--font-fa)">نقطه شلینگ</text>
+                  <text x="230" y="360" fill="#CCC" font-size="12" text-anchor="middle" direction="rtl" font-family="var(--font-fa)">پنتری + حیاط میانی</text>
+                  <text x="230" y="382" fill="#FFF" font-size="11" font-weight="700" text-anchor="middle" direction="rtl" font-family="var(--font-fa)">★ بهترین نور و دید</text>
+                </g>
+
+                <!-- Right Team Zone -->
+                <rect x="316" y="292" width="96" height="114" fill="#EAEAE6" stroke="#0B0B0B"/>
+                <text x="364" y="344" fill="#0B0B0B" font-size="13" font-weight="800" text-anchor="middle" direction="rtl" font-family="var(--font-fa)">تیم‌های کاری</text>
+                <text x="364" y="364" fill="#555" font-size="11" text-anchor="middle" direction="rtl" font-family="var(--font-fa)">(دسترسی آسان)</text>
+
+                <!-- Bypass Route at Bottom -->
+                <path class="flow-dash" d="M70 426 L390 426" stroke="#0B0B0B" stroke-width="1.8" stroke-dasharray="5 4" marker-start="url(#arr)" marker-end="url(#arr)"/>
+                <rect x="135" y="415" width="190" height="22" fill="#FFF"/>
+                <text x="230" y="430" fill="#0B0B0B" font-size="12" font-weight="800" text-anchor="middle" direction="rtl" font-family="var(--font-fa)">مسیر سریع فرعی (بای‌پس)</text>
+              </svg>
+            </div>
+
+            <div class="capsule-side stagger-item" style="--d:2">
+              <div class="callout-block">
+                <div class="num-row"><span class="c-num">۰۳</span><span class="c-title">جابه‌جایی بهترین نور</span></div>
+                <p>به جای اتاق مدیران، بهترین نور و دید حیاط را به فضاهای مشترک می‌دهیم؛ اتاق‌های تمرکز در بخش‌های آرام قرار می‌گیرند.</p>
+              </div>
+              <div class="callout-block">
+                <div class="num-row"><span class="c-num">۰۴</span><span class="c-title">مسیرهای سریع فرعی</span></div>
+                <p>کسی که کار فوری دارد می‌تواند از آسانسور و پله فرعی استفاده کند و وقتش تلف نشود.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <footer class="ed-foot"><span>ترجمه فضایی مفاهیم ۰۱ و ۰۲</span><span class="en-mono">17 / 21</span></footer>
+      </section>
+    </div>
+
+    <!-- ======================================================================
+         SLIDE 19: GAME THEORY 3-4 (CENTRAL CAPSULE TWIN VESTIBULES)
+         ====================================================================== -->
+    <div class="slide-wrap">
+      <section class="slide" data-slide="19">
+        <div class="rail-right">GAME THEORY // 03-04</div>
+        <header class="ed-head">
+          <div class="ed-kicker">فصل ۷ // پیاده‌سازی فضایی مفاهیم نظریه بازی‌ها (۲ از ۴)</div>
+          <h2 class="ed-title reveal-line"><span>اتاق انتظار جدا و همکاری تیم‌ها</span></h2>
+        </header>
+
+        <div class="ed-body">
+          <div class="capsule-layout">
+            <div class="capsule-side stagger-item" style="--d:1">
+              <div class="callout-block">
+                <div class="num-row"><span class="c-num">۰۱</span><span class="c-title">ساختار اطلاعات</span></div>
+                <p>کنترل دقیق اینکه چه کسی چه اطلاعاتی می‌بیند تا هیچ خبری بین تیم‌ها و مهمانان لو نرود.</p>
+              </div>
+              <div class="callout-block">
+                <div class="num-row"><span class="c-num">۰۲</span><span class="c-title">دو اتاق انتظار مجزا</span></div>
+                <p>در طبقه مذاکره دو اتاق انتظار جدا (<strong class="en-sans">Twin Vestibules</strong>) می‌سازیم تا دو رقیب اصلاً هم را نبینند.</p>
+              </div>
+            </div>
+
+            <div class="capsule-frame clip-reveal">
+              <svg width="460" height="520" viewBox="0 0 460 520" style="direction:ltr;">
+                <!-- TOP: Separate Waiting Lounges & Privacy Wall -->
+                <text x="230" y="28" fill="#0B0B0B" font-size="16" font-weight="900" text-anchor="middle" direction="rtl" font-family="var(--font-fa)">جداسازی کامل اتاق انتظار رقبای تجاری</text>
+
+                <!-- Competitor A Route (Left) -->
+                <rect x="42" y="52" width="158" height="62" fill="#0B0B0B"/>
+                <text x="121" y="79" fill="#FFF" font-size="14" font-weight="800" text-anchor="middle" direction="rtl" font-family="var(--font-fa)">اتاق انتظار ۱ (رقیب اول)</text>
+                <text x="121" y="99" fill="#CCC" font-size="11" text-anchor="middle" direction="rtl" font-family="var(--font-fa)">ورودی جداگانه</text>
+                <path d="M121 114 L121 142" stroke="#0B0B0B" stroke-width="2.5" marker-end="url(#arr)"/>
+                <rect x="42" y="148" width="158" height="46" fill="#EAEAE6" stroke="#0B0B0B" stroke-width="1.5"/>
+                <text x="121" y="176" fill="#0B0B0B" font-size="14" font-weight="800" text-anchor="middle" direction="rtl" font-family="var(--font-fa)">اتاق جلسه ۱</text>
+
+                <!-- Center Solid Privacy Wall -->
+                <line x1="230" y1="48" x2="230" y2="198" stroke="#0B0B0B" stroke-width="6"/>
+                <rect x="192" y="108" width="76" height="24" fill="#FFF" stroke="#0B0B0B" stroke-width="1.5"/>
+                <text x="230" y="124" fill="#0B0B0B" font-size="11" font-weight="900" text-anchor="middle" direction="rtl" font-family="var(--font-fa)">✕ بدون دید</text>
+
+                <!-- Competitor B Route (Right) -->
+                <rect x="260" y="52" width="158" height="62" fill="#0B0B0B"/>
+                <text x="339" y="79" fill="#FFF" font-size="14" font-weight="800" text-anchor="middle" direction="rtl" font-family="var(--font-fa)">اتاق انتظار ۲ (رقیب دوم)</text>
+                <text x="339" y="99" fill="#CCC" font-size="11" text-anchor="middle" direction="rtl" font-family="var(--font-fa)">ورودی جداگانه</text>
+                <path d="M339 114 L339 142" stroke="#0B0B0B" stroke-width="2.5" marker-end="url(#arr)"/>
+                <rect x="260" y="148" width="158" height="46" fill="#EAEAE6" stroke="#0B0B0B" stroke-width="1.5"/>
+                <text x="339" y="176" fill="#0B0B0B" font-size="14" font-weight="800" text-anchor="middle" direction="rtl" font-family="var(--font-fa)">اتاق جلسه ۲</text>
+
+                <!-- Divider -->
+                <line x1="35" y1="224" x2="425" y2="224" stroke="#0B0B0B" stroke-dasharray="5 4"/>
+
+                <!-- BOTTOM: Movable Coalition Wall + Shared Club Goods -->
+                <text x="230" y="256" fill="#0B0B0B" font-size="16" font-weight="900" text-anchor="middle" direction="rtl" font-family="var(--font-fa)">همکاری موقت شرکت‌ها + امکانات نوبتی</text>
+
+                <rect x="42" y="282" width="126" height="92" fill="#EAEAE6" stroke="#0B0B0B" stroke-width="1.5"/>
+                <text x="105" y="333" fill="#0B0B0B" font-size="15" font-weight="800" text-anchor="middle" direction="rtl" font-family="var(--font-fa)">شرکت ۱</text>
+
+                <!-- Movable Wall with <-> open arrow -->
+                <g class="coalition-wall-demo">
+                  <rect x="176" y="282" width="108" height="92" fill="url(#hatch)" stroke="#0B0B0B" stroke-dasharray="5 3"/>
+                  <text x="230" y="318" fill="#0B0B0B" font-size="12" font-weight="900" text-anchor="middle" direction="rtl" font-family="var(--font-fa)">دیوار متحرک</text>
+                  <path d="M188 342 L272 342" stroke="#0B0B0B" stroke-width="2" marker-start="url(#arr)" marker-end="url(#arr)"/>
+                  <text x="230" y="364" fill="#4A4A4A" font-size="11" text-anchor="middle" direction="rtl" font-family="var(--font-fa)">بازشدن برای پروژه مشترک</text>
+                </g>
+
+                <rect x="292" y="282" width="126" height="92" fill="#EAEAE6" stroke="#0B0B0B" stroke-width="1.5"/>
+                <text x="355" y="333" fill="#0B0B0B" font-size="15" font-weight="800" text-anchor="middle" direction="rtl" font-family="var(--font-fa)">شرکت ۲</text>
+
+                <!-- Arrows down to shared Club Goods -->
+                <path class="flow-dash" d="M105 374 L165 416" stroke="#0B0B0B" stroke-width="1.8" stroke-dasharray="4 3" marker-end="url(#arr)"/>
+                <path class="flow-dash" d="M355 374 L295 416" stroke="#0B0B0B" stroke-width="1.8" stroke-dasharray="4 3" marker-end="url(#arr)"/>
+
+                <rect x="75" y="422" width="310" height="60" fill="#0B0B0B"/>
+                <text x="230" y="449" fill="#FFF" font-size="15" font-weight="900" text-anchor="middle" direction="rtl" font-family="var(--font-fa)">اتاق دیتای بورس و سالن همایش</text>
+                <text x="230" y="470" fill="#CCC" font-size="12" text-anchor="middle" direction="rtl" font-family="var(--font-fa)">استفاده نوبتی و رزروی (کالای باشگاهی)</text>
+              </svg>
+            </div>
+
+            <div class="capsule-side stagger-item" style="--d:2">
+              <div class="callout-block">
+                <div class="num-row"><span class="c-num">۰۳</span><span class="c-title">تشکیل ائتلاف</span></div>
+                <p>مرز بین شرکت‌های هم‌جوار با دیوار آکوستیک متحرک طراحی می‌شود تا در پروژه‌های مشترک یکی شوند.</p>
+              </div>
+              <div class="callout-block">
+                <div class="num-row"><span class="c-num">۰۴</span><span class="c-title">امکانات اشتراکی</span></div>
+                <p>فضاهای گران‌قیمت مثل اتاق دیتای بورس و سالن همایش بین همه شرکت‌ها به صورت نوبتی استفاده می‌شوند.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <footer class="ed-foot"><span>ترجمه فضایی مفاهیم ۰۳ و ۰۴</span><span class="en-mono">18 / 21</span></footer>
+      </section>
+    </div>
+
+    <!-- ======================================================================
+         SLIDE 20: GAME THEORY 5-6 (NASH BARGAINING & CONGESTION)
+         ====================================================================== -->
+    <div class="slide-wrap">
+      <section class="slide" data-slide="20">
+        <div class="rail-left">GAME THEORY // 05-06</div>
+        <header class="ed-head">
+          <div class="ed-kicker">فصل ۷ // پیاده‌سازی فضایی مفاهیم نظریه بازی‌ها (۳ از ۴)</div>
+          <h2 class="ed-title reveal-line"><span>برابری در جلسه و تعادل فضا</span></h2>
+        </header>
+
+        <div class="ed-body" style="display:grid; grid-template-columns: 1fr 1fr; gap:72px; align-items:center;">
+          <!-- Left: Nash Bargaining Symmetry -->
+          <div class="clip-reveal">
+            <h3 style="font-size:30px; font-weight:900; margin-bottom:14px;">۰۵. چانه‌زنی نش (تقارن کامل)</h3>
+            <svg width="100%" height="310" viewBox="0 0 640 310">
+              <rect x="40" y="25" width="560" height="220" fill="#FFFFFF" stroke="#0B0B0B" stroke-width="2.5"/>
+              <line class="flow-dash-slow" x1="320" y1="10" x2="320" y2="260" stroke="#7A7A7A" stroke-dasharray="6 4" stroke-width="2"/>
+              <rect x="210" y="95" width="220" height="80" fill="#0B0B0B"/>
+              <text x="320" y="141" fill="#FFF" font-size="16" font-weight="900" text-anchor="middle" font-family="var(--font-fa)">میز مذاکره متقارن</text>
+              <rect x="40" y="75" width="12" height="120" fill="#0B0B0B"/>
+              <rect x="588" y="75" width="12" height="120" fill="#0B0B0B"/>
+              <text x="125" y="140" fill="#0B0B0B" font-size="16" font-weight="800" text-anchor="middle" font-family="var(--font-fa)">میزبان (نور یکسان)</text>
+              <text x="515" y="140" fill="#0B0B0B" font-size="16" font-weight="800" text-anchor="middle" font-family="var(--font-fa)">مهمان (نور یکسان)</text>
+              <text x="320" y="290" fill="#4A4A4A" font-size="17" text-anchor="middle" font-family="var(--font-fa)">نور، دید و دسترسی برای هر دو طرف کاملاً برابر است تا هیچ برتری روانی ایجاد نشود</text>
+            </svg>
+          </div>
+
+          <!-- Right: Congestion Equilibrium -->
+          <div class="stagger-item" style="--d:2">
+            <h3 style="font-size:30px; font-weight:900; margin-bottom:14px;">۰۶. تعادل تراکم (شفافیت اشغال)</h3>
+            <svg width="100%" height="310" viewBox="0 0 640 310">
+              <rect x="20" y="40" width="175" height="185" fill="#FFFFFF" stroke="#0B0B0B" stroke-width="1.5"/>
+              <text x="107" y="100" fill="#0B0B0B" font-size="18" font-weight="800" text-anchor="middle" font-family="var(--font-fa)">باکس سکوت</text>
+              <rect x="45" y="128" width="125" height="16" fill="#DDD"/>
+              <rect class="occ-bar occ-bar-1" x="45" y="128" width="50" height="16" fill="#0B0B0B"/>
+              <text class="count-up-fa" data-target="40" data-suffix="٪ اشغال" x="107" y="178" fill="#4A4A4A" font-size="16" font-weight="700" text-anchor="middle" font-family="var(--font-fa)">۴۰٪ اشغال</text>
+
+              <rect x="232" y="40" width="175" height="185" fill="#0B0B0B"/>
+              <text x="320" y="100" fill="#FFF" font-size="18" font-weight="900" text-anchor="middle" font-family="var(--font-fa)">میزهای باز</text>
+              <rect x="257" y="128" width="125" height="16" fill="#555"/>
+              <rect class="occ-bar occ-bar-2" x="257" y="128" width="88" height="16" fill="#FFF"/>
+              <text class="count-up-fa" data-target="70" data-suffix="٪ اشغال" x="320" y="178" fill="#CCC" font-size="16" font-weight="700" text-anchor="middle" font-family="var(--font-fa)">۷۰٪ اشغال</text>
+
+              <rect x="445" y="40" width="175" height="185" fill="#FFFFFF" stroke="#0B0B0B" stroke-width="1.5"/>
+              <text x="532" y="100" fill="#0B0B0B" font-size="18" font-weight="800" text-anchor="middle" font-family="var(--font-fa)">استراحت</text>
+              <rect x="470" y="128" width="125" height="16" fill="#DDD"/>
+              <rect class="occ-bar occ-bar-3" x="470" y="128" width="38" height="16" fill="#0B0B0B"/>
+              <text class="count-up-fa" data-target="30" data-suffix="٪ اشغال" x="532" y="178" fill="#4A4A4A" font-size="16" font-weight="700" text-anchor="middle" font-family="var(--font-fa)">۳۰٪ اشغال</text>
+
+              <text x="320" y="275" fill="#4A4A4A" font-size="17" text-anchor="middle" font-family="var(--font-fa)">کاربر قبل از ورود می‌بیند کدام فضا خلوت‌تر است و خودش جای مناسب را انتخاب می‌کند</text>
+            </svg>
+          </div>
+        </div>
+
+        <footer class="ed-foot"><span>ترجمه فضایی مفاهیم ۰۵ و ۰۶</span><span class="en-mono">19 / 21</span></footer>
+      </section>
+    </div>
+
+    <!-- ======================================================================
+         SLIDE 21: GAME THEORY 7-8 (CENTRAL CAPSULE EXTENSIVE-FORM TREE)
+         ====================================================================== -->
+    <div class="slide-wrap">
+      <section class="slide" data-slide="21">
+        <div class="rail-right">GAME THEORY // 07-08</div>
+        <header class="ed-head">
+          <div class="ed-kicker">فصل ۷ // پیاده‌سازی فضایی مفاهیم نظریه بازی‌ها (۴ از ۴)</div>
+          <h2 class="ed-title reveal-line"><span>پلازای شهری و مسیرهای جدا</span></h2>
+        </header>
+
+        <div class="ed-body">
+          <div class="capsule-layout">
+            <div class="capsule-side stagger-item" style="--d:1">
+              <div class="callout-block">
+                <div class="num-row"><span class="c-num">۰۱</span><span class="c-title">سیگنال پرهزینه</span></div>
+                <p>گذشتن از مغازه‌های گران‌قیمت همکف ظفر و ساختن یک پلازای عمومی، نشانه‌ی واقعیِ اعتبار و برند هلدینگ است.</p>
+              </div>
+              <div class="callout-block">
+                <div class="num-row"><span class="c-num">۰۲</span><span class="c-title">نقطه شروع جدا</span></div>
+                <p>از همان لحظه ورود به زمین دو بر، مسیر افراد عادی و مهمانان ویژه کاملاً از هم جدا می‌شود.</p>
+              </div>
+            </div>
+
+            <div class="capsule-frame clip-reveal">
+              <svg width="460" height="540" viewBox="0 0 460 540">
+                <g class="svg-seq-item" style="--si:0">
+                  <circle cx="230" cy="48" r="26" fill="#0B0B0B"/>
+                  <text x="230" y="53" fill="#FFF" font-size="13" font-weight="800" text-anchor="middle" font-family="var(--font-fa)">گره آغاز</text>
+                  <path d="M210 64 L120 140" stroke="#0B0B0B" stroke-width="3" marker-end="url(#arr)"/>
+                  <path d="M250 64 L340 140" stroke="#0B0B0B" stroke-width="3" marker-end="url(#arr)"/>
+                </g>
+
+                <g class="svg-seq-item" style="--si:1">
+                  <rect x="30" y="148" width="175" height="62" fill="#0B0B0B"/>
+                  <text x="117" y="185" fill="#FFF" font-size="16" font-weight="800" text-anchor="middle" font-family="var(--font-fa)">شاخه ظفر</text>
+
+                  <rect x="255" y="148" width="175" height="62" fill="#FFF" stroke="#0B0B0B" stroke-width="2"/>
+                  <text x="342" y="185" fill="#0B0B0B" font-size="16" font-weight="900" text-anchor="middle" font-family="var(--font-fa)">شاخه ناصری VIP</text>
+                </g>
+
+                <g class="svg-seq-item" style="--si:2">
+                  <path d="M85 210 L65 290" stroke="#0B0B0B" stroke-width="2" marker-end="url(#arr)"/>
+                  <path d="M150 210 L170 290" stroke="#0B0B0B" stroke-width="2" marker-end="url(#arr)"/>
+                  <rect x="20" y="298" width="90" height="64" fill="#EAEAE6" stroke="#0B0B0B"/>
+                  <text x="65" y="335" fill="#0B0B0B" font-size="13" font-weight="800" text-anchor="middle" font-family="var(--font-fa)">شهروندان</text>
+                  <rect x="125" y="298" width="90" height="64" fill="#EAEAE6" stroke="#0B0B0B"/>
+                  <text x="170" y="335" fill="#0B0B0B" font-size="13" font-weight="800" text-anchor="middle" font-family="var(--font-fa)">کارمندان</text>
+
+                  <path d="M310 210 L290 290" stroke="#0B0B0B" stroke-width="2" marker-end="url(#arr)"/>
+                  <path d="M375 210 L395 290" stroke="#0B0B0B" stroke-width="2" marker-end="url(#arr)"/>
+                  <rect x="245" y="298" width="90" height="64" fill="#EAEAE6" stroke="#0B0B0B"/>
+                  <text x="290" y="335" fill="#0B0B0B" font-size="13" font-weight="800" text-anchor="middle" font-family="var(--font-fa)">رقیب A</text>
+                  <rect x="350" y="298" width="90" height="64" fill="#EAEAE6" stroke="#0B0B0B"/>
+                  <text x="395" y="335" fill="#0B0B0B" font-size="13" font-weight="800" text-anchor="middle" font-family="var(--font-fa)">رقیب B</text>
+                </g>
+
+                <g class="svg-seq-item" style="--si:3">
+                  <rect x="40" y="420" width="380" height="58" fill="#0B0B0B"/>
+                  <text x="230" y="454" fill="#FFF" font-size="15" font-weight="800" text-anchor="middle" font-family="var(--font-fa)">تعادل: هم‌افزایی بدون نشت سیگنال</text>
+                </g>
+              </svg>
+            </div>
+
+            <div class="capsule-side stagger-item" style="--d:2">
+              <div class="callout-block">
+                <div class="num-row"><span class="c-num">۰۳</span><span class="c-title">شاخه ظفر</span></div>
+                <p>شهروندان در خط امنیت متوقف می‌شوند؛ کارمندان به نقطه شلینگ یا بای‌پس می‌روند.</p>
+              </div>
+              <div class="callout-block">
+                <div class="num-row"><span class="c-num">۰۴</span><span class="c-title">شاخه ناصری VIP</span></div>
+                <p>مهمانان بیرونی از تراز ۱- و پیش‌فضاهای انتظار مجزا وارد سوئیت‌های متقارن می‌شوند.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <footer class="ed-foot"><span>ترجمه فضایی مفاهیم ۰۷ و ۰۸</span><span class="en-mono">20 / 21</span></footer>
+      </section>
+    </div>
+
+    <!-- ======================================================================
+         SLIDE 22: 4-LAYER SPATIAL FRAMEWORK (INTERACTIVE TIMELINE + SECTION)
+         ====================================================================== -->
+    <div class="slide-wrap">
+      <section class="slide" data-slide="22">
+        <div class="rail-left">4-LAYER FRAMEWORK</div>
+        <header class="ed-head" style="margin-bottom:24px;">
+          <div class="ed-kicker">فصل ۷-۳ // چارچوب کلان ورود به برنامه فیزیکی</div>
+          <h2 class="ed-title reveal-line"><span>چهار لایه فضایی پروژه</span></h2>
+        </header>
+
+        <div class="ed-body" style="gap:24px;">
+          <div class="clip-reveal" style="background:#FFF; border:1.5px solid #0B0B0B; padding:20px 26px;">
+            <svg width="100%" height="320" viewBox="0 0 1680 320" id="sectionSvg" style="direction:ltr;">
+              <!-- Ground Line -->
+              <line x1="30" y1="215" x2="1650" y2="215" stroke="#0B0B0B" stroke-width="2.5"/>
+              <text x="80" y="204" fill="#0B0B0B" font-size="16" font-weight="900" text-anchor="middle" direction="rtl" font-family="var(--font-fa)">ظفر (جنوب)</text>
+              <text x="1590" y="204" fill="#0B0B0B" font-size="16" font-weight="900" text-anchor="middle" direction="rtl" font-family="var(--font-fa)">ناصری (شمال)</text>
+
+              <!-- Basements (Levels -2 to -6) -->
+              <rect x="270" y="219" width="1230" height="88" fill="#EAEAE6" stroke="#0B0B0B" stroke-width="1.5"/>
+              <line x1="270" y1="248" x2="1500" y2="248" stroke="#BBB" stroke-dasharray="6 4"/>
+              <line x1="270" y1="277" x2="1500" y2="277" stroke="#BBB" stroke-dasharray="6 4"/>
+              <text x="720" y="268" fill="#4A4A4A" font-size="16" font-weight="800" text-anchor="middle" direction="rtl" font-family="var(--font-fa)">پارکینگ تراز ۲- تا ۶- (مدول ۸٫۲۰ م برای پارک ۳ خودرو)</text>
+
+              <!-- LAYER 01: Zafar Plaza + Security Line -->
+              <g class="svg-layer" data-layer="1" opacity="1">
+                <rect x="120" y="155" width="150" height="60" fill="url(#hatch)" stroke="#0B0B0B" stroke-width="2"/>
+                <!-- Minimalist Tree (Clear of Text) -->
+                <circle cx="142" cy="182" r="11" fill="#FFF" stroke="#0B0B0B" stroke-width="1.8"/>
+                <line x1="142" y1="193" x2="142" y2="215" stroke="#0B0B0B" stroke-width="2"/>
+                <line x1="268" y1="145" x2="268" y2="215" stroke="#0B0B0B" stroke-width="4"/>
+                <circle cx="195" cy="132" r="14" fill="#0B0B0B"/>
+                <text x="195" y="137" fill="#FFF" font-size="12" font-weight="900" text-anchor="middle" font-family="var(--font-fa)">۰۱</text>
+                <rect x="162" y="170" width="96" height="28" fill="#FFF" stroke="#0B0B0B" stroke-width="1"/>
+                <text x="210" y="189" fill="#0B0B0B" font-size="14" font-weight="800" text-anchor="middle" direction="rtl" font-family="var(--font-fa)">پلازا + گالری</text>
+              </g>
+
+              <!-- LAYER 03: South Block (Offices + Mini-Atrium + Coalition) -->
+              <g class="svg-layer" data-layer="3" opacity="1">
+                <rect x="275" y="45" width="445" height="170" fill="#FFFFFF" stroke="#0B0B0B" stroke-width="2.5"/>
+                <!-- Floor Slabs -->
+                <line x1="275" y1="79" x2="720" y2="79" stroke="#CCC"/>
+                <line x1="275" y1="113" x2="720" y2="113" stroke="#CCC"/>
+                <line x1="275" y1="147" x2="720" y2="147" stroke="#CCC"/>
+                <line x1="275" y1="181" x2="720" y2="181" stroke="#CCC"/>
+                <!-- 2-3 Floor Mini-Atrium Cutout -->
+                <rect x="455" y="79" width="85" height="102" fill="url(#hatch)" stroke="#0B0B0B" stroke-dasharray="4 3"/>
+                <circle cx="497" cy="22" r="14" fill="#0B0B0B"/>
+                <text x="497" y="27" fill="#FFF" font-size="12" font-weight="900" text-anchor="middle" font-family="var(--font-fa)">۰۳</text>
+                <rect x="330" y="108" width="335" height="36" fill="#FFFFFF" stroke="#0B0B0B" stroke-width="1.5"/>
+                <text x="497" y="131" fill="#0B0B0B" font-size="16" font-weight="900" text-anchor="middle" direction="rtl" font-family="var(--font-fa)">بلوک جنوبی: زیرمجموعه‌ها + فضاهای مشترک</text>
+              </g>
+
+              <!-- LAYER 02: Transverse Courtyard + Schelling Hub + Sunken Court -->
+              <g class="svg-layer" data-layer="2" opacity="1">
+                <rect x="720" y="110" width="290" height="105" fill="url(#hatch)" stroke="#0B0B0B" stroke-width="2" stroke-dasharray="6 4"/>
+                <!-- Sun Ray into Sunken Court (Clear of Badge & Label) -->
+                <line class="flow-dash" x1="992" y1="58" x2="962" y2="204" stroke="#7A7A7A" stroke-width="1.8" stroke-dasharray="5 4" marker-end="url(#arr-muted)"/>
+                <circle cx="850" cy="88" r="14" fill="#0B0B0B"/>
+                <text x="850" y="93" fill="#FFF" font-size="12" font-weight="900" text-anchor="middle" font-family="var(--font-fa)">۰۲</text>
+                <rect x="740" y="142" width="210" height="34" fill="#FFFFFF" stroke="#0B0B0B"/>
+                <text x="845" y="164" fill="#0B0B0B" font-size="16" font-weight="900" text-anchor="middle" direction="rtl" font-family="var(--font-fa)">حیاط عرضی + نقطه شلینگ</text>
+
+                <!-- Sunken Court Level -1 -->
+                <rect x="750" y="215" width="230" height="38" fill="#0B0B0B"/>
+                <text x="865" y="239" fill="#FFF" font-size="14" font-weight="800" text-anchor="middle" direction="rtl" font-family="var(--font-fa)">گودال باغچه (نور تراز ۱- VIP)</text>
+              </g>
+
+              <!-- LAYER 04: North Block + VIP Elevator + Board/Negotiation + Level -1 VIP -->
+              <g class="svg-layer" data-layer="4" opacity="1">
+                <rect x="1010" y="25" width="460" height="190" fill="#FFFFFF" stroke="#0B0B0B" stroke-width="2.5"/>
+                <!-- Floor Slabs -->
+                <line x1="1010" y1="81" x2="1470" y2="81" stroke="#0B0B0B" stroke-width="1.5"/>
+                <line x1="1010" y1="115" x2="1470" y2="115" stroke="#CCC"/>
+                <line x1="1010" y1="149" x2="1470" y2="149" stroke="#CCC"/>
+                <line x1="1010" y1="183" x2="1470" y2="183" stroke="#CCC"/>
+
+                <!-- Top Board & Nash Suites -->
+                <rect x="1010" y="25" width="460" height="56" fill="#0B0B0B"/>
+                <text x="1240" y="59" fill="#FFF" font-size="16" font-weight="900" text-anchor="middle" direction="rtl" font-family="var(--font-fa)">هیئت‌مدیره + اتاق‌های متقارن + ۲ اتاق انتظار</text>
+
+                <!-- Dedicated VIP Elevator Shaft connecting Level -1 to Top -->
+                <rect x="1395" y="81" width="38" height="134" fill="#EAEAE6" stroke="#0B0B0B" stroke-width="1.8"/>
+                <path d="M1414 205 L1414 92" stroke="#0B0B0B" stroke-width="2" marker-end="url(#arr)"/>
+
+                <rect x="1055" y="118" width="295" height="40" fill="#FFFFFF" stroke="#0B0B0B" stroke-width="1.5"/>
+                <text x="1202" y="143" fill="#0B0B0B" font-size="16" font-weight="900" text-anchor="middle" direction="rtl" font-family="var(--font-fa)">بلوک شمالی (آسانسور اختصاصی VIP)</text>
+
+                <!-- Level -1 VIP Drop-off -->
+                <rect x="1215" y="215" width="255" height="36" fill="#0B0B0B"/>
+                <text x="1342" y="238" fill="#FFF" font-size="14" font-weight="800" text-anchor="middle" direction="rtl" font-family="var(--font-fa)">لابی و پیاده‌شدن VIP تراز ۱-</text>
+
+                <!-- Naseri Ramp Arrow -->
+                <path d="M1530 215 L1475 233" stroke="#0B0B0B" stroke-width="2.5" marker-end="url(#arr)"/>
+
+                <circle cx="1240" cy="14" r="14" fill="#0B0B0B"/>
+                <text x="1240" y="19" fill="#FFF" font-size="12" font-weight="900" text-anchor="middle" font-family="var(--font-fa)">۰۴</text>
+              </g>
+            </svg>
+          </div>
+
+          <div class="timeline-row cols-4 stagger-item" style="--d:2" id="layerCards">
+            <div class="layer-step is-selected" data-layer="1">
+              <div class="en-mono" style="font-size:14px; font-weight:800;">LAYER 01 // ZAFAR</div>
+              <div class="timeline-line" style="margin:14px 0 16px;"></div>
+              <div class="timeline-step-label">آستانه و سیگنال</div>
+              <p class="timeline-step-text">پلازای عمومی، گالری و خط امنیت پیش از لابی اصلی.</p>
+            </div>
+            <div class="layer-step" data-layer="2">
+              <div class="en-mono" style="font-size:14px; font-weight:800;">LAYER 02 // CENTER</div>
+              <div class="timeline-line" style="margin:14px 0 16px;"></div>
+              <div class="timeline-step-label">شلینگ و حیاط</div>
+              <p class="timeline-step-text">حیاط عرضی + گودال باغچه + مینی‌آتریوم‌های دودبند.</p>
+            </div>
+            <div class="layer-step" data-layer="3">
+              <div class="en-mono" style="font-size:14px; font-weight:800;">LAYER 03 // OFFICES</div>
+              <div class="timeline-line" style="margin:14px 0 16px;"></div>
+              <div class="timeline-step-label">ائتلاف و مکانیزم</div>
+              <p class="timeline-step-text">پارتیشن متحرک <span class="en-sans">JV</span>، فضاهای اشتراکی و مدول ۸٫۲۰ متری.</p>
+            </div>
+            <div class="layer-step" data-layer="4">
+              <div class="en-mono" style="font-size:14px; font-weight:800;">LAYER 04 // VIP</div>
+              <div class="timeline-line" style="margin:14px 0 16px;"></div>
+              <div class="timeline-step-label">دیوار چینی و <span class="en-sans">VIP</span></div>
+              <p class="timeline-step-text">سوئیت‌های متقارن، <span class="en-sans">Twin Vestibules</span> و تراز ۱- ناصری.</p>
+            </div>
+          </div>
+        </div>
+
+        <footer class="ed-foot"><span><span class="no-print">روی هر لایه کلیک کنید تا در مقطع طولی برجسته شود</span><span class="print-only">چارچوب چهارلایه فضایی پلاک ۵۱ — ورود به برنامه فیزیکی</span></span><span class="en-mono">21 / 21 // END</span></footer>
+      </section>
+    </div>
+
+  </main>
+
+  <script>
+    (function () {
+      const deck = document.getElementById('deck');
+      const wraps = Array.from(document.querySelectorAll('.slide-wrap'));
+      const slides = Array.from(document.querySelectorAll('.slide'));
+      const hudCounter = document.getElementById('hudCounter');
+      const hudProgress = document.getElementById('hudProgress');
+      const prevBtn = document.getElementById('prevBtn');
+      const nextBtn = document.getElementById('nextBtn');
+      const printBtn = document.getElementById('printBtn');
+      const total = slides.length;
+      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+      const faDigits = ['۰', '۱', '۲', '۳', '۴', '۵', '۶', '۷', '۸', '۹'];
+      let currentIndex = 0;
+
+      function toFaDigits(num) {
+        return String(num).replace(/\d/g, (d) => faDigits[Number(d)]);
+      }
+
+      function updateScale() {
+        const scale = Math.min(window.innerWidth / 1920, window.innerHeight / 1080);
+        document.documentElement.style.setProperty('--slide-scale', scale.toFixed(4));
+      }
+      window.addEventListener('resize', updateScale);
+      updateScale();
+
+      // 1. Auto-assign capped stagger variables across lists, callouts, tables, timelines
+      function initMotionIndexes() {
+        slides.forEach((slide) => {
+          slide.querySelectorAll('.star-list').forEach((list) => {
+            list.querySelectorAll('li').forEach((li, i) => li.style.setProperty('--li', i));
+          });
+          slide.querySelectorAll('.callout-block').forEach((el, i) => el.style.setProperty('--ci', i));
+          slide.querySelectorAll('.open-item').forEach((el, i) => el.style.setProperty('--oi', i));
+          slide.querySelectorAll('.ed-table tbody').forEach((tbody) => {
+            tbody.querySelectorAll('tr').forEach((tr, i) => tr.style.setProperty('--ri', i));
+          });
+          slide.querySelectorAll('.timeline-row').forEach((row) => {
+            row.querySelectorAll('.timeline-line').forEach((line, i) => line.style.setProperty('--td', i));
+          });
+        });
+      }
+
+      // 2. Architectural SVG stroke tracing preparation
+      function prepareSvgTracing() {
+        const selector = 'path, line, polyline, polygon, circle, ellipse, rect';
+        slides.forEach((slide) => {
+          slide.querySelectorAll('svg').forEach((svg) => {
+            if (
+              svg.closest('.corner-tl, .corner-tr, .corner-bl, .corner-br, .bg-ornament') ||
+              svg.classList.contains('corner-tl') ||
+              svg.classList.contains('corner-tr') ||
+              svg.classList.contains('corner-bl') ||
+              svg.classList.contains('corner-br') ||
+              svg.classList.contains('bg-ornament') ||
+              svg.classList.contains('horizon-star')
+            ) {
+              return;
+            }
+            svg.querySelectorAll(selector).forEach((el) => {
+              if (
+                el.closest('defs') ||
+                el.classList.contains('donut-arc-75') ||
+                el.classList.contains('scale-polyline') ||
+                el.classList.contains('flow-dash') ||
+                el.classList.contains('flow-dash-slow') ||
+                el.classList.contains('beacon-pulse') ||
+                el.classList.contains('no-trace')
+              ) {
+                return;
+              }
+              const stroke = el.getAttribute('stroke');
+              if (!stroke || stroke === 'none' || el.getAttribute('stroke-dasharray')) return;
+              if (typeof el.getTotalLength !== 'function') return;
+              let len = 0;
+              try {
+                len = el.getTotalLength();
+              } catch (_) {
+                return;
+              }
+              if (!len || len < 4 || !isFinite(len)) return;
+              el.dataset.traceLen = len.toFixed(1);
+              el.classList.add('svg-trace-ready');
+              if (!reducedMotion.matches) {
+                el.style.strokeDasharray = len.toFixed(1);
+                el.style.strokeDashoffset = len.toFixed(1);
+              }
+            });
+          });
+        });
+      }
+
+      const activeRafTimers = new WeakMap();
+
+      function animatePersianCounters(slide) {
+        const counters = slide.querySelectorAll('.count-up-fa');
+        if (!counters.length) return;
+        const prevIds = activeRafTimers.get(slide);
+        if (prevIds) prevIds.forEach((id) => cancelAnimationFrame(id));
+        const rafIds = [];
+        counters.forEach((el) => {
+          const target = Number(el.dataset.target || 0);
+          const suffix = el.dataset.suffix || '';
+          if (reducedMotion.matches) {
+            el.textContent = toFaDigits(target) + suffix;
+            return;
+          }
+          const duration = 900;
+          const start = performance.now() + 220;
+          el.textContent = toFaDigits(0) + suffix;
+          function tick(now) {
+            if (now < start) {
+              rafIds.push(requestAnimationFrame(tick));
+              return;
+            }
+            const t = Math.min(1, (now - start) / duration);
+            const eased = 1 - Math.pow(1 - t, 3.2);
+            const val = Math.round(target * eased);
+            el.textContent = toFaDigits(val) + suffix;
+            if (t < 1) rafIds.push(requestAnimationFrame(tick));
+          }
+          rafIds.push(requestAnimationFrame(tick));
+        });
+        activeRafTimers.set(slide, rafIds);
+      }
+
+      function playSlideSvgTrace(slide) {
+        const els = slide.querySelectorAll('.svg-trace-ready');
+        if (!els.length) return;
+        if (reducedMotion.matches) {
+          els.forEach((el) => {
+            el.style.strokeDashoffset = '0';
+          });
+          return;
+        }
+        requestAnimationFrame(() => {
+          els.forEach((el, idx) => {
+            const delay = Math.min(idx * 26, 360) + 180;
+            el.style.transitionDelay = `${delay}ms`;
+            el.style.strokeDashoffset = '0';
+          });
+        });
+      }
+
+      function resetSlideChoreography(slide) {
+        if (reducedMotion.matches) return;
+        const prevIds = activeRafTimers.get(slide);
+        if (prevIds) prevIds.forEach((id) => cancelAnimationFrame(id));
+        slide.querySelectorAll('.svg-trace-ready').forEach((el) => {
+          el.style.transitionDelay = '0ms';
+          el.style.strokeDashoffset = el.dataset.traceLen || '0';
+        });
+      }
+
+      function setActiveSlide(idx) {
+        const nextIdx = Math.max(0, Math.min(total - 1, idx));
+        const changed = nextIdx !== currentIndex || !slides[nextIdx].classList.contains('is-active');
+        currentIndex = nextIdx;
+        slides.forEach((s, i) => {
+          const isCurrent = i === currentIndex;
+          const wasActive = s.classList.contains('is-active');
+          s.classList.toggle('is-active', isCurrent);
+          if (isCurrent && (!wasActive || changed)) {
+            playSlideSvgTrace(s);
+            animatePersianCounters(s);
+          } else if (!isCurrent && wasActive) {
+            resetSlideChoreography(s);
+          }
+        });
+        hudCounter.textContent = `${String(currentIndex + 1).padStart(2, '0')} / ${String(total).padStart(2, '0')}`;
+        hudProgress.style.transform = `scaleX(${((currentIndex + 1) / total).toFixed(4)})`;
+      }
+
+      initMotionIndexes();
+      prepareSvgTracing();
+      // Trigger Slide 01 immediately on load
+      playSlideSvgTrace(slides[0]);
+      animatePersianCounters(slides[0]);
+      hudProgress.style.transform = `scaleX(${(1 / total).toFixed(4)})`;
+
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting && entry.intersectionRatio >= 0.55) {
+              const idx = wraps.indexOf(entry.target);
+              if (idx !== -1) setActiveSlide(idx);
+            }
+          });
+        },
+        { root: deck, threshold: [0.55] }
+      );
+      wraps.forEach((w) => observer.observe(w));
+
+      function goToSlide(idx) {
+        const targetIdx = Math.max(0, Math.min(total - 1, idx));
+        wraps[targetIdx].scrollIntoView({ behavior: reducedMotion.matches ? 'auto' : 'smooth', block: 'start' });
+        setActiveSlide(targetIdx);
+      }
+
+      window.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowRight' || e.key === 'ArrowDown' || e.key === 'PageDown' || e.key === ' ') {
+          e.preventDefault();
+          goToSlide(currentIndex + 1);
+        } else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp' || e.key === 'PageUp') {
+          e.preventDefault();
+          goToSlide(currentIndex - 1);
+        } else if (e.key === 'Home') {
+          e.preventDefault();
+          goToSlide(0);
+        } else if (e.key === 'End') {
+          e.preventDefault();
+          goToSlide(total - 1);
+        }
+      });
+
+      prevBtn.addEventListener('click', () => goToSlide(currentIndex - 1));
+      nextBtn.addEventListener('click', () => goToSlide(currentIndex + 1));
+      printBtn.addEventListener('click', () => window.print());
+
+      // 3. Slide 05: FLIP-animated scenario tabs
+      const scenarioTabs = document.querySelectorAll('#scenarioTabs .tab-btn');
+      const tabFlipPill = document.getElementById('tabFlipPill');
+      const table = document.getElementById('scenarioTable');
+      scenarioTabs.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          if (tabFlipPill && btn !== tabFlipPill.parentElement) {
+            const first = tabFlipPill.getBoundingClientRect();
+            scenarioTabs.forEach((b) => b.classList.remove('active'));
+            btn.classList.add('active');
+            btn.prepend(tabFlipPill);
+            const last = tabFlipPill.getBoundingClientRect();
+            const dx = (first.left - last.left) / (parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--slide-scale')) || 1);
+            const sx = first.width / (last.width || 1);
+            if (!reducedMotion.matches) {
+              tabFlipPill.style.transition = 'none';
+              tabFlipPill.style.transformOrigin = 'left center';
+              tabFlipPill.style.transform = `translate3d(${dx}px, 0, 0) scaleX(${sx})`;
+              void tabFlipPill.offsetWidth;
+              requestAnimationFrame(() => {
+                tabFlipPill.style.transition = 'transform 260ms var(--ease-quart)';
+                tabFlipPill.style.transform = 'translate3d(0, 0, 0) scaleX(1)';
+              });
+            }
+          }
+          const mode = btn.dataset.scenario;
+          table.querySelectorAll('.col-8, .col-10').forEach((cell) => {
+            cell.style.opacity = '1';
+            cell.style.fontWeight = '';
+          });
+          if (mode === '8') {
+            table.querySelectorAll('.col-10').forEach((c) => (c.style.opacity = '0.28'));
+            table.querySelectorAll('td.col-8').forEach((c) => (c.style.fontWeight = '800'));
+          } else if (mode === '10') {
+            table.querySelectorAll('.col-8').forEach((c) => (c.style.opacity = '0.28'));
+            table.querySelectorAll('td.col-10').forEach((c) => (c.style.fontWeight = '800'));
+          }
+        });
+      });
+
+      // 4. Slide 22: 4-Layer interactive section focus
+      const layerCards = document.querySelectorAll('#layerCards .layer-step');
+      const svgLayers = document.querySelectorAll('#sectionSvg .svg-layer');
+      function selectLayer(layerId) {
+        layerCards.forEach((c) => c.classList.toggle('is-selected', c.dataset.layer === layerId));
+        svgLayers.forEach((g) => {
+          const active = g.dataset.layer === layerId;
+          g.style.opacity = active ? '1' : '0.32';
+          g.style.transform = active && !reducedMotion.matches ? 'translate3d(0, -3px, 0)' : 'translate3d(0, 0, 0)';
+        });
+      }
+      layerCards.forEach((card) => {
+        card.addEventListener('click', () => selectLayer(card.dataset.layer));
+        card.addEventListener('mouseenter', () => selectLayer(card.dataset.layer));
+      });
+      document.getElementById('layerCards').addEventListener('mouseleave', () => {
+        svgLayers.forEach((g) => {
+          g.style.opacity = '1';
+          g.style.transform = 'translate3d(0, 0, 0)';
+        });
+      });
+
+      window.addEventListener('beforeprint', () => {
+        slides.forEach((s) => {
+          s.classList.add('is-active');
+          s.querySelectorAll('.svg-trace-ready').forEach((el) => {
+            el.style.strokeDashoffset = '0';
+          });
+          s.querySelectorAll('.count-up-fa').forEach((el) => {
+            el.textContent = toFaDigits(el.dataset.target || 0) + (el.dataset.suffix || '');
+          });
+        });
+        svgLayers.forEach((g) => {
+          g.style.opacity = '1';
+          g.style.transform = 'none';
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
