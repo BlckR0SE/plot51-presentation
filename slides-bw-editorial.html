@@ -976,6 +976,200 @@
     .print-only { display: none; }
 
     /* ==========================================================================
+       NATIVE PORTRAIT PHONE EDITORIAL MODE (NO MICROSCOPIC 16:9 LETTERBOXING!)
+       ========================================================================== */
+    @media screen and (max-width: 820px) and (orientation: portrait) {
+      html, body {
+        background: var(--bg-paper);
+        height: auto;
+        min-height: 100dvh;
+        overflow-y: auto;
+        overflow-x: hidden;
+      }
+      .deck {
+        width: 100%;
+        height: auto;
+        min-height: 100dvh;
+        overflow: visible;
+        scroll-snap-type: none;
+        padding-bottom: calc(82px + env(safe-area-inset-bottom, 0px));
+        background: var(--bg-paper);
+      }
+      .slide-wrap {
+        width: 100%;
+        height: auto;
+        min-height: auto;
+        display: block;
+        padding: 0;
+        background: var(--bg-paper);
+        scroll-snap-align: none;
+        border-bottom: 2px solid var(--ink-black);
+      }
+      .slide-wrap:last-child { border-bottom: none; }
+      .slide {
+        width: 100% !important;
+        height: auto !important;
+        transform: none !important;
+        overflow: visible !important;
+        padding: 28px 18px 26px !important;
+        background: var(--bg-paper);
+      }
+
+      /* Hide desktop-only decorative corner marks & side rails on portrait phone */
+      .rail-left, .rail-right,
+      .corner-tl, .corner-tr, .corner-bl, .corner-br,
+      .bg-ornament {
+        display: none !important;
+      }
+
+      /* Force all elements crisp & visible immediately in continuous mobile reading */
+      .reveal-line > span, .stagger-item, .ed-kicker, .ed-foot > span,
+      .star-list li, .callout-block, .open-item, .ed-table tbody tr,
+      .glossary-card, .giant-num, .svg-seq-item, .swot-quad,
+      .swot-center-badge, .target-ring {
+        opacity: 1 !important;
+        transform: none !important;
+        transition: none !important;
+      }
+      .clip-reveal {
+        clip-path: none !important;
+        opacity: 1 !important;
+        transition: none !important;
+      }
+      .ed-foot::before, .timeline-line, .horizon-line, .occ-bar {
+        transform: scaleX(1) !important;
+      }
+      .donut-arc-75 { stroke-dasharray: 683 911 !important; }
+      .scale-polyline, .svg-trace-ready { stroke-dashoffset: 0 !important; }
+      .bay-car-1 { opacity: 1 !important; transform: translate(92px, 355px) !important; }
+      .bay-car-2 { opacity: 1 !important; transform: translate(191px, 355px) !important; }
+      .bay-car-3 { opacity: 1 !important; transform: translate(290px, 355px) !important; }
+
+      /* Readable mobile Persian editorial typography */
+      .ed-head { margin-bottom: 18px !important; text-align: start !important; }
+      .ed-kicker { font-size: 12px !important; margin-bottom: 6px !important; }
+      .ed-title { font-size: clamp(22px, 6.2vw, 28px) !important; line-height: 1.38 !important; }
+      .slide h1 { font-size: clamp(24px, 7.2vw, 34px) !important; line-height: 1.4 !important; }
+      .slide h2 { font-size: clamp(20px, 5.8vw, 26px) !important; line-height: 1.4 !important; }
+      .slide h3 { font-size: 17px !important; line-height: 1.45 !important; }
+      .slide p, .open-item p, .callout-block p, .timeline-step-text, .star-list li {
+        font-size: 14.5px !important;
+        line-height: 1.75 !important;
+        max-width: 100% !important;
+      }
+      .callout-block .c-num, .callout-block .c-title, .timeline-step-label {
+        font-size: 17px !important;
+      }
+      .giant-num, .slide [style*="font-size:150px"] {
+        font-size: 56px !important;
+        line-height: 1.1 !important;
+      }
+      .ed-foot {
+        margin-top: 22px !important;
+        padding-top: 12px !important;
+        font-size: 11.5px !important;
+        gap: 8px;
+        flex-wrap: wrap;
+      }
+
+      /* Reflow every desktop multi-column & fixed-width grid cleanly to single column */
+      .ed-body {
+        display: flex !important;
+        flex-direction: column !important;
+        gap: 20px !important;
+        justify-content: flex-start !important;
+      }
+      .open-grid-2x2,
+      .timeline-row,
+      .timeline-row.cols-4,
+      .timeline-row.cols-5,
+      .capsule-layout,
+      .target-layout,
+      .dual-visual-grid,
+      .slide [style*="grid-template-columns"] {
+        display: grid !important;
+        grid-template-columns: 1fr !important;
+        grid-template-rows: auto !important;
+        gap: 18px !important;
+        width: 100% !important;
+        height: auto !important;
+        padding: 0 !important;
+      }
+      .slide [style*="width:1280px"],
+      .slide [style*="width:1220px"],
+      .slide [style*="width:880px"],
+      .slide [style*="width:840px"],
+      .slide [style*="width:680px"] {
+        width: 100% !important;
+        max-width: 100% !important;
+        margin-top: 20px !important;
+      }
+      .capsule-side,
+      .capsule-side:first-child,
+      .capsule-side:last-child,
+      .capsule-side:first-child:nth-last-child(2) {
+        grid-column: auto !important;
+        grid-row: auto !important;
+        align-self: stretch !important;
+        gap: 16px !important;
+      }
+      .capsule-frame {
+        grid-column: auto !important;
+        grid-row: auto !important;
+        width: 100% !important;
+        height: auto !important;
+        max-height: none !important;
+        border-inline-start: none !important;
+        border-top: 1px solid var(--line-hair);
+        border-bottom: 1px solid var(--line-hair);
+        padding: 16px 8px !important;
+      }
+      .capsule-frame::before, .capsule-frame::after { display: none; }
+      .target-ring {
+        width: 210px !important;
+        height: 210px !important;
+        margin: 0 auto !important;
+        border-width: 8px !important;
+      }
+      .swot-center-badge { display: none !important; }
+      .case-media-row {
+        grid-template-columns: 1fr 1fr !important;
+        gap: 8px !important;
+      }
+      .case-photo-box, .case-diagram-box { height: 120px !important; }
+      .timeline-line { margin: 12px 0 14px !important; }
+
+      /* Fluid SVGs & Tables */
+      .slide svg {
+        max-width: 100% !important;
+        height: auto !important;
+      }
+      .ed-table {
+        display: block;
+        width: 100%;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        font-size: 13px !important;
+      }
+      .ed-table th, .ed-table td {
+        padding: 10px 10px !important;
+        white-space: nowrap;
+      }
+      #scenarioTabs {
+        flex-wrap: wrap;
+        margin-top: 8px;
+      }
+      .tab-btn {
+        font-size: 13px !important;
+        padding: 8px 12px !important;
+      }
+      .layer-step {
+        padding: 12px !important;
+        border-top-width: 2px;
+      }
+    }
+
+    /* ==========================================================================
        REDUCED MOTION & PRINT / PDF EXPORT (EXACT 1920x1080)
        ========================================================================== */
     @media (prefers-reduced-motion: reduce) {
@@ -2724,6 +2918,7 @@
       const printBtn = document.getElementById('printBtn');
       const total = slides.length;
       const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+      const portraitMobile = window.matchMedia('(max-width: 820px) and (orientation: portrait)');
       const faDigits = ['۰', '۱', '۲', '۳', '۴', '۵', '۶', '۷', '۸', '۹'];
       let currentIndex = 0;
 
@@ -2732,6 +2927,16 @@
       }
 
       function updateScale() {
+        if (portraitMobile.matches) {
+          document.documentElement.style.setProperty('--slide-scale', '1');
+          slides.forEach((s) => {
+            s.classList.add('is-active');
+            s.querySelectorAll('.count-up-fa').forEach((el) => {
+              el.textContent = toFaDigits(el.dataset.target || 0) + (el.dataset.suffix || '');
+            });
+          });
+          return;
+        }
         const vw = deck.clientWidth || (window.visualViewport ? window.visualViewport.width : window.innerWidth);
         const vh = deck.clientHeight || (window.visualViewport ? window.visualViewport.height : window.innerHeight);
         const hudClear = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--hud-clearance')) || 0;
@@ -2747,15 +2952,15 @@
       }
       updateScale();
 
-      // Horizontal touch swipe support for mobile/tablet presentation viewing
+      // Horizontal touch swipe support in landscape / 16:9 slide mode
       let touchStartX = 0, touchStartY = 0;
       deck.addEventListener('touchstart', (e) => {
-        if (e.touches.length !== 1) return;
+        if (portraitMobile.matches || e.touches.length !== 1) return;
         touchStartX = e.touches[0].clientX;
         touchStartY = e.touches[0].clientY;
       }, { passive: true });
       deck.addEventListener('touchend', (e) => {
-        if (!e.changedTouches || e.changedTouches.length !== 1) return;
+        if (portraitMobile.matches || !e.changedTouches || e.changedTouches.length !== 1) return;
         const dx = e.changedTouches[0].clientX - touchStartX;
         const dy = e.changedTouches[0].clientY - touchStartY;
         if (Math.abs(dx) > 56 && Math.abs(dx) > Math.abs(dy) * 1.4) {
@@ -2895,17 +3100,21 @@
         const nextIdx = Math.max(0, Math.min(total - 1, idx));
         const changed = nextIdx !== currentIndex || !slides[nextIdx].classList.contains('is-active');
         currentIndex = nextIdx;
-        slides.forEach((s, i) => {
-          const isCurrent = i === currentIndex;
-          const wasActive = s.classList.contains('is-active');
-          s.classList.toggle('is-active', isCurrent);
-          if (isCurrent && (!wasActive || changed)) {
-            playSlideSvgTrace(s);
-            animatePersianCounters(s);
-          } else if (!isCurrent && wasActive) {
-            resetSlideChoreography(s);
-          }
-        });
+        if (portraitMobile.matches) {
+          slides.forEach((s) => s.classList.add('is-active'));
+        } else {
+          slides.forEach((s, i) => {
+            const isCurrent = i === currentIndex;
+            const wasActive = s.classList.contains('is-active');
+            s.classList.toggle('is-active', isCurrent);
+            if (isCurrent && (!wasActive || changed)) {
+              playSlideSvgTrace(s);
+              animatePersianCounters(s);
+            } else if (!isCurrent && wasActive) {
+              resetSlideChoreography(s);
+            }
+          });
+        }
         hudCounter.textContent = `${String(currentIndex + 1).padStart(2, '0')} / ${String(total).padStart(2, '0')}`;
         hudProgress.style.transform = `scaleX(${((currentIndex + 1) / total).toFixed(4)})`;
       }
@@ -2917,18 +3126,30 @@
       animatePersianCounters(slides[0]);
       hudProgress.style.transform = `scaleX(${(1 / total).toFixed(4)})`;
 
-      const observer = new IntersectionObserver(
-        (entries) => {
-          entries.forEach((entry) => {
-            if (entry.isIntersecting && entry.intersectionRatio >= 0.55) {
-              const idx = wraps.indexOf(entry.target);
-              if (idx !== -1) setActiveSlide(idx);
-            }
-          });
-        },
-        { root: deck, threshold: [0.55] }
-      );
-      wraps.forEach((w) => observer.observe(w));
+      let observer = null;
+      function bindObserver() {
+        if (observer) observer.disconnect();
+        observer = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              const minRatio = portraitMobile.matches ? 0.15 : 0.55;
+              if (entry.isIntersecting && entry.intersectionRatio >= minRatio) {
+                const idx = wraps.indexOf(entry.target);
+                if (idx !== -1) setActiveSlide(idx);
+              }
+            });
+          },
+          { root: portraitMobile.matches ? null : deck, threshold: [0.15, 0.55] }
+        );
+        wraps.forEach((w) => observer.observe(w));
+      }
+      bindObserver();
+      if (portraitMobile.addEventListener) {
+        portraitMobile.addEventListener('change', () => {
+          updateScale();
+          bindObserver();
+        });
+      }
 
       function goToSlide(idx) {
         const targetIdx = Math.max(0, Math.min(total - 1, idx));
