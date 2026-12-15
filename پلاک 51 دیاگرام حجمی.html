@@ -571,7 +571,10 @@
     }
     .lbl-3d {
       position: absolute;
-      transform: translate(-50%, -100%);
+      top: 0;
+      left: 0;
+      transform: translate3d(-9999px, -9999px, 0) translate(-50%, -100%);
+      will-change: transform;
       background: rgba(18, 18, 16, 0.90);
       color: var(--void-0);
       font-size: 10px;
@@ -596,6 +599,15 @@
     /* ==========================================================================
        RESPONSIVE & REDUCED MOTION
        ========================================================================== */
+    @media (max-width: 960px), (pointer: coarse) {
+      .top-tools,
+      .drawer {
+        backdrop-filter: none !important;
+        -webkit-backdrop-filter: none !important;
+        background: rgba(247, 245, 240, 0.98);
+      }
+    }
+
     @media (max-width: 960px) {
       .stage-top { inset-inline: 12px; top: 12px; }
       .exhibit-sub { display: none; }
@@ -786,14 +798,20 @@
     const canvas = document.getElementById('viewport');
     const labelsLayer = document.getElementById('labels-layer');
 
-    const isMobileInit = window.innerWidth <= 960;
+    const isMobileInit = window.matchMedia('(pointer: coarse)').matches || window.innerWidth <= 960;
     const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'high-performance' });
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, isMobileInit ? 1.5 : 2));
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, isMobileInit ? 1.0 : 2));
     renderer.shadowMap.enabled = true;
-    renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+    renderer.shadowMap.type = isMobileInit ? THREE.PCFShadowMap : THREE.PCFSoftShadowMap;
+    renderer.shadowMap.autoUpdate = false;
+    renderer.shadowMap.needsUpdate = true;
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
     renderer.toneMappingExposure = 1.04;
     renderer.outputEncoding = THREE.sRGBEncoding;
+
+    let shadowDirty = true;
+    function markShadowDirty() { shadowDirty = true; }
+    const _panRight = new THREE.Vector3();
 
     const scene = new THREE.Scene();
     scene.fog = new THREE.Fog(0xeae6dc, 230, 440);
@@ -862,10 +880,9 @@
           camState.goalRadius = Math.max(38, Math.min(260, camState.goalRadius * scale));
         }
         const panSpeed = camState.radius * 0.0014;
-        const right = new THREE.Vector3();
-        camera.getWorldDirection(right);
-        right.cross(camera.up).normalize();
-        camState.goalTarget.addScaledVector(right, -(st.mx - lastPinchMid.x) * panSpeed);
+        camera.getWorldDirection(_panRight);
+        _panRight.cross(camera.up).normalize();
+        camState.goalTarget.addScaledVector(_panRight, -(st.mx - lastPinchMid.x) * panSpeed);
         camState.goalTarget.y += (st.my - lastPinchMid.y) * panSpeed;
         lastPinchDist = st.dist;
         lastPinchMid = { x: st.mx, y: st.my };
@@ -877,10 +894,9 @@
       camState.lastX = e.clientX; camState.lastY = e.clientY;
       if (camState.rightDrag) {
         const panSpeed = camState.radius * 0.0012;
-        const right = new THREE.Vector3();
-        camera.getWorldDirection(right);
-        right.cross(camera.up).normalize();
-        camState.goalTarget.addScaledVector(right, -dx * panSpeed);
+        camera.getWorldDirection(_panRight);
+        _panRight.cross(camera.up).normalize();
+        camState.goalTarget.addScaledVector(_panRight, -dx * panSpeed);
         camState.goalTarget.y += dy * panSpeed;
       } else {
         camState.goalTheta -= dx * 0.0065;
@@ -909,22 +925,25 @@
     const pmrem = new THREE.PMREMGenerator(renderer);
     pmrem.compileEquirectangularShader();
     const envCanvas = document.createElement('canvas');
-    envCanvas.width = 512; envCanvas.height = 256;
+    const envW = isMobileInit ? 256 : 512;
+    const envH = isMobileInit ? 128 : 256;
+    envCanvas.width = envW; envCanvas.height = envH;
     const ectx = envCanvas.getContext('2d');
-    const skyGrad = ectx.createLinearGradient(0, 0, 0, 256);
+    const skyGrad = ectx.createLinearGradient(0, 0, 0, envH);
     skyGrad.addColorStop(0.0, '#bcd0e4');
     skyGrad.addColorStop(0.45, '#f6f3ec');
     skyGrad.addColorStop(0.52, '#ebe6dc');
     skyGrad.addColorStop(1.0, '#b8b2a6');
     ectx.fillStyle = skyGrad;
-    ectx.fillRect(0, 0, 512, 256);
+    ectx.fillRect(0, 0, envW, envH);
     // Warm sun specular lobe for glass & brass reflections
-    const sunSpot = ectx.createRadialGradient(340, 76, 4, 340, 76, 75);
+    const sScale = envW / 512;
+    const sunSpot = ectx.createRadialGradient(340 * sScale, 76 * sScale, 4 * sScale, 340 * sScale, 76 * sScale, 75 * sScale);
     sunSpot.addColorStop(0.0, 'rgba(255, 250, 235, 1.0)');
     sunSpot.addColorStop(0.35, 'rgba(255, 240, 210, 0.55)');
     sunSpot.addColorStop(1.0, 'rgba(255, 240, 210, 0.0)');
     ectx.fillStyle = sunSpot;
-    ectx.fillRect(250, 0, 180, 160);
+    ectx.fillRect(250 * sScale, 0, 180 * sScale, 160 * sScale);
     const envTex = new THREE.CanvasTexture(envCanvas);
     envTex.mapping = THREE.EquirectangularReflectionMapping;
     envTex.encoding = THREE.sRGBEncoding;
@@ -932,16 +951,16 @@
     envTex.dispose();
     pmrem.dispose();
 
-    const hemiLight = new THREE.HemisphereLight(0xfdfbf7, 0xc8c3b8, 0.85);
+    const hemiLight = new THREE.HemisphereLight(0xfdfbf7, 0xc8c3b8, isMobileInit ? 1.04 : 0.85);
     scene.add(hemiLight);
 
-    const sunLight = new THREE.DirectionalLight(0xfff7ea, 1.12);
+    const sunLight = new THREE.DirectionalLight(0xfff7ea, isMobileInit ? 1.22 : 1.12);
     sunLight.position.set(55, 88, -30);
     sunLight.target.position.set(0, 12, 48.18);
     scene.add(sunLight.target);
     sunLight.castShadow = true;
-    sunLight.shadow.mapSize.set(isMobileInit ? 1024 : 2048, isMobileInit ? 1024 : 2048);
-    sunLight.shadow.radius = 2.6;
+    sunLight.shadow.mapSize.set(isMobileInit ? 512 : 2048, isMobileInit ? 512 : 2048);
+    sunLight.shadow.radius = isMobileInit ? 1.5 : 2.6;
     sunLight.shadow.bias = -0.0004;
     sunLight.shadow.normalBias = 0.02;
     sunLight.shadow.camera.left = -62; sunLight.shadow.camera.right = 62;
@@ -949,9 +968,18 @@
     sunLight.shadow.camera.near = 10; sunLight.shadow.camera.far = 240;
     scene.add(sunLight);
 
-    const fillLight = new THREE.DirectionalLight(0xdce8f5, 0.36);
+    const fillLight = new THREE.DirectionalLight(0xdce8f5, isMobileInit ? 0.42 : 0.36);
     fillLight.position.set(-70, 50, 120);
     scene.add(fillLight);
+
+    // On mobile, skip adding decorative PointLights (avoids 9x per-pixel forward-lighting loops)
+    function addAccentLight(parent, color, intensity, distance, x, y, z) {
+      if (isMobileInit) return { intensity };
+      const l = new THREE.PointLight(color, intensity, distance);
+      l.position.set(x, y, z);
+      parent.add(l);
+      return l;
+    }
 
     // Subtle Studio Shadow Catcher Floor (depthWrite: false so it never clips underground!)
     const shadowFloor = new THREE.Mesh(
@@ -965,60 +993,64 @@
 
     // Procedural PBR Textures (Travertine Stone, Exposed Concrete, Timber Grain, Water Ripples)
     function makeProceduralTex(type, repeatX, repeatY) {
+      const sz = isMobileInit ? 128 : 256;
       const c = document.createElement('canvas');
-      c.width = 256; c.height = 256;
+      c.width = sz; c.height = sz;
       const ctx = c.getContext('2d');
       if (type === 'stone') {
         ctx.fillStyle = '#e8e3d9';
-        ctx.fillRect(0, 0, 256, 256);
-        for (let y = 0; y < 256; y += 2) {
+        ctx.fillRect(0, 0, sz, sz);
+        for (let y = 0; y < sz; y += 2) {
           const v = 225 + Math.sin(y * 0.18) * 8 + (Math.random() - 0.5) * 10;
           ctx.fillStyle = `rgb(${v},${v - 4},${v - 11})`;
-          ctx.fillRect(0, y, 256, 2);
+          ctx.fillRect(0, y, sz, 2);
         }
         ctx.strokeStyle = 'rgba(90,82,70,0.12)';
         ctx.lineWidth = 1;
-        for (let y = 64; y < 256; y += 64) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(256, y); ctx.stroke(); }
-        for (let x = 128; x < 256; x += 128) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, 256); ctx.stroke(); }
+        for (let y = sz / 4; y < sz; y += sz / 4) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(sz, y); ctx.stroke(); }
+        for (let x = sz / 2; x < sz; x += sz / 2) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, sz); ctx.stroke(); }
       } else if (type === 'concrete') {
         ctx.fillStyle = '#cfcdc5';
-        ctx.fillRect(0, 0, 256, 256);
-        for (let i = 0; i < 2400; i++) {
+        ctx.fillRect(0, 0, sz, sz);
+        const dots = isMobileInit ? 600 : 2400;
+        for (let i = 0; i < dots; i++) {
           const v = 195 + (Math.random() - 0.5) * 24;
           ctx.fillStyle = `rgb(${v},${v - 1},${v - 4})`;
-          ctx.fillRect(Math.random() * 256, Math.random() * 256, 2, 2);
+          ctx.fillRect(Math.random() * sz, Math.random() * sz, 2, 2);
         }
         ctx.strokeStyle = 'rgba(40,40,38,0.10)';
-        ctx.strokeRect(0, 0, 256, 128);
+        ctx.strokeRect(0, 0, sz, sz / 2);
       } else if (type === 'wood') {
         ctx.fillStyle = '#9c7650';
-        ctx.fillRect(0, 0, 256, 256);
-        for (let y = 0; y < 256; y += 2) {
+        ctx.fillRect(0, 0, sz, sz);
+        for (let y = 0; y < sz; y += 2) {
           const v = Math.sin(y * 0.25) * 14 + (Math.random() - 0.5) * 12;
           ctx.fillStyle = `rgb(${156 + v},${118 + v * 0.8},${80 + v * 0.6})`;
-          ctx.fillRect(0, y, 256, 2);
+          ctx.fillRect(0, y, sz, 2);
         }
       } else if (type === 'water') {
         ctx.fillStyle = '#808080';
-        ctx.fillRect(0, 0, 256, 256);
-        for (let i = 0; i < 420; i++) {
+        ctx.fillRect(0, 0, sz, sz);
+        const ripples = isMobileInit ? 120 : 420;
+        for (let i = 0; i < ripples; i++) {
           const v = 128 + (Math.random() - 0.5) * 32;
           ctx.fillStyle = `rgb(${v},${v},${v})`;
-          ctx.fillRect(Math.random() * 256, Math.random() * 256, 14, 2);
+          ctx.fillRect(Math.random() * sz, Math.random() * sz, 14, 2);
         }
       } else if (type === 'asphalt') {
         ctx.fillStyle = '#2d2f34';
-        ctx.fillRect(0, 0, 256, 256);
-        for (let i = 0; i < 5200; i++) {
+        ctx.fillRect(0, 0, sz, sz);
+        const grains = isMobileInit ? 1200 : 5200;
+        for (let i = 0; i < grains; i++) {
           const v = 38 + Math.random() * 28;
           ctx.fillStyle = `rgb(${v},${v + 1},${v + 3})`;
-          ctx.fillRect(Math.random() * 256, Math.random() * 256, 2, 2);
+          ctx.fillRect(Math.random() * sz, Math.random() * sz, 2, 2);
         }
       }
       const tex = new THREE.CanvasTexture(c);
       tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
       tex.repeat.set(repeatX, repeatY);
-      tex.anisotropy = 4;
+      tex.anisotropy = isMobileInit ? 1 : 4;
       if (type !== 'water') tex.encoding = THREE.sRGBEncoding;
       return tex;
     }
@@ -1026,17 +1058,31 @@
     const texStone = makeProceduralTex('stone', 3, 3);
     const texConcrete = makeProceduralTex('concrete', 2, 2);
     const texWood = makeProceduralTex('wood', 2, 2);
-    const texWaterBump = makeProceduralTex('water', 4, 4);
+    const texWaterBump = isMobileInit ? null : makeProceduralTex('water', 4, 4);
     const texAsphalt = makeProceduralTex('asphalt', 10, 3);
 
-    // Materials (Photorealistic PBR Maquette + IBL Reflections)
-    const matSite = new THREE.MeshStandardMaterial({ color: 0xebeae4, map: texStone, bumpMap: texStone, bumpScale: 0.04, roughness: 0.88 });
-    const matStreet = new THREE.MeshStandardMaterial({ color: 0xffffff, map: texAsphalt, bumpMap: texAsphalt, bumpScale: 0.045, roughness: 0.86, metalness: 0.04 });
+    function makeGlassMat(opts) {
+      if (!isMobileInit) return new THREE.MeshPhysicalMaterial(opts);
+      const stdOpts = {
+        color: opts.color,
+        roughness: opts.roughness,
+        metalness: opts.metalness,
+        transparent: Boolean(opts.transparent),
+        opacity: opts.opacity !== undefined ? opts.opacity : 1,
+        envMapIntensity: opts.envMapIntensity || 1.0
+      };
+      if (opts.map) stdOpts.map = opts.map;
+      return new THREE.MeshStandardMaterial(stdOpts);
+    }
+
+    // Materials (Photorealistic PBR Maquette + Mobile-Safe Fast Path)
+    const matSite = new THREE.MeshStandardMaterial({ color: 0xebeae4, map: texStone, bumpMap: isMobileInit ? null : texStone, bumpScale: 0.04, roughness: 0.88 });
+    const matStreet = new THREE.MeshStandardMaterial({ color: 0xffffff, map: texAsphalt, bumpMap: isMobileInit ? null : texAsphalt, bumpScale: 0.045, roughness: 0.86, metalness: 0.04 });
     const matCurb = new THREE.MeshStandardMaterial({ color: 0xc2c0b8, roughness: 0.88 });
-    const matLimestone = new THREE.MeshStandardMaterial({ color: 0xf2ede4, map: texStone, bumpMap: texStone, bumpScale: 0.06, roughness: 0.64, metalness: 0.04, envMapIntensity: 0.8 });
-    const matConcrete = new THREE.MeshStandardMaterial({ color: 0xd8d6ce, map: texConcrete, bumpMap: texConcrete, bumpScale: 0.05, roughness: 0.78, envMapIntensity: 0.65 });
+    const matLimestone = new THREE.MeshStandardMaterial({ color: 0xf2ede4, map: texStone, bumpMap: isMobileInit ? null : texStone, bumpScale: 0.06, roughness: 0.64, metalness: 0.04, envMapIntensity: 0.8 });
+    const matConcrete = new THREE.MeshStandardMaterial({ color: 0xd8d6ce, map: texConcrete, bumpMap: isMobileInit ? null : texConcrete, bumpScale: 0.05, roughness: 0.78, envMapIntensity: 0.65 });
     const matSlabCore = new THREE.MeshStandardMaterial({ color: 0xddd6c9, roughness: 0.82, emissive: 0x332818, emissiveIntensity: 0.24 });
-    const matGlass = new THREE.MeshPhysicalMaterial({
+    const matGlass = makeGlassMat({
       color: 0x9bb8c9, roughness: 0.06, metalness: 0.14,
       transparent: true, opacity: 0.42, reflectivity: 0.95, clearcoat: 1.0, clearcoatRoughness: 0.05, envMapIntensity: 1.35
     });
@@ -1044,11 +1090,11 @@
     const matCrown = new THREE.MeshStandardMaterial({ color: 0x1a1a1a, roughness: 0.45, metalness: 0.28, envMapIntensity: 0.9 });
     const matCharcoalSteel = new THREE.MeshStandardMaterial({ color: 0x1e2026, roughness: 0.32, metalness: 0.68, envMapIntensity: 1.25 });
     const matWarmBrass = new THREE.MeshStandardMaterial({ color: 0xc89958, roughness: 0.22, metalness: 0.82, emissive: 0x2a1a08, emissiveIntensity: 0.28, envMapIntensity: 1.4 });
-    const matDarkGlass = new THREE.MeshPhysicalMaterial({
+    const matDarkGlass = makeGlassMat({
       color: 0x567589, roughness: 0.05, metalness: 0.2,
       transparent: true, opacity: 0.50, reflectivity: 0.96, clearcoat: 1.0, clearcoatRoughness: 0.04, envMapIntensity: 1.45
     });
-    const matClearLowE = new THREE.MeshPhysicalMaterial({
+    const matClearLowE = makeGlassMat({
       color: 0xdaf0f8, roughness: 0.03, metalness: 0.05,
       transparent: true, opacity: 0.24, reflectivity: 0.92, clearcoat: 1.0, clearcoatRoughness: 0.02, envMapIntensity: 1.15
     });
@@ -1067,7 +1113,7 @@
     texBIPV.wrapS = texBIPV.wrapT = THREE.RepeatWrapping;
     texBIPV.repeat.set(8, 2);
     texBIPV.encoding = THREE.sRGBEncoding;
-    const matBIPVGlass = new THREE.MeshPhysicalMaterial({
+    const matBIPVGlass = makeGlassMat({
       color: 0xffffff, map: texBIPV, roughness: 0.08, metalness: 0.42,
       transparent: true, opacity: 0.78, reflectivity: 0.98, clearcoat: 1.0, clearcoatRoughness: 0.04, envMapIntensity: 1.65
     });
@@ -1075,11 +1121,11 @@
     const matLawnLight = new THREE.MeshStandardMaterial({ color: 0x528863, roughness: 0.88 });
     const matTreeCanopy = new THREE.MeshStandardMaterial({ color: 0x3e7350, roughness: 0.86, flatShading: true });
     const matTreeLight = new THREE.MeshStandardMaterial({ color: 0x5c946d, roughness: 0.84, flatShading: true });
-    const matWater = new THREE.MeshPhysicalMaterial({
+    const matWater = makeGlassMat({
       color: 0x214654, roughness: 0.04, metalness: 0.22, reflectivity: 0.98, clearcoat: 1.0,
       bumpMap: texWaterBump, bumpScale: 0.03, envMapIntensity: 1.5
     });
-    const matWood = new THREE.MeshStandardMaterial({ color: 0xb48c64, map: texWood, bumpMap: texWood, bumpScale: 0.05, roughness: 0.68 });
+    const matWood = new THREE.MeshStandardMaterial({ color: 0xb48c64, map: texWood, bumpMap: isMobileInit ? null : texWood, bumpScale: 0.05, roughness: 0.68 });
     const matSoil = new THREE.MeshStandardMaterial({ color: 0x4f4338, roughness: 0.95 });
     const matVip = new THREE.MeshStandardMaterial({ color: 0xc81d25, roughness: 0.38, transparent: true, opacity: 0.85, depthWrite: false });
     const matBasement = new THREE.MeshStandardMaterial({ color: 0x999790, roughness: 0.85, transparent: true, opacity: 0.28, depthWrite: false });
@@ -1088,14 +1134,22 @@
     const matPV = new THREE.MeshStandardMaterial({ color: 0x1a2433, roughness: 0.16, metalness: 0.72, envMapIntensity: 1.3 });
     const edgeMat = new THREE.LineBasicMaterial({ color: 0x0b0b0b, transparent: true, opacity: 0.22 });
 
+    // Shared Unit Geometries (eliminates hundreds of duplicate VBO allocations)
+    const UNIT_BOX_GEO = new THREE.BoxGeometry(1, 1, 1);
+    const UNIT_BOX_EDGES = new THREE.EdgesGeometry(UNIT_BOX_GEO);
+    const UNIT_ICO_GEO = new THREE.IcosahedronGeometry(1, isMobileInit ? 0 : 1);
+    const UNIT_CYL_GEO = new THREE.CylinderGeometry(1, 1, 1, isMobileInit ? 6 : 8);
+    const UNIT_SPHERE_GEO = new THREE.SphereGeometry(1, isMobileInit ? 6 : 10, isMobileInit ? 5 : 8);
+
     function makeBox(w, h, d, mat, x, y, z, addEdges = true) {
-      const geo = new THREE.BoxGeometry(w, h, d);
-      const mesh = new THREE.Mesh(geo, mat);
+      const mesh = new THREE.Mesh(UNIT_BOX_GEO, mat);
+      mesh.scale.set(w, h, d);
       mesh.position.set(x, y, z);
-      mesh.castShadow = true;
-      mesh.receiveShadow = true;
-      if (addEdges) {
-        const edges = new THREE.LineSegments(new THREE.EdgesGeometry(geo), edgeMat);
+      const isSignificant = !mat.transparent && ((w * h * d) > 1.2 || (Math.max(w, d) >= 3.0 && h >= 0.25));
+      mesh.castShadow = isSignificant;
+      mesh.receiveShadow = !mat.transparent;
+      if (addEdges && (!isMobileInit || (Math.max(w, h, d) >= 1.2))) {
+        const edges = new THREE.LineSegments(UNIT_BOX_EDGES, edgeMat);
         mesh.add(edges);
       }
       return mesh;
@@ -1105,14 +1159,14 @@
     function makeStrut(p1, p2, w, h, mat, addEdges = true) {
       const vec = new THREE.Vector3().subVectors(p2, p1);
       const len = vec.length();
-      const geo = new THREE.BoxGeometry(w, h, len);
-      const mesh = new THREE.Mesh(geo, mat);
+      const mesh = new THREE.Mesh(UNIT_BOX_GEO, mat);
+      mesh.scale.set(w, h, len);
       mesh.position.copy(p1).add(p2).multiplyScalar(0.5);
       mesh.lookAt(p2);
-      mesh.castShadow = true;
+      mesh.castShadow = !isMobileInit;
       mesh.receiveShadow = true;
-      if (addEdges) {
-        mesh.add(new THREE.LineSegments(new THREE.EdgesGeometry(geo), edgeMat));
+      if (addEdges && !isMobileInit) {
+        mesh.add(new THREE.LineSegments(UNIT_BOX_EDGES, edgeMat));
       }
       return mesh;
     }
@@ -1232,9 +1286,10 @@
       const soil = makeBox(1.25 * scale, 0.18, 1.25 * scale, matSoil, 0, 0.09, 0, false);
       t.add(pit, soil);
 
-      const trunk = new THREE.Mesh(new THREE.CylinderGeometry(0.12 * scale, 0.18 * scale, 2.3 * scale, 6), matBronze);
+      const trunk = new THREE.Mesh(UNIT_CYL_GEO, matBronze);
+      trunk.scale.set(0.15 * scale, 2.3 * scale, 0.15 * scale);
       trunk.position.set(0, 1.15 * scale, 0);
-      trunk.castShadow = true;
+      trunk.castShadow = !isMobileInit;
       t.add(trunk);
 
       const clusters = [
@@ -1244,10 +1299,11 @@
         [0.25, 3.45, 0.35, 0.78, matTreeLight]
       ];
       clusters.forEach(([cx, cy, cz, r, mat]) => {
-        const c = new THREE.Mesh(new THREE.IcosahedronGeometry(r * scale, 1), mat);
+        const c = new THREE.Mesh(UNIT_ICO_GEO, mat);
+        c.scale.setScalar(r * scale);
         c.position.set(cx * scale, cy * scale, cz * scale);
         c.castShadow = true;
-        c.receiveShadow = true;
+        c.receiveShadow = !isMobileInit;
         t.add(c);
       });
       t.position.set(x, yBase, z);
@@ -1258,15 +1314,15 @@
       const g = new THREE.Group();
       g.add(makeBox(w, 0.24, d, matLimestone, x, yBase + 0.12, z, false));
       g.add(makeBox(w - 0.3, 0.26, d - 0.3, matGreen, x, yBase + 0.14, z, false));
-      const count = Math.max(2, Math.floor(Math.max(w, d) / 2.2));
+      const count = Math.max(2, Math.floor(Math.max(w, d) / (isMobileInit ? 3.2 : 2.2)));
       for (let i = 0; i < count; i++) {
         const t = (i + 0.5) / count - 0.5;
         const sx = w >= d ? x + t * (w - 1.2) : x;
         const sz = d > w ? z + t * (d - 1.2) : z;
-        const shrub = new THREE.Mesh(new THREE.IcosahedronGeometry(0.42, 1), i % 2 === 0 ? matTreeLight : matTreeCanopy);
+        const shrub = new THREE.Mesh(UNIT_ICO_GEO, i % 2 === 0 ? matTreeLight : matTreeCanopy);
         shrub.position.set(sx, yBase + 0.44, sz);
-        shrub.scale.set(1.2, 0.72, 1.2);
-        shrub.castShadow = true;
+        shrub.scale.set(0.50, 0.30, 0.50);
+        shrub.castShadow = !isMobileInit;
         g.add(shrub);
       }
       return g;
@@ -1278,13 +1334,16 @@
     function makeScalePerson(x, yBase, z, rotY = 0, accent = false) {
       const p = new THREE.Group();
       const mat = accent ? matPersonAccent : matPersonBody;
-      const legs = new THREE.Mesh(new THREE.CylinderGeometry(0.14, 0.11, 0.85, 8), mat);
+      const legs = new THREE.Mesh(UNIT_CYL_GEO, mat);
+      legs.scale.set(0.13, 0.85, 0.13);
       legs.position.y = 0.425;
-      const torso = new THREE.Mesh(new THREE.CylinderGeometry(0.18, 0.14, 0.62, 8), mat);
+      const torso = new THREE.Mesh(UNIT_CYL_GEO, mat);
+      torso.scale.set(0.16, 0.62, 0.16);
       torso.position.y = 1.15;
-      const head = new THREE.Mesh(new THREE.SphereGeometry(0.13, 10, 8), mat);
+      const head = new THREE.Mesh(UNIT_SPHERE_GEO, mat);
+      head.scale.setScalar(0.13);
       head.position.y = 1.60;
-      legs.castShadow = true; torso.castShadow = true; head.castShadow = true;
+      if (!isMobileInit) { legs.castShadow = true; torso.castShadow = true; head.castShadow = true; }
       p.add(legs, torso, head);
       p.position.set(x, yBase, z);
       p.rotation.y = rotY;
@@ -1299,6 +1358,7 @@
     root.add(groundGroup);
     const siteBase = makeBox(26.36, 0.3, 96.36, matSite, 0, -0.15, 48.18, true);
     siteBase.castShadow = false;
+    siteBase.userData.dynamic = true;
     groundGroup.add(siteBase);
     // Zafar St (South, Z < 0) + sidewalk curb + crosswalk stripes + boulevard trees
     const zafarWalk = makeBox(76, 0.22, 4.0, matCurb, 0, -0.11, -2.0, false);
@@ -1337,27 +1397,37 @@
     const matWheel = new THREE.MeshStandardMaterial({ color: 0x141414, roughness: 0.85 });
     const matHeadlight = new THREE.MeshBasicMaterial({ color: 0xfff5d6 });
     const matTaillight = new THREE.MeshBasicMaterial({ color: 0xd92626 });
+    const carMatCache = new Map();
     function makeArchCar(bodyColor) {
       const car = new THREE.Group();
-      const matBody = new THREE.MeshStandardMaterial({ color: bodyColor, roughness: 0.28, metalness: 0.45, envMapIntensity: 1.1 });
+      let matBody = carMatCache.get(bodyColor);
+      if (!matBody) {
+        matBody = new THREE.MeshStandardMaterial({ color: bodyColor, roughness: 0.28, metalness: 0.45, envMapIntensity: 1.1 });
+        carMatCache.set(bodyColor, matBody);
+      }
       const body = makeBox(4.3, 0.62, 1.82, matBody, 0, 0.48, 0, false);
+      body.castShadow = !isMobileInit;
       const cabin = makeBox(2.25, 0.56, 1.54, matDarkGlass, -0.18, 1.02, 0, false);
       const roof = makeBox(1.85, 0.08, 1.50, matBody, -0.20, 1.31, 0, false);
       car.add(body, cabin, roof);
       [[-1.35, -0.84], [1.35, -0.84], [-1.35, 0.84], [1.35, 0.84]].forEach(([wx, wz]) => {
-        const w = new THREE.Mesh(new THREE.CylinderGeometry(0.32, 0.32, 0.22, 12), matWheel);
+        const w = new THREE.Mesh(UNIT_CYL_GEO, matWheel);
+        w.scale.set(0.32, 0.22, 0.32);
         w.rotation.x = Math.PI / 2;
         w.position.set(wx, 0.32, wz);
         car.add(w);
       });
       // Headlights (+X front) & Taillights (-X rear)
       [-0.62, 0.62].forEach(lz => {
-        const hl = new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.14, 0.26), matHeadlight);
+        const hl = new THREE.Mesh(UNIT_BOX_GEO, matHeadlight);
+        hl.scale.set(0.08, 0.14, 0.26);
         hl.position.set(2.16, 0.52, lz);
-        const tl = new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.14, 0.28), matTaillight);
+        const tl = new THREE.Mesh(UNIT_BOX_GEO, matTaillight);
+        tl.scale.set(0.08, 0.14, 0.28);
         tl.position.set(-2.16, 0.54, lz);
         car.add(hl, tl);
       });
+      car.userData.dynamic = true;
       return car;
     }
 
@@ -1514,17 +1584,17 @@
     plazaGroup.add(makeShrubBed(0.68, 11.80, -12.10, 0.62, 7.65));
     // 6 Retractable Charcoal/Brass Bollards evenly spaced strictly on East Fire Pad curb (Z=0.45)
     [-10.60, -8.92, -7.24, -5.56, -3.88, -2.20].forEach(bx => {
-      const bollard = new THREE.Mesh(new THREE.CylinderGeometry(0.11, 0.11, 0.82, 12), matCharcoalSteel);
+      const bollard = new THREE.Mesh(UNIT_CYL_GEO, matCharcoalSteel);
+      bollard.scale.set(0.11, 0.82, 0.11);
       bollard.position.set(bx, 0.67, 0.45);
-      bollard.castShadow = true;
-      const cap = new THREE.Mesh(new THREE.CylinderGeometry(0.115, 0.115, 0.07, 12), matWarmBrass);
+      bollard.castShadow = !isMobileInit;
+      const cap = new THREE.Mesh(UNIT_CYL_GEO, matWarmBrass);
+      cap.scale.set(0.115, 0.07, 0.115);
       cap.position.set(bx, 1.06, 0.45);
       plazaGroup.add(bollard, cap);
     });
     // Warm architectural landscape uplight accent along West water garden
-    const plazaLight = new THREE.PointLight(0xffd79e, 0.70, 26);
-    plazaLight.position.set(7.3, 2.4, 6.5);
-    plazaGroup.add(plazaLight);
+    const plazaLight = addAccentLight(plazaGroup, 0xffd79e, 0.70, 26, 7.3, 2.4, 6.5);
 
     // Transverse Courtyard: paved limestone walkways with bronze joints + timber lounge decks
     plazaGroup.add(makeBox(25.36, 0.22, 9.9, matLimestone, 0, 0.11, 44.91, false));
@@ -1703,9 +1773,7 @@
     for (let rz = 93.4; rz >= 71.0; rz -= 2.4) {
       baseBlocksGroup.add(makeBox(4.80, 0.10, 0.14, matWarmBrass, 9.58, 4.40, rz, false));
     }
-    const vipPortalGlow = new THREE.PointLight(0xffd79e, 0.75, 20);
-    vipPortalGlow.position.set(9.58, 3.6, 93.0);
-    baseBlocksGroup.add(vipPortalGlow);
+    const vipPortalGlow = addAccentLight(baseBlocksGroup, 0xffd79e, 0.75, 20, 9.58, 3.6, 93.0);
     // North Block Floors +1 to +6 (6 x 4.00m -> Y = 5.40 to 29.40)
     // South face (courtyard): +1/+2 Clear Low-E (winter shadow), +3..+6 BIPV Solar Glass (unobstructed South sun)
     // North face (Naseri & Alborz): Ultra-clear Low-E on ALL floors (zero BIPV)
@@ -1827,9 +1895,7 @@
     // Central Schelling Convergence Table & Warm Lantern Glow
     bridgeGroup.add(makeBox(3.2, 0.78, 5.2, matWood, brX, 14.62, 54.86, false));
     bridgeGroup.add(makeBox(3.4, 0.08, 5.4, matBronze, brX, 15.04, 54.86, false));
-    const bridgeGlow = new THREE.PointLight(0xffdfb8, 0.65, 32);
-    bridgeGlow.position.set(brX, 18.4, 54.86);
-    bridgeGroup.add(bridgeGlow);
+    const bridgeGlow = addAccentLight(bridgeGroup, 0xffdfb8, 0.65, 32, brX, 18.4, 54.86);
 
     // Slim 2.0m East (-X) Bypass Bridge at Floor +2 (Y = 9.40 to 12.80) — Contemporary Charcoal Steel Link
     bridgeGroup.add(makeBox(2.10, 0.28, 29.80, matCharcoalSteel, -10.5, 9.54, 54.86, true));
@@ -1903,9 +1969,7 @@
     upperGroup.add(makeBox(4.80, 0.42, 0.90, matLimestone, -6.80, 29.92, 25.00, false));
     upperGroup.add(makeBox(4.65, 0.06, 0.80, matWood, -6.80, 30.16, 25.00, false));
     upperGroup.add(makeBox(3.40, 0.34, 1.15, matCharcoalSteel, -6.80, 29.88, 23.40, false));
-    const sRoofGlow = new THREE.PointLight(0xffd79e, 0.75, 22);
-    sRoofGlow.position.set(2.0, 32.4, 20.2);
-    upperGroup.add(sRoofGlow);
+    const sRoofGlow = addAccentLight(upperGroup, 0xffd79e, 0.75, 22, 2.0, 32.4, 20.2);
     // 5. Lush Perimeter Shrub Beds & 3 Sculptural Roof Trees (clear of Core 1 & Pavilion)
     upperGroup.add(makeShrubBed(23.4, 1.3, 0, 29.62, 27.95));
     upperGroup.add(makeShrubBed(14.5, 1.2, -4.5, 29.62, 17.25));
@@ -1941,33 +2005,74 @@
       solidShell: matDarkGlass, slabMat: matCharcoalSteel, southFaceMat: matBIPVGlass, northFaceMat: matClearLowE, noMullions: false
     }));
     // Warm Executive Boardroom interior glow visible when kinetic louvers open
-    const boardGlow = new THREE.PointLight(0xffdca8, 0.95, 34);
-    boardGlow.position.set(0, 35.8, 80.06);
-    upperGroup.add(boardGlow);
+    const boardGlow = addAccentLight(upperGroup, 0xffdca8, 0.95, 34, 0, 35.8, 80.06);
 
-    // Dynamic Kinetic Folding/Rotating Louver Skin on +7 (South Z=67.14, North Z=94.48) & +8 (South Z=69.64, North Z=90.48)
-    // At 0% -> panels close flush into a solid obsidian monolith; at 100% -> parametric undulating soft wave revealing BIPV glass!
+    // Dynamic Kinetic Folding/Rotating Louver Skin on +7 & +8 rendered via 2 GPU InstancedMeshes (2 draw calls total vs 264!)
     const kineticPanels = [];
-    function addKineticRow(yCenter, h, zPos, phaseOffset) {
+    function collectKineticRow(yCenter, h, zPos, phaseOffset) {
       const count = 22;
       const totalW = 24.80;
       const step = totalW / count;
       for (let i = 0; i < count; i++) {
         const px = -totalW / 2 + step * (i + 0.5);
-        const pivot = new THREE.Group();
-        pivot.position.set(px, yCenter, zPos);
-        // Main obsidian-charcoal kinetic blade + warm brushed-brass edge reveal
-        const blade = makeBox(step * 0.96, h, 0.14, matCharcoalSteel, 0, 0, 0, true);
-        const brassTrim = makeBox(0.06, h, 0.16, matWarmBrass, step * 0.46, 0, 0, false);
-        pivot.add(blade, brassTrim);
-        upperGroup.add(pivot);
-        kineticPanels.push({ pivot, normX: i / (count - 1), phaseOffset });
+        kineticPanels.push({
+          px, yCenter, zPos,
+          bladeW: step * 0.96,
+          h,
+          brassOffX: step * 0.46,
+          normX: i / (count - 1),
+          phaseOffset
+        });
       }
     }
-    addKineticRow(31.50, 3.95, 67.14, 0.0);  // +7 Courtyard South
-    addKineticRow(31.50, 3.95, 94.48, 0.7);  // +7 Naseri/Alborz North
-    addKineticRow(35.85, 4.25, 69.64, 1.4);  // +8 Boardroom South
-    addKineticRow(35.85, 4.25, 90.48, 2.1);  // +8 Boardroom Alborz North
+    collectKineticRow(31.50, 3.95, 67.14, 0.0);  // +7 Courtyard South
+    collectKineticRow(31.50, 3.95, 94.48, 0.7);  // +7 Naseri/Alborz North
+    collectKineticRow(35.85, 4.25, 69.64, 1.4);  // +8 Boardroom South
+    collectKineticRow(35.85, 4.25, 90.48, 2.1);  // +8 Boardroom Alborz North
+
+    const kineticBladeInst = new THREE.InstancedMesh(UNIT_BOX_GEO, matCharcoalSteel, kineticPanels.length);
+    kineticBladeInst.castShadow = !isMobileInit;
+    kineticBladeInst.receiveShadow = !isMobileInit;
+    kineticBladeInst.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
+    kineticBladeInst.userData.dynamic = true;
+
+    const kineticBrassInst = new THREE.InstancedMesh(UNIT_BOX_GEO, matWarmBrass, kineticPanels.length);
+    kineticBrassInst.castShadow = false;
+    kineticBrassInst.receiveShadow = false;
+    kineticBrassInst.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
+    kineticBrassInst.userData.dynamic = true;
+
+    upperGroup.add(kineticBladeInst, kineticBrassInst);
+
+    const _kMat = new THREE.Matrix4();
+    const _kPos = new THREE.Vector3();
+    const _kQuat = new THREE.Quaternion();
+    const _kScale = new THREE.Vector3();
+    const _kUp = new THREE.Vector3(0, 1, 0);
+    function updateKineticInstances(baseOpen, tNow, waveActive) {
+      for (let i = 0; i < kineticPanels.length; i++) {
+        const p = kineticPanels[i];
+        const waveMod = Math.sin(p.normX * Math.PI * 2.2 + p.phaseOffset + (waveActive ? tNow * 1.1 : 0)) * 0.35;
+        const localOpen = Math.max(0, Math.min(1, baseOpen * (1 + waveMod * (1 - Math.abs(baseOpen - 0.5) * 1.6))));
+        const rotY = localOpen * (Math.PI * 0.47);
+        _kQuat.setFromAxisAngle(_kUp, rotY);
+
+        _kPos.set(p.px, p.yCenter, p.zPos);
+        _kScale.set(p.bladeW, p.h, 0.14);
+        _kMat.compose(_kPos, _kQuat, _kScale);
+        kineticBladeInst.setMatrixAt(i, _kMat);
+
+        const cR = Math.cos(rotY);
+        const sR = Math.sin(rotY);
+        _kPos.set(p.px + p.brassOffX * cR, p.yCenter, p.zPos - p.brassOffX * sR);
+        _kScale.set(0.06, p.h, 0.16);
+        _kMat.compose(_kPos, _kQuat, _kScale);
+        kineticBrassInst.setMatrixAt(i, _kMat);
+      }
+      kineticBladeInst.instanceMatrix.needsUpdate = true;
+      kineticBrassInst.instanceMatrix.needsUpdate = true;
+    }
+    updateKineticInstances(0.55, 0, false);
 
     // Alborz-facing Green Terrace (+8 setback at Z=90.36..94.36)
     upperGroup.add(makeBox(24.8, 0.20, 3.8, matWood, 0, 33.72, 92.36, false));
@@ -2022,9 +2127,7 @@
     upperGroup.add(makeBox(4.80, 0.44, 0.92, matLimestone, -0.90, 38.66, 83.80, false));
     upperGroup.add(makeBox(4.65, 0.06, 0.82, matWood, -0.90, 38.91, 83.80, false));
     upperGroup.add(makeBox(3.20, 0.36, 1.30, matCharcoalSteel, -0.90, 38.62, 81.60, false));
-    const roofGlow = new THREE.PointLight(0xffd79e, 0.85, 24);
-    roofGlow.position.set(-0.60, 41.1, 81.60);
-    upperGroup.add(roofGlow);
+    const roofGlow = addAccentLight(upperGroup, 0xffd79e, 0.85, 24, -0.60, 41.1, 81.60);
     // 4. Linear Alborz Reflecting Mirror Pool along South/East lounge edge (X=-1.80, Z=74.80 — clean reflection & zero clash!)
     upperGroup.add(makeBox(9.20, 0.16, 2.40, matWarmBrass, -1.80, 38.48, 74.80, false));
     upperGroup.add(makeBox(8.86, 0.18, 2.06, matWater, -1.80, 38.50, 74.80, false));
@@ -2041,13 +2144,9 @@
     const facadeGroup = new THREE.Group();
     root.add(facadeGroup);
 
-    const cnGlow1 = new THREE.PointLight(0xffd28e, 1.10, 34);
-    cnGlow1.position.set(2.3, 14.5, 17.0);
-    const cnGlow2 = new THREE.PointLight(0xffd28e, 0.90, 28);
-    cnGlow2.position.set(-7.28, 15.2, 16.0);
-    const entGlow = new THREE.PointLight(0xffd79e, 1.15, 30);
-    entGlow.position.set(2.3, 5.2, 16.2);
-    facadeGroup.add(cnGlow1, cnGlow2, entGlow);
+    const cnGlow1 = addAccentLight(facadeGroup, 0xffd28e, 1.10, 34, 2.3, 14.5, 17.0);
+    const cnGlow2 = addAccentLight(facadeGroup, 0xffd28e, 0.90, 28, -7.28, 15.2, 16.0);
+    const entGlow = addAccentLight(facadeGroup, 0xffd79e, 1.15, 30, 2.3, 5.2, 16.2);
 
     // Cores & Non-Intersecting VIP Spine (Architectural X-Ray Circulation System)
     const coresGroup = new THREE.Group();
@@ -2683,6 +2782,10 @@
       });
       [matSlabCore, matLimestone, matConcrete, matCrown, matCharcoalSteel, matWarmBrass, matGlass, matDarkGlass, matClearLowE, matBIPVGlass, matSite].forEach(m => { m.needsUpdate = true; });
 
+      if (!state.labels) {
+        labelEls.forEach(item => { item.el.style.opacity = '0'; });
+      }
+      markShadowDirty();
 
       updateNarrative(state.step);
 
@@ -2856,7 +2959,8 @@
       );
       const warmth = 1 - Math.sin(t * Math.PI);
       sunLight.color.setRGB(1.0, 0.97 - warmth * 0.22, 0.92 - warmth * 0.42);
-      sunLight.intensity = 0.65 + Math.sin(t * Math.PI) * 0.55;
+      sunLight.intensity = (isMobileInit ? 0.72 : 0.65) + Math.sin(t * Math.PI) * 0.55;
+      markShadowDirty();
 
       const hh = Math.floor(hour);
       const mm = Math.round((hour - hh) * 60);
@@ -2890,13 +2994,140 @@
     });
     updateNeighborOpacity(Number(neighborSlider.value));
 
+    // ==========================================================================
+    // STATIC GEOMETRY & EDGE BATCHING (COLLAPSES ~1,000+ DRAW CALLS -> ~50)
+    // ==========================================================================
+    function optimizeStaticGroup(group) {
+      group.updateMatrixWorld(true);
+      const invGroup = new THREE.Matrix4().copy(group.matrixWorld).invert();
+      const relMat = new THREE.Matrix4();
+
+      const meshBuckets = new Map();
+      const lineBuckets = new Map();
+      const toRemove = [];
+
+      function hasDynamicAncestor(obj) {
+        let cur = obj;
+        while (cur && cur !== group) {
+          if (cur.userData && cur.userData.dynamic) return true;
+          cur = cur.parent;
+        }
+        return false;
+      }
+
+      group.traverse((obj) => {
+        if (obj === group || hasDynamicAncestor(obj)) return;
+        if (obj.isInstancedMesh || obj.isLight) return;
+
+        if (obj.isMesh && obj.geometry && obj.material && !Array.isArray(obj.material)) {
+          const key = `${obj.material.uuid}|${obj.castShadow ? 1 : 0}|${obj.receiveShadow ? 1 : 0}|${obj.renderOrder || 0}`;
+          let b = meshBuckets.get(key);
+          if (!b) {
+            b = { mat: obj.material, castShadow: obj.castShadow, receiveShadow: obj.receiveShadow, renderOrder: obj.renderOrder || 0, items: [] };
+            meshBuckets.set(key, b);
+          }
+          b.items.push(obj);
+        } else if (obj.isLineSegments && obj.geometry && obj.material) {
+          const key = `${obj.material.uuid}|${obj.renderOrder || 0}`;
+          let b = lineBuckets.get(key);
+          if (!b) {
+            b = { mat: obj.material, renderOrder: obj.renderOrder || 0, items: [] };
+            lineBuckets.set(key, b);
+          }
+          b.items.push(obj);
+        }
+      });
+
+      function mergeGeos(geoms, includeNormUV) {
+        let totalVerts = 0;
+        for (let i = 0; i < geoms.length; i++) {
+          totalVerts += geoms[i].attributes.position.count;
+        }
+        const pos = new Float32Array(totalVerts * 3);
+        const norm = includeNormUV ? new Float32Array(totalVerts * 3) : null;
+        const uv = includeNormUV ? new Float32Array(totalVerts * 2) : null;
+        let offset = 0;
+        for (let i = 0; i < geoms.length; i++) {
+          const g = geoms[i];
+          const pAttr = g.attributes.position;
+          const cnt = pAttr.count;
+          pos.set(pAttr.array, offset * 3);
+          if (includeNormUV) {
+            const nAttr = g.attributes.normal;
+            if (nAttr) norm.set(nAttr.array, offset * 3);
+            const uAttr = g.attributes.uv;
+            if (uAttr) uv.set(uAttr.array, offset * 2);
+          }
+          offset += cnt;
+          g.dispose();
+        }
+        const merged = new THREE.BufferGeometry();
+        merged.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+        if (includeNormUV) {
+          merged.setAttribute('normal', new THREE.BufferAttribute(norm, 3));
+          merged.setAttribute('uv', new THREE.BufferAttribute(uv, 2));
+        }
+        merged.computeBoundingSphere();
+        return merged;
+      }
+
+      meshBuckets.forEach((b) => {
+        if (b.items.length < 2) return;
+        const geoms = [];
+        for (let i = 0; i < b.items.length; i++) {
+          const m = b.items[i];
+          relMat.multiplyMatrices(invGroup, m.matrixWorld);
+          const g = m.geometry.index ? m.geometry.toNonIndexed() : m.geometry.clone();
+          if (!g.attributes.normal) g.computeVertexNormals();
+          g.applyMatrix4(relMat);
+          geoms.push(g);
+          toRemove.push(m);
+        }
+        const mergedMesh = new THREE.Mesh(mergeGeos(geoms, true), b.mat);
+        mergedMesh.castShadow = b.castShadow;
+        mergedMesh.receiveShadow = b.receiveShadow;
+        mergedMesh.renderOrder = b.renderOrder;
+        group.add(mergedMesh);
+      });
+
+      lineBuckets.forEach((b) => {
+        if (b.items.length < 1) return;
+        const geoms = [];
+        for (let i = 0; i < b.items.length; i++) {
+          const ls = b.items[i];
+          relMat.multiplyMatrices(invGroup, ls.matrixWorld);
+          const g = ls.geometry.index ? ls.geometry.toNonIndexed() : ls.geometry.clone();
+          g.applyMatrix4(relMat);
+          geoms.push(g);
+          toRemove.push(ls);
+        }
+        const mergedLines = new THREE.LineSegments(mergeGeos(geoms, false), b.mat);
+        mergedLines.renderOrder = b.renderOrder;
+        group.add(mergedLines);
+      });
+
+      for (let i = 0; i < toRemove.length; i++) {
+        const obj = toRemove[i];
+        if (obj.parent) obj.parent.remove(obj);
+      }
+    }
+
+    [groundGroup, neighborsGroup, basementGroup, plazaGroup, solidMassGroup, baseBlocksGroup, bridgeGroup, upperGroup, structGroup].forEach(optimizeStaticGroup);
+    trafficCars.forEach(c => {
+      c.mesh.userData.dynamic = false;
+      optimizeStaticGroup(c.mesh);
+      c.mesh.userData.dynamic = true;
+    });
+
+    let viewW = window.innerWidth;
+    let viewH = window.innerHeight;
     function resize() {
       const main = canvas.parentElement;
-      const w = main.clientWidth;
-      const h = main.clientHeight;
-      renderer.setSize(w, h, false);
-      camera.aspect = w / Math.max(h, 1);
-      camera.fov = (w < h) ? 46 : 36;
+      viewW = main.clientWidth;
+      viewH = main.clientHeight;
+      renderer.setSize(viewW, viewH, false);
+      camera.aspect = viewW / Math.max(viewH, 1);
+      camera.fov = (viewW < viewH) ? 46 : 36;
       camera.updateProjectionMatrix();
     }
     window.addEventListener('resize', resize);
@@ -2921,11 +3152,17 @@
     });
 
     let explodeLerp = 0;
+    let lastKineticPct = -1;
+    let rafId = 0;
     const projVec = new THREE.Vector3();
     const clock = new THREE.Clock();
 
     function animate() {
-      requestAnimationFrame(animate);
+      if (document.hidden) {
+        rafId = 0;
+        return;
+      }
+      rafId = requestAnimationFrame(animate);
       const delta = Math.min(clock.getDelta(), 0.1);
       const camFactor = prefersReduced ? 1 : (1 - Math.pow(1 - 0.12, delta * 60));
       const objFactor = prefersReduced ? 1 : (1 - Math.pow(1 - 0.1, delta * 60));
@@ -2941,10 +3178,12 @@
       updateCameraImmediate();
 
       const targetExplode = state.explode ? 1 : 0;
+      const explodeDelta = Math.abs(targetExplode - explodeLerp);
       explodeLerp += (targetExplode - explodeLerp) * objFactor;
 
       // Animate Step 2 carving ghost (exact voids sliding horizontally straight out along -Z / +Z)
-      if (carveAnim > 0.005) {
+      const isCarving = carveAnim > 0.005;
+      if (isCarving) {
         carveAnim = Math.max(0, carveAnim - delta * 0.75);
         const tOut = 1 - carveAnim;
         const easeOut = 1 - Math.pow(1 - tOut, 3);
@@ -2959,6 +3198,7 @@
         carveGhostGroup.visible = false;
       }
 
+      const isDropping = Math.abs(dropOffsets.plaza) > 0.02 || Math.abs(dropOffsets.bridge) > 0.02 || Math.abs(dropOffsets.upper) > 0.02;
       dropOffsets.plaza *= (1 - objFactor);
       dropOffsets.bridge *= (1 - objFactor);
       dropOffsets.upper *= (1 - objFactor);
@@ -2974,61 +3214,78 @@
       cnGlow2.intensity = 0.90 * fScale;
       entGlow.intensity = 1.15 * fScale;
 
-      // Animate Kinetic Dynamic Facade on North Block +7/+8 (Solid <-> Soft Parametric Wave)
+      // Animate Kinetic Dynamic Facade on North Block +7/+8 (2 GPU InstancedMeshes, zero per-frame DOM thrash)
       const tNow = clock.elapsedTime;
-      const baseOpen = (state.kineticWave && !prefersReduced)
+      const waveLive = state.kineticWave && !prefersReduced;
+      const baseOpen = waveLive
         ? (0.50 + 0.48 * Math.sin(tNow * 0.65))
         : state.kineticOpen;
-      if (state.kineticWave && !prefersReduced) {
-        kineticSlider.value = Math.round(baseOpen * 100);
+      if (waveLive && popLayers.classList.contains('open')) {
         const pct = Math.round(baseOpen * 100);
-        kineticReadout.textContent = pct <= 8 ? 'صلب و بسته' : (pct >= 90 ? 'نرم و شفاف' : `موج زنده ${pct}٪`);
+        if (pct !== lastKineticPct) {
+          lastKineticPct = pct;
+          kineticSlider.value = pct;
+          kineticReadout.textContent = pct <= 8 ? 'صلب و بسته' : (pct >= 90 ? 'نرم و شفاف' : `موج زنده ${pct}٪`);
+        }
       }
-      kineticPanels.forEach(p => {
-        // Parametric wave modulation across facade width (0 when fully closed -> solid monolith; organic soft wave when opening)
-        const waveMod = Math.sin(p.normX * Math.PI * 2.2 + p.phaseOffset + (state.kineticWave ? tNow * 1.1 : 0)) * 0.35;
-        const localOpen = Math.max(0, Math.min(1, baseOpen * (1 + waveMod * (1 - Math.abs(baseOpen - 0.5) * 1.6))));
-        p.pivot.rotation.y = localOpen * (Math.PI * 0.47);
-      });
+      if (upperGroup.visible) {
+        updateKineticInstances(baseOpen, tNow, waveLive);
+      }
 
       // Animate VIP Elevator Cab smoothly between -1 (-2.1m) and +8 (+35.6m)
       if (state.cores) {
-        const tCab = prefersReduced ? 0.85 : (Math.sin(clock.elapsedTime * 0.85) * 0.5 + 0.5);
+        const tCab = prefersReduced ? 0.85 : (Math.sin(tNow * 0.85) * 0.5 + 0.5);
         vipCab.position.y = -2.1 + tCab * 41.6;
       }
 
       // Animate traffic cars smoothly along Zafar & Naseri Streets
       if (!prefersReduced) {
-        trafficCars.forEach(c => {
+        for (let i = 0; i < trafficCars.length; i++) {
+          const c = trafficCars[i];
           c.mesh.position.x += c.dir * c.speed * delta;
           if (c.dir > 0 && c.mesh.position.x > 36) c.mesh.position.x = -36;
           if (c.dir < 0 && c.mesh.position.x < -36) c.mesh.position.x = 36;
-        });
+        }
+      }
+
+      // Only rebuild shadow map when lighting or major geometry actually changed
+      if (shadowDirty || explodeDelta > 0.002 || isDropping || isCarving) {
+        renderer.shadowMap.needsUpdate = true;
+        shadowDirty = false;
       }
 
       renderer.render(scene, camera);
 
-      const w = canvas.clientWidth, h = canvas.clientHeight;
-      labelEls.forEach(item => {
-        if (!state.labels || state.step < item.minStep) {
-          item.el.style.opacity = '0';
-          return;
+      if (state.labels) {
+        for (let i = 0; i < labelEls.length; i++) {
+          const item = labelEls[i];
+          if (state.step < item.minStep) {
+            item.el.style.opacity = '0';
+            continue;
+          }
+          projVec.copy(item.pos);
+          if (item.minStep === 4) projVec.y += explodeLerp * 6 + dropOffsets.bridge;
+          if (item.minStep === 5) projVec.y += explodeLerp * 13 + dropOffsets.upper;
+          projVec.project(camera);
+          if (projVec.z > 1) {
+            item.el.style.opacity = '0';
+            continue;
+          }
+          const sx = (projVec.x * 0.5 + 0.5) * viewW;
+          const sy = (-projVec.y * 0.5 + 0.5) * viewH;
+          item.el.style.transform = `translate3d(${sx.toFixed(1)}px, ${sy.toFixed(1)}px, 0) translate(-50%, -100%)`;
+          item.el.style.opacity = '1';
         }
-        projVec.copy(item.pos);
-        if (item.minStep === 4) projVec.y += explodeLerp * 6 + dropOffsets.bridge;
-        if (item.minStep === 5) projVec.y += explodeLerp * 13 + dropOffsets.upper;
-        projVec.project(camera);
-        if (projVec.z > 1) {
-          item.el.style.opacity = '0';
-          return;
-        }
-        const sx = (projVec.x * 0.5 + 0.5) * w;
-        const sy = (-projVec.y * 0.5 + 0.5) * h;
-        item.el.style.left = sx + 'px';
-        item.el.style.top = sy + 'px';
-        item.el.style.opacity = '1';
-      });
+      }
     }
+
+    document.addEventListener('visibilitychange', () => {
+      if (!document.hidden && !rafId) {
+        clock.getDelta();
+        animate();
+      }
+    });
+
     animate();
   </script>
 </body>

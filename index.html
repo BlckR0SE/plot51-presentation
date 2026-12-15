@@ -2,141 +2,1433 @@
 <html lang="fa" dir="rtl">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>پلاک ۵۱ جردن — ارائه و دیاگرام سه‌بعدی</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>پلاک ۵۱ جردن | مجتمع اداری هلدینگ سرمایه‌گذاری</title>
   <style>
+    /* ==========================================================================
+       LOCAL @FONT-FACE - DORAN FANUM (100% OFFLINE USB ARCHIVE)
+       ========================================================================== */
     @font-face {
       font-family: 'DoranFaNum';
+      font-weight: 100 900;
+      font-style: normal;
+      font-display: swap;
+      src: url('fonts/DoranFaNum-VF.ttf') format('truetype');
+    }
+    @font-face {
+      font-family: 'DoranFaNumStatic';
+      font-weight: 300;
+      font-style: normal;
+      font-display: swap;
+      src: local('Doran FaNum Light'), local('DoranFaNum-Light'),
+           url('fonts/DoranFaNum-Light.ttf') format('truetype');
+    }
+    @font-face {
+      font-family: 'DoranFaNumStatic';
       font-weight: 400;
       font-style: normal;
       font-display: swap;
-      src: url('fonts/DoranFaNum-Regular.ttf') format('truetype');
+      src: local('Doran FaNum'), local('Doran FaNum Regular'), local('DoranFaNum-Regular'),
+           url('fonts/DoranFaNum-Regular.ttf') format('truetype');
     }
     @font-face {
-      font-family: 'DoranFaNum';
+      font-family: 'DoranFaNumStatic';
+      font-weight: 500;
+      font-style: normal;
+      font-display: swap;
+      src: local('Doran FaNum Medium'), local('DoranFaNum-Medium'),
+           url('fonts/DoranFaNum-Medium.ttf') format('truetype');
+    }
+    @font-face {
+      font-family: 'DoranFaNumStatic';
       font-weight: 700;
       font-style: normal;
       font-display: swap;
-      src: url('fonts/DoranFaNum-Bold.ttf') format('truetype');
+      src: local('Doran FaNum Bold'), local('DoranFaNum-Bold'),
+           url('fonts/DoranFaNum-Bold.ttf') format('truetype');
     }
     @font-face {
-      font-family: 'DoranFaNum';
+      font-family: 'DoranFaNumStatic';
+      font-weight: 800;
+      font-style: normal;
+      font-display: swap;
+      src: local('Doran FaNum ExtraBold'), local('DoranFaNum-ExtraBold'),
+           url('fonts/DoranFaNum-ExtraBold.ttf') format('truetype');
+    }
+    @font-face {
+      font-family: 'DoranFaNumStatic';
       font-weight: 900;
       font-style: normal;
       font-display: swap;
-      src: url('fonts/DoranFaNum-Black.ttf') format('truetype');
+      src: local('Doran FaNum Black'), local('DoranFaNum-Black'),
+           url('fonts/DoranFaNum-Black.ttf') format('truetype');
     }
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    /* ==========================================================================
+       DESIGN TOKENS - MONOCHROME ARCHITECTURAL SPECIMEN (0PX GEOMETRY)
+       ========================================================================== */
+    :root {
+      --paper: #F6F6F4;
+      --paper-alt: #EAEAE6;
+      --ink: #0B0B0B;
+      --ink-mid: #4A4A4A;
+      --ink-muted: #6E6E6E;
+      --rule: rgba(11, 11, 11, 0.24);
+      --rule-strong: #0B0B0B;
+      --accent: #8B633F;
+      --accent-bright: #C29B6B;
+      --cut: #C81D25;
+
+      --font-fa: 'DoranFaNum', 'DoranFaNumStatic', 'Tahoma', sans-serif;
+      --font-mono: 'JetBrains Mono', 'Cascadia Mono', 'Consolas', monospace;
+
+      --ease-expo: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-whip: cubic-bezier(0.785, 0.135, 0.15, 0.86);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      border-radius: 0;
+    }
+
+    html {
+      background: var(--paper);
+      color: var(--ink);
+      font-family: var(--font-fa);
+      letter-spacing: 0;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
     body {
-      min-height: 100vh;
-      background: #F6F6F4;
-      color: #0B0B0B;
-      font-family: 'DoranFaNum', sans-serif;
-      display: grid;
-      place-items: center;
-      padding: 32px 20px;
-    }
-    .sheet {
+      min-height: 100dvh;
       width: 100%;
-      max-width: 880px;
-      border: 1.5px solid #0B0B0B;
-      background: #FFFFFF;
-      padding: 48px 44px;
+      display: flex;
+      flex-direction: column;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: var(--font-fa);
+      font-feature-settings: "kern" on, "liga" on, "dlig" on;
+      letter-spacing: 0;
+      overflow-x: clip;
     }
-    .kicker {
-      font-size: 14px;
-      font-weight: 700;
-      color: #6E6E6E;
-      margin-bottom: 10px;
+
+    h1, h2, h3, p, a, span, div {
+      letter-spacing: 0;
     }
-    h1 {
-      font-size: clamp(26px, 4vw, 40px);
-      font-weight: 900;
-      line-height: 1.4;
-      margin-bottom: 14px;
+
+    a {
+      color: inherit;
+      text-decoration: none;
     }
-    .sub {
-      font-size: 17px;
-      line-height: 1.7;
-      color: #4A4A4A;
-      padding-bottom: 28px;
-      border-bottom: 1px solid rgba(11, 11, 11, 0.2);
-      margin-bottom: 28px;
+
+    .en-mono {
+      font-family: var(--font-mono);
+      direction: ltr;
+      unicode-bidi: isolate;
+      letter-spacing: 0.1em;
+      font-variant-numeric: tabular-nums;
     }
-    .links {
+
+    /* ==========================================================================
+       OPENING WHOLE-LINE / WHOLE-BLOCK REVEALS (NO PER-CHARACTER SPLITTING)
+       ========================================================================== */
+    .reveal-mask {
+      display: block;
+      overflow: hidden;
+    }
+
+    .reveal-line {
+      display: block;
+      transform: translateY(108%);
+      animation: lineReveal 0.75s var(--ease-expo) forwards;
+      animation-delay: var(--delay, 0ms);
+    }
+
+    @keyframes lineReveal {
+      from {
+        transform: translateY(108%);
+      }
+      to {
+        transform: translateY(0);
+      }
+    }
+
+    /* ==========================================================================
+       1. TOP EXPOSED SPEC BAR (FULL-WIDTH 4-CELL HAIRLINE GRID)
+       ========================================================================== */
+    .spec-bar {
+      width: 100%;
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
-      gap: 16px;
+      grid-template-columns: 1.25fr 0.85fr 1.35fr 1.05fr;
+      border-bottom: 1px solid var(--rule-strong);
+      background: var(--paper);
     }
-    .card {
+
+    .spec-cell {
+      padding-block: 11px;
+      padding-inline: clamp(14px, 2vw, 28px);
+      font-size: 13px;
+      font-weight: 500;
+      line-height: 1.5;
+      color: var(--ink);
+      border-inline-end: 1px solid var(--rule);
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+      min-width: 0;
+    }
+
+    .spec-cell:last-child {
+      border-inline-end: none;
+      justify-content: flex-end;
+      color: var(--ink-mid);
+      font-size: 11.5px;
+    }
+
+    /* ==========================================================================
+       2. MONUMENTAL TYPOGRAPHIC CONFRONTATION HERO
+       ========================================================================== */
+    .hero-band {
+      width: 100%;
+      border-bottom: 1px solid var(--rule-strong);
+      background: var(--paper);
+      position: relative;
+    }
+
+    .hero-title-zone {
+      padding-block-start: clamp(22px, 3.6vh, 42px);
+      padding-block-end: clamp(18px, 2.8vh, 32px);
+      padding-inline: clamp(16px, 2.6vw, 40px);
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .hero-kicker {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-block-end: clamp(10px, 1.4vh, 18px);
+      font-size: 11.5px;
+      color: var(--ink-muted);
+    }
+
+    .hero-cut-dot {
+      display: inline-block;
+      width: 7px;
+      height: 7px;
+      background: var(--cut);
+      flex-shrink: 0;
+    }
+
+    .hero-h1 {
+      font-size: clamp(2.5rem, 6.8vw, 6.4rem);
+      font-weight: 900;
+      line-height: 1.2;
+      letter-spacing: 0;
+      color: var(--ink);
+    }
+
+    .hero-subgrid {
+      display: grid;
+      grid-template-columns: 1.25fr 1fr;
+      position: relative;
+    }
+
+    .hero-subtitle-cell {
+      padding-block: clamp(18px, 2.6vh, 30px);
+      padding-inline: clamp(16px, 2.6vw, 40px);
+      border-inline-end: 1px solid var(--rule);
+      display: flex;
+      align-items: center;
+      position: relative;
+    }
+
+    .hero-subtitle {
+      font-size: clamp(1.5rem, 3.2vw, 3.1rem);
+      font-weight: 300;
+      line-height: 1.35;
+      color: var(--ink);
+    }
+
+    .hero-brief-cell {
+      padding-block: clamp(18px, 2.6vh, 30px);
+      padding-inline: clamp(16px, 2.6vw, 40px);
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 12px;
-      padding: 22px 20px;
-      border: 1.5px solid #0B0B0B;
-      background: #F6F6F4;
-      color: #0B0B0B;
-      text-decoration: none;
-      transition: background-color 0.2s cubic-bezier(0.25, 1, 0.5, 1), color 0.2s cubic-bezier(0.25, 1, 0.5, 1), transform 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+      gap: 14px;
+      position: relative;
     }
-    .card:hover {
-      background: #0B0B0B;
-      color: #FFFFFF;
-      transform: translate3d(0, -3px, 0);
+
+    .hero-brief-lines {
+      font-size: clamp(13.5px, 1.05vw, 15.5px);
+      font-weight: 400;
+      line-height: 1.85;
+      color: var(--ink-mid);
     }
-    .card .num {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 12px;
-      letter-spacing: 0.14em;
-      opacity: 0.7;
-    }
-    .card h2 {
-      font-size: 21px;
-      font-weight: 900;
-    }
-    .card p {
-      font-size: 14px;
-      line-height: 1.6;
-      opacity: 0.82;
-    }
-    .meta {
-      margin-top: 28px;
-      padding-top: 16px;
-      border-top: 1px solid rgba(11, 11, 11, 0.18);
+
+    .hero-stamp-row {
       display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-block-start: 10px;
+      border-top: 1px solid var(--rule);
+      font-size: 11.5px;
+      color: var(--ink-muted);
+    }
+
+    .hero-stamp-code {
+      color: var(--ink);
+      font-weight: 700;
+    }
+
+    .crosshair {
+      position: absolute;
+      inset-block-start: -9px;
+      inset-inline-start: -7px;
+      width: 14px;
+      height: 18px;
+      display: grid;
+      place-items: center;
+      font-family: var(--font-mono);
+      font-size: 13px;
+      line-height: 1;
+      color: var(--cut);
+      background: var(--paper);
+      user-select: none;
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    /* ==========================================================================
+       3. EXPOSED FULL-WIDTH TYPOGRAPHIC CATALOG TABLE
+       ========================================================================== */
+    .catalog-section {
+      width: 100%;
+      flex: 1 0 auto;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .catalog-header {
+      width: 100%;
+      display: grid;
+      grid-template-columns: minmax(290px, 1.55fr) minmax(240px, 1.75fr) 195px 120px 76px;
+      padding-block: 10px;
+      padding-inline: clamp(16px, 2.6vw, 40px);
+      border-bottom: 1px solid var(--rule);
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--ink-muted);
+      background: var(--paper);
+    }
+
+    .catalog-header-cell:last-child {
+      text-align: end;
+    }
+
+    .catalog-list {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      flex: 1 0 auto;
+    }
+
+    .catalog-row {
+      position: relative;
+      width: 100%;
+      flex: 1 0 auto;
+      display: grid;
+      grid-template-columns: minmax(290px, 1.55fr) minmax(240px, 1.75fr) 195px 120px 76px;
+      align-items: center;
+      padding-block: clamp(18px, 2.8vh, 30px);
+      padding-inline: clamp(16px, 2.6vw, 40px);
+      border-bottom: 1px solid var(--rule-strong);
+      background: var(--paper);
+      color: var(--ink);
+      transition: background-color 50ms linear, color 50ms linear;
+      cursor: pointer;
+      outline: none;
+    }
+
+    .catalog-row::before {
+      content: "";
+      position: absolute;
+      inset-block: 0;
+      inset-inline-start: 0;
+      width: 4px;
+      background: var(--cut);
+      transform: scaleY(0);
+      transform-origin: center;
+      transition: transform 80ms linear;
+    }
+
+    .catalog-row:hover,
+    .catalog-row:focus-visible,
+    .catalog-row.is-active {
+      background: var(--ink);
+      color: var(--paper);
+    }
+
+    .catalog-row:hover::before,
+    .catalog-row:focus-visible::before,
+    .catalog-row.is-active::before {
+      transform: scaleY(1);
+    }
+
+    .row-main {
+      display: grid;
+      grid-template-columns: 70px 1fr;
+      align-items: baseline;
+      gap: 10px;
+      padding-inline-end: 18px;
+      min-width: 0;
+    }
+
+    .row-index {
+      font-size: clamp(15px, 1.25vw, 19px);
+      font-weight: 700;
+      color: var(--accent);
+      font-variant-numeric: tabular-nums;
+      transition: color 50ms linear;
+    }
+
+    .catalog-row:hover .row-index,
+    .catalog-row:focus-visible .row-index,
+    .catalog-row.is-active .row-index {
+      color: var(--accent-bright);
+    }
+
+    .row-title {
+      font-size: clamp(1.2rem, 1.9vw, 1.75rem);
+      font-weight: 800;
+      line-height: 1.4;
+      color: inherit;
+    }
+
+    .row-scope {
+      padding-inline-end: 18px;
+      font-size: clamp(13.5px, 1.05vw, 15.5px);
+      font-weight: 400;
+      line-height: 1.7;
+      color: var(--ink-mid);
+      transition: color 50ms linear;
+    }
+
+    .catalog-row:hover .row-scope,
+    .catalog-row:focus-visible .row-scope,
+    .catalog-row.is-active .row-scope {
+      color: rgba(246, 246, 244, 0.8);
+    }
+
+    .row-type {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--ink-muted);
+      transition: color 50ms linear;
+    }
+
+    .catalog-row:hover .row-type,
+    .catalog-row:focus-visible .row-type,
+    .catalog-row.is-active .row-type {
+      color: rgba(246, 246, 244, 0.72);
+    }
+
+    .row-spec {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--ink);
+      transition: color 50ms linear;
+    }
+
+    .catalog-row:hover .row-spec,
+    .catalog-row:focus-visible .row-spec,
+    .catalog-row.is-active .row-spec {
+      color: var(--paper);
+    }
+
+    .row-arrow {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      color: var(--ink);
+      transition: color 50ms linear;
+    }
+
+    .row-arrow svg {
+      width: 22px;
+      height: 22px;
+      display: block;
+      transition: transform 220ms var(--ease-expo);
+    }
+
+    [dir="rtl"] .row-arrow svg {
+      transform: scaleX(-1);
+    }
+
+    .catalog-row:hover .row-arrow svg,
+    .catalog-row:focus-visible .row-arrow svg,
+    .catalog-row.is-active .row-arrow svg {
+      color: var(--paper);
+    }
+
+    [dir="rtl"] .catalog-row:hover .row-arrow svg,
+    [dir="rtl"] .catalog-row:focus-visible .row-arrow svg,
+    [dir="rtl"] .catalog-row.is-active .row-arrow svg {
+      transform: scaleX(-1) translateX(8px);
+    }
+
+    /* ==========================================================================
+       4. SECONDARY RAW ARCHIVE LEDGER (PDF & RVT)
+       ========================================================================== */
+    .archive-ledger {
+      width: 100%;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      background: var(--paper-alt);
+      border-bottom: 1px solid var(--rule-strong);
+    }
+
+    .archive-row {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding-block: 16px;
+      padding-inline: clamp(16px, 2.6vw, 40px);
+      border-inline-end: 1px solid var(--rule-strong);
+      background: var(--paper-alt);
+      color: var(--ink);
+      transition: background-color 50ms linear, color 50ms linear;
+      cursor: pointer;
+      outline: none;
+    }
+
+    .archive-row:last-child {
+      border-inline-end: none;
+    }
+
+    .archive-row:hover,
+    .archive-row:focus-visible,
+    .archive-row.is-active {
+      background: var(--ink);
+      color: var(--paper);
+    }
+
+    .archive-lead {
+      display: flex;
+      align-items: baseline;
+      gap: 16px;
       flex-wrap: wrap;
+    }
+
+    .archive-index {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--accent);
+      transition: color 50ms linear;
+    }
+
+    .archive-row:hover .archive-index,
+    .archive-row:focus-visible .archive-index,
+    .archive-row.is-active .archive-index {
+      color: var(--accent-bright);
+    }
+
+    .archive-title {
+      font-size: 16px;
+      font-weight: 700;
+    }
+
+    .archive-file {
+      font-size: 12px;
+      color: var(--ink-muted);
+      transition: color 50ms linear;
+    }
+
+    .archive-row:hover .archive-file,
+    .archive-row:focus-visible .archive-file,
+    .archive-row.is-active .archive-file {
+      color: rgba(246, 246, 244, 0.72);
+    }
+
+    .archive-action {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      color: var(--ink-mid);
+      transition: color 50ms linear;
+    }
+
+    .archive-row:hover .archive-action,
+    .archive-row:focus-visible .archive-action,
+    .archive-row.is-active .archive-action {
+      color: var(--paper);
+    }
+
+    .archive-action svg {
+      width: 16px;
+      height: 16px;
+      transition: transform 200ms var(--ease-expo);
+    }
+
+    [dir="rtl"] .archive-action svg.icon-arrow {
+      transform: scaleX(-1);
+    }
+
+    [dir="rtl"] .archive-row:hover .archive-action svg.icon-arrow,
+    [dir="rtl"] .archive-row:focus-visible .archive-action svg.icon-arrow,
+    [dir="rtl"] .archive-row.is-active .archive-action svg.icon-arrow {
+      transform: scaleX(-1) translateX(5px);
+    }
+
+    /* ==========================================================================
+       5. BOTTOM EXPOSED COLOPHON STRIP
+       ========================================================================== */
+    .colophon {
+      width: 100%;
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      background: var(--paper);
+    }
+
+    .colophon-cell {
+      padding-block: 11px;
+      padding-inline: clamp(14px, 2vw, 28px);
+      border-inline-end: 1px solid var(--rule);
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--ink-mid);
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+    }
+
+    .colophon-cell:last-child {
+      border-inline-end: none;
+      justify-content: flex-end;
+      color: var(--ink);
+      font-weight: 700;
+    }
+
+    /* ==========================================================================
+       6. FLOATING CONTACT-SHEET SPECIMEN PLATE (FINE POINTER DESKTOP ONLY)
+       ========================================================================== */
+    .specimen-stage {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 500;
+      display: none;
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .specimen-stage {
+        display: block;
+      }
+    }
+
+    .specimen-plate {
+      position: fixed;
+      inset-block-start: 0;
+      inset-inline-start: 0;
+      width: 310px;
+      border: 1px solid var(--ink);
+      background: var(--paper);
+      padding: 8px;
+      pointer-events: none;
+      clip-path: inset(100% 0 0 0);
+      opacity: 0;
+      transition: clip-path 0.42s var(--ease-expo), opacity 0.18s linear;
+      will-change: transform, clip-path;
+    }
+
+    .specimen-plate.is-open {
+      clip-path: inset(0 0 0 0);
+      opacity: 1;
+    }
+
+    .plate-tick {
+      position: absolute;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      line-height: 1;
+      color: var(--cut);
+      z-index: 4;
+      background: var(--paper);
+      padding: 0 2px;
+    }
+
+    .plate-tick--tl { inset-block-start: -6px; inset-inline-start: -5px; }
+    .plate-tick--tr { inset-block-start: -6px; inset-inline-end: -5px; }
+    .plate-tick--bl { inset-block-end: -6px; inset-inline-start: -5px; }
+    .plate-tick--br { inset-block-end: -6px; inset-inline-end: -5px; }
+
+    .specimen-media {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 3 / 2;
+      overflow: hidden;
+      border: 1px solid var(--rule);
+      background: var(--paper);
+    }
+
+    .specimen-graphic {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+      opacity: 0;
+      clip-path: inset(100% 0 0 0);
+      transition: clip-path 0.36s var(--ease-expo), opacity 0.18s linear;
+      z-index: 1;
+    }
+
+    .specimen-graphic.is-visible {
+      opacity: 1;
+      clip-path: inset(0 0 0 0);
+      z-index: 2;
+    }
+
+    .specimen-graphic svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .specimen-cut-line {
+      position: absolute;
+      inset-block-start: 0;
+      inset-inline-start: 14px;
+      width: 1px;
+      height: 100%;
+      background: rgba(200, 29, 37, 0.42);
+      z-index: 3;
+      pointer-events: none;
+    }
+
+    .specimen-meta {
+      margin-block-start: 8px;
+      padding-block-start: 6px;
+      border-top: 1px solid var(--rule);
+      display: flex;
+      align-items: center;
       justify-content: space-between;
       gap: 8px;
-      font-size: 14px;
-      color: #555;
+    }
+
+    .specimen-stamp {
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--ink);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .specimen-num {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--cut);
+      flex-shrink: 0;
+    }
+
+    /* ==========================================================================
+       7. TACTILE PAGE EXIT CURTAIN WIPE (200MS)
+       ========================================================================== */
+    .exit-curtain {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: var(--ink);
+      pointer-events: none;
+      clip-path: inset(100% 0 0 0);
+      transition: clip-path 200ms var(--ease-whip);
+    }
+
+    .exit-curtain.is-closing {
+      pointer-events: auto;
+      clip-path: inset(0 0 0 0);
+    }
+
+    /* ==========================================================================
+       8. RESPONSIVE TABLET & MOBILE STACKING (<= 900PX)
+       ========================================================================== */
+    @media (max-width: 900px) {
+      .specimen-stage {
+        display: none !important;
+      }
+
+      .spec-bar {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .spec-cell:nth-child(2n) {
+        border-inline-end: none;
+      }
+
+      .spec-cell:nth-child(1),
+      .spec-cell:nth-child(2) {
+        border-bottom: 1px solid var(--rule);
+      }
+
+      .spec-cell:last-child {
+        justify-content: flex-start;
+      }
+
+      .hero-subgrid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-subtitle-cell {
+        border-inline-end: none;
+        border-bottom: 1px solid var(--rule);
+      }
+
+      .crosshair {
+        display: none;
+      }
+
+      .catalog-header {
+        display: none;
+      }
+
+      .catalog-row {
+        grid-template-columns: 1fr auto;
+        grid-template-areas:
+          "main arrow"
+          "scope scope"
+          "type spec";
+        gap: 10px 14px;
+        padding-block: 20px;
+      }
+
+      .row-main {
+        grid-area: main;
+        grid-template-columns: 52px 1fr;
+        padding-inline-end: 0;
+      }
+
+      .row-arrow {
+        grid-area: arrow;
+      }
+
+      .row-scope {
+        grid-area: scope;
+        padding-inline-end: 0;
+      }
+
+      .row-type {
+        grid-area: type;
+        justify-self: start;
+      }
+
+      .row-spec {
+        grid-area: spec;
+        justify-self: end;
+      }
+
+      .archive-ledger {
+        grid-template-columns: 1fr;
+      }
+
+      .archive-row {
+        border-inline-end: none;
+        border-bottom: 1px solid var(--rule-strong);
+      }
+
+      .archive-row:last-child {
+        border-bottom: none;
+      }
+
+      .colophon {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .colophon-cell:nth-child(2n) {
+        border-inline-end: none;
+      }
+
+      .colophon-cell:nth-child(1),
+      .colophon-cell:nth-child(2) {
+        border-bottom: 1px solid var(--rule);
+      }
+
+      .colophon-cell:last-child {
+        justify-content: flex-start;
+      }
+    }
+
+    @media (max-width: 520px) {
+      .spec-bar,
+      .colophon {
+        grid-template-columns: 1fr;
+      }
+
+      .spec-cell,
+      .colophon-cell {
+        border-inline-end: none;
+        border-bottom: 1px solid var(--rule);
+      }
+
+      .spec-cell:last-child,
+      .colophon-cell:last-child {
+        border-bottom: none;
+      }
+    }
+
+    /* ==========================================================================
+       9. REDUCED MOTION & PRINT OVERRIDES
+       ========================================================================== */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        opacity: 1 !important;
+        transform: none !important;
+        clip-path: none !important;
+        transition: none !important;
+        animation: none !important;
+      }
+      .specimen-plate,
+      .exit-curtain {
+        display: none !important;
+      }
+    }
+
+    @media print {
+      *, *::before, *::after {
+        opacity: 1 !important;
+        transform: none !important;
+        clip-path: none !important;
+        transition: none !important;
+        animation: none !important;
+      }
+      .specimen-stage,
+      .exit-curtain {
+        display: none !important;
+      }
+      body {
+        background: #FFFFFF;
+        color: #0B0B0B;
+      }
     }
   </style>
 </head>
 <body>
-  <main class="sheet">
-    <div class="kicker">پروژه نهایی معماری // پلاک ۵۱ جردن</div>
-    <h1>مجتمع اداری هلدینگ سرمایه‌گذاری با رویکرد نظریه بازی‌ها</h1>
-    <p class="sub">نسخه وب فایل‌های ارائه و دیاگرام حجمی سه‌بعدی پلاک ۵۱ (بین خیابان‌های ظفر و ناصری).</p>
 
-    <div class="links">
-      <a class="card" href="slides-bw-editorial.html">
-        <span class="num">01 // SLIDES</span>
-        <h2>اسلایدهای ارائه (ادیتوریال)</h2>
-        <p>۲۱ اسلاید تحلیلی و نظریه بازی‌ها با انیمیشن و خروجی چاپ</p>
-      </a>
+  <!-- 1. TOP EXPOSED SPEC BAR -->
+  <header class="spec-bar" aria-label="مشخصات پرونده پروژه">
+    <div class="spec-cell">
+      <span class="reveal-mask"><span class="reveal-line" style="--delay: 20ms;">دانشگاه آزاد اسلامی واحد تهران شمال</span></span>
+    </div>
+    <div class="spec-cell">
+      <span class="reveal-mask"><span class="reveal-line" style="--delay: 60ms;">پروژه نهایی معماری</span></span>
+    </div>
+    <div class="spec-cell">
+      <span class="reveal-mask"><span class="reveal-line" style="--delay: 100ms;">پلاک ۵۱ جردن (بین خیابان‌های ظفر و ناصری)</span></span>
+    </div>
+    <div class="spec-cell">
+      <span class="reveal-mask"><span class="reveal-line" style="--delay: 140ms;"><bdi dir="ltr" class="en-mono">PLOT 51 · 35.7692°N 51.4148°E</bdi></span></span>
+    </div>
+  </header>
 
-      <a class="card" href="%D9%BE%D9%84%D8%A7%DA%A9%2051%20%D8%AF%DB%8C%D8%A7%DA%AF%D8%B1%D8%A7%D9%85%20%D8%AD%D8%AC%D9%85%DB%8C.html">
-        <span class="num">02 // 3D DIAGRAM</span>
-        <h2>دیاگرام حجمی سه‌بعدی</h2>
-        <p>مدل تعاملی توده‌گذاری، حیاط عرضی، نورگیری و سیرکولاسیون VIP</p>
-      </a>
+  <!-- 2. MONUMENTAL TYPOGRAPHIC CONFRONTATION HERO -->
+  <section class="hero-band" aria-labelledby="projectTitle">
+    <div class="hero-title-zone">
+      <div class="hero-kicker">
+        <span class="hero-cut-dot" aria-hidden="true"></span>
+        <span class="reveal-mask"><span class="reveal-line" style="--delay: 80ms;"><bdi dir="ltr" class="en-mono">ARCHITECTURAL MONOGRAPH · THESIS ARCHIVE</bdi></span></span>
+      </div>
+      <h1 id="projectTitle" class="hero-h1">
+        <span class="reveal-mask"><span class="reveal-line" style="--delay: 120ms;">مجتمع اداری هلدینگ سرمایه‌گذاری</span></span>
+      </h1>
     </div>
 
-    <div class="meta">
-      <span>دانشجو: محسن مهرور // استاد راهنما: دکتر کیا</span>
-      <span>دانشگاه آزاد تهران شمال</span>
+    <div class="hero-subgrid">
+      <div class="hero-subtitle-cell">
+        <p class="hero-subtitle">
+          <span class="reveal-mask"><span class="reveal-line" style="--delay: 200ms;">با رویکرد نظریه بازی‌ها</span></span>
+        </p>
+      </div>
+
+      <div class="hero-brief-cell">
+        <span class="crosshair" aria-hidden="true">+</span>
+        <p class="hero-brief-lines">
+          <span class="reveal-mask"><span class="reveal-line" style="--delay: 260ms;">تبیین ساختار فضایی و توده‌گذاری دو بلوک در زمینی دو بر به مساحت ۲٬۵۴۰ مترمربع در بافت اداری جردن.</span></span>
+          <span class="reveal-mask"><span class="reveal-line" style="--delay: 320ms;">ساماندهی حیاط عرضی، پلازای ظفر و دسترسی‌های جداگانه بر پایه ماتریس تعامل و تعادل فضایی.</span></span>
+        </p>
+        <div class="hero-stamp-row">
+          <span>مدارک تعاملی و نسخه وب پروژه</span>
+          <span class="hero-stamp-code"><bdi dir="ltr" class="en-mono">INDEX [01 / 02]</bdi></span>
+        </div>
+      </div>
     </div>
+  </section>
+
+  <!-- 3. EXPOSED FULL-WIDTH TYPOGRAPHIC CATALOG TABLE -->
+  <main class="catalog-section" aria-label="فهرست مدارک اصلی پروژه">
+    <div class="catalog-header" aria-hidden="true">
+      <div class="catalog-header-cell">فهرست مدارک تعاملی</div>
+      <div class="catalog-header-cell">شرح محتوا</div>
+      <div class="catalog-header-cell">گونه ارائه</div>
+      <div class="catalog-header-cell">مشخصه</div>
+      <div class="catalog-header-cell">ورود</div>
+    </div>
+
+    <nav class="catalog-list" aria-label="مدارک تعاملی">
+      <a class="catalog-row"
+         href="slides-bw-editorial.html"
+         data-key="1"
+         data-num="[۰۱]"
+         data-graphic="slides"
+         data-plate="PLATE 01 · 21 SLIDES &amp; GAME THEORY">
+        <div class="row-main">
+          <span class="row-index">[۰۱]</span>
+          <h2 class="row-title">اسلایدهای ارائه و تحلیل نظریه بازی‌ها</h2>
+        </div>
+        <p class="row-scope">۲۱ اسلاید تحلیلی، مبانی نظریه بازی‌ها، اقلیم، ضوابط و خروجی چاپ</p>
+        <span class="row-type"><bdi dir="ltr" class="en-mono">EDITORIAL SLIDES</bdi></span>
+        <span class="row-spec">۲۱ فریم</span>
+        <span class="row-arrow" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+            <path d="M5 12H19M13 6L19 12L13 18" />
+          </svg>
+        </span>
+      </a>
+
+      <a class="catalog-row"
+         href="%D9%BE%D9%84%D8%A7%DA%A9%2051%20%D8%AF%DB%8C%D8%A7%DA%AF%D8%B1%D8%A7%D9%85%20%D8%AD%D8%AC%D9%85%DB%8C.html"
+         data-key="2"
+         data-num="[۰۲]"
+         data-graphic="massing"
+         data-plate="PLATE 02 · 3D MASSING &amp; COURTYARD">
+        <div class="row-main">
+          <span class="row-index">[۰۲]</span>
+          <h2 class="row-title">مونوگراف و دیاگرام حجمی سه‌بعدی</h2>
+        </div>
+        <p class="row-scope">مدل تعاملی توده‌گذاری، حیاط عرضی، نورگیری و سیرکولاسیون <bdi dir="ltr" class="en-mono">VIP</bdi></p>
+        <span class="row-type"><bdi dir="ltr" class="en-mono">3D MONOGRAPH</bdi></span>
+        <span class="row-spec">حجم تعاملی</span>
+        <span class="row-arrow" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+            <path d="M5 12H19M13 6L19 12L13 18" />
+          </svg>
+        </span>
+      </a>
+    </nav>
   </main>
+
+  <!-- 4. BOTTOM EXPOSED COLOPHON STRIP -->
+  <footer class="colophon" aria-label="شناسنامه پایانی">
+    <div class="colophon-cell">دانشجو: محسن مهرور</div>
+    <div class="colophon-cell">استاد راهنما: دکتر کیا</div>
+    <div class="colophon-cell">تهران، جردن، پلاک ۵۱</div>
+    <div class="colophon-cell">کلیدهای ۱ و ۲ برای ورود سریع</div>
+  </footer>
+
+  <!-- FLOATING CONTACT-SHEET SPECIMEN PLATE (DESKTOP FINE POINTER ONLY) -->
+  <aside class="specimen-stage" dir="ltr" aria-hidden="true">
+    <div class="specimen-plate" id="specimenPlate">
+      <span class="plate-tick plate-tick--tl">+</span>
+      <span class="plate-tick plate-tick--tr">+</span>
+      <span class="plate-tick plate-tick--bl">+</span>
+      <span class="plate-tick plate-tick--br">+</span>
+      <div class="specimen-media">
+        <!-- PLATE 01: 21-SLIDE EDITORIAL STORYBOARD & GAME THEORY EQUILIBRIUM MATRIX -->
+        <div class="specimen-graphic is-visible" data-plate-id="slides">
+          <svg viewBox="0 0 300 200" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="دیاگرام ۲۱ اسلاید و ماتریس نظریه بازی‌ها">
+            <rect width="300" height="200" fill="#F6F6F4"/>
+            <!-- Subtle drafting grid -->
+            <path d="M0 100H300M150 0V200" stroke="#0B0B0B" stroke-opacity="0.08" stroke-width="0.75"/>
+            <!-- Top Band: 21 Miniature Editorial Slide Frames (7x3) -->
+            <text x="16" y="17" fill="#6E6E6E" font-family="JetBrains Mono, Consolas, monospace" font-size="7" letter-spacing="1.2">DECK SEQUENCE · 21 FRAMES</text>
+            <text x="284" y="17" fill="#C81D25" font-family="JetBrains Mono, Consolas, monospace" font-size="7" text-anchor="end">01..21</text>
+            <g stroke="#0B0B0B" stroke-width="0.8">
+              <!-- Row 1 (7 slides) -->
+              <rect x="16" y="24" width="33" height="19" fill="#0B0B0B"/>
+              <line x1="20" y1="31" x2="38" y2="31" stroke="#F6F6F4" stroke-width="1.2"/>
+              <line x1="20" y1="36" x2="31" y2="36" stroke="#C81D25" stroke-width="1"/>
+              <rect x="55" y="24" width="33" height="19" fill="#EAEAE6"/>
+              <rect x="94" y="24" width="33" height="19" fill="#F6F6F4"/>
+              <rect x="133" y="24" width="33" height="19" fill="#EAEAE6"/>
+              <rect x="172" y="24" width="33" height="19" fill="#F6F6F4"/>
+              <rect x="211" y="24" width="33" height="19" fill="#EAEAE6"/>
+              <rect x="250" y="24" width="34" height="19" fill="#F6F6F4"/>
+              <!-- Row 2 (7 slides) -->
+              <rect x="16" y="48" width="33" height="19" fill="#F6F6F4"/>
+              <rect x="55" y="48" width="33" height="19" fill="#F6F6F4"/>
+              <rect x="94" y="48" width="33" height="19" fill="#EAEAE6"/>
+              <rect x="133" y="48" width="33" height="19" fill="#8B633F" fill-opacity="0.22" stroke="#8B633F"/>
+              <rect x="172" y="48" width="33" height="19" fill="#F6F6F4"/>
+              <rect x="211" y="48" width="33" height="19" fill="#F6F6F4"/>
+              <rect x="250" y="48" width="34" height="19" fill="#EAEAE6"/>
+              <!-- Row 3 (7 slides) -->
+              <rect x="16" y="72" width="33" height="19" fill="#EAEAE6"/>
+              <rect x="55" y="72" width="33" height="19" fill="#F6F6F4"/>
+              <rect x="94" y="72" width="33" height="19" fill="#F6F6F4"/>
+              <rect x="133" y="72" width="33" height="19" fill="#EAEAE6"/>
+              <rect x="172" y="72" width="33" height="19" fill="#F6F6F4"/>
+              <rect x="211" y="72" width="33" height="19" fill="#0B0B0B" fill-opacity="0.1"/>
+              <rect x="250" y="72" width="34" height="19" fill="#0B0B0B"/>
+              <rect x="254" y="76" width="12" height="11" fill="none" stroke="#F6F6F4" stroke-width="0.7"/>
+            </g>
+            <!-- Divider -->
+            <line x1="16" y1="103" x2="284" y2="103" stroke="#0B0B0B" stroke-width="1"/>
+            <!-- Bottom Band: Game Theory 2x2 Strategic Matrix & Schelling Point -->
+            <g transform="translate(16, 114)">
+              <text x="0" y="9" fill="#0B0B0B" font-family="JetBrains Mono, Consolas, monospace" font-size="7.5" font-weight="700">GAME THEORY · EQUILIBRIUM</text>
+              <text x="0" y="22" fill="#6E6E6E" font-family="JetBrains Mono, Consolas, monospace" font-size="6.5">COOPERATION vs PRIVACY</text>
+              <line x1="0" y1="33" x2="112" y2="33" stroke="#0B0B0B" stroke-opacity="0.22" stroke-width="0.8"/>
+              <text x="0" y="47" fill="#4A4A4A" font-family="JetBrains Mono, Consolas, monospace" font-size="6.5">NASH / SCHELLING AXIS</text>
+              <text x="0" y="60" fill="#8B633F" font-family="JetBrains Mono, Consolas, monospace" font-size="6.5">SWOT · TOWS · 4 LAYERS</text>
+              <rect x="0" y="69" width="76" height="4" fill="#0B0B0B"/>
+              <rect x="76" y="69" width="24" height="4" fill="#C81D25"/>
+            </g>
+            <!-- Crisp 2x2 Matrix Diagram -->
+            <g transform="translate(164, 113)">
+              <rect x="0" y="0" width="120" height="72" fill="#EAEAE6" stroke="#0B0B0B" stroke-width="1"/>
+              <line x1="60" y1="0" x2="60" y2="72" stroke="#0B0B0B" stroke-width="0.9"/>
+              <line x1="0" y1="36" x2="120" y2="36" stroke="#0B0B0B" stroke-width="0.9"/>
+              <!-- Equilibrium Cell Highlight -->
+              <rect x="60" y="0" width="60" height="36" fill="#0B0B0B"/>
+              <circle cx="90" cy="18" r="7" stroke="#C81D25" stroke-width="1.3"/>
+              <circle cx="90" cy="18" r="2.2" fill="#F6F6F4"/>
+              <!-- Converging dashed vectors -->
+              <line x1="30" y1="18" x2="80" y2="18" stroke="#8B633F" stroke-width="1" stroke-dasharray="2.5 2"/>
+              <line x1="90" y1="54" x2="90" y2="27" stroke="#8B633F" stroke-width="1" stroke-dasharray="2.5 2"/>
+              <text x="14" y="21" fill="#4A4A4A" font-family="JetBrains Mono, Consolas, monospace" font-size="7">(2, 1)</text>
+              <text x="14" y="57" fill="#6E6E6E" font-family="JetBrains Mono, Consolas, monospace" font-size="7">(0, 0)</text>
+              <text x="76" y="57" fill="#4A4A4A" font-family="JetBrains Mono, Consolas, monospace" font-size="7">(1, 2)</text>
+            </g>
+          </svg>
+        </div>
+
+        <!-- PLATE 02: AXONOMETRIC 3D MASSING & TRANSVERSE COURTYARD DIAGRAM (PLOT 51) -->
+        <div class="specimen-graphic" data-plate-id="massing">
+          <svg viewBox="0 0 300 200" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="دیاگرام حجمی سه‌بعدی پلاک ۵۱ و حیاط عرضی">
+            <rect width="300" height="200" fill="#F6F6F4"/>
+            <!-- Isometric reference lines -->
+            <g stroke="#0B0B0B" stroke-opacity="0.09" stroke-width="0.7">
+              <line x1="18" y1="138" x2="172" y2="62"/>
+              <line x1="58" y1="158" x2="212" y2="82"/>
+              <line x1="98" y1="178" x2="252" y2="102"/>
+              <line x1="42" y1="106" x2="196" y2="182"/>
+              <line x1="102" y1="76" x2="256" y2="152"/>
+            </g>
+            <!-- Site Boundary Plinth (26.36m x 96.36m) -->
+            <polygon points="36,138 176,68 260,110 120,180" fill="#EAEAE6" stroke="#0B0B0B" stroke-width="1.15"/>
+            <!-- Zafar Southern Plaza Hatch -->
+            <polygon points="36,138 72,120 156,162 120,180" fill="#8B633F" fill-opacity="0.16" stroke="#8B633F" stroke-width="0.85" stroke-dasharray="3 2"/>
+            <!-- Transverse Courtyard Void (Center between blocks) -->
+            <polygon points="104,104 140,86 224,128 188,146" fill="#8B633F" fill-opacity="0.22" stroke="#8B633F" stroke-width="1"/>
+            <!-- NORTH BLOCK (Naseri / VIP Side) -->
+            <polygon points="140,34 176,16 260,58 224,76" fill="#FFFFFF" stroke="#0B0B0B" stroke-width="1.15"/>
+            <polygon points="140,34 224,76 224,128 140,86" fill="#E3E1DA" stroke="#0B0B0B" stroke-width="1.15"/>
+            <polygon points="224,76 260,58 260,110 224,128" fill="#0B0B0B" stroke="#0B0B0B" stroke-width="1.15"/>
+            <!-- Floor slab lines on North Block -->
+            <path d="M140 47L224 89M140 60L224 102M140 73L224 115" stroke="#0B0B0B" stroke-opacity="0.35" stroke-width="0.7"/>
+            <path d="M224 89L260 71M224 102L260 84M224 115L260 97" stroke="#F6F6F4" stroke-opacity="0.35" stroke-width="0.7"/>
+            <!-- VIP Circulation Core Spine (Crimson highlight on North Block) -->
+            <polygon points="196,26 212,18 226,25 210,33" fill="#C81D25"/>
+            <line x1="210" y1="33" x2="210" y2="112" stroke="#C81D25" stroke-width="1.6"/>
+            <!-- SOUTH BLOCK (Zafar Side) -->
+            <polygon points="72,68 108,50 192,92 156,110" fill="#FFFFFF" stroke="#0B0B0B" stroke-width="1.15"/>
+            <polygon points="72,68 156,110 156,162 72,120" fill="#EAEAE6" stroke="#0B0B0B" stroke-width="1.15"/>
+            <polygon points="156,110 192,92 192,144 156,162" fill="#2A2A28" stroke="#0B0B0B" stroke-width="1.15"/>
+            <!-- Floor slab lines on South Block -->
+            <path d="M72 81L156 123M72 94L156 136M72 107L156 149" stroke="#0B0B0B" stroke-opacity="0.35" stroke-width="0.7"/>
+            <path d="M156 123L192 105M156 136L192 118M156 149L192 131" stroke="#F6F6F4" stroke-opacity="0.3" stroke-width="0.7"/>
+            <!-- Sun Penetration Rays into Transverse Courtyard -->
+            <path d="M132 16L164 106M148 16L180 106" stroke="#8B633F" stroke-width="1" stroke-dasharray="2.5 2"/>
+            <circle cx="164" cy="106" r="2.2" fill="#8B633F"/>
+            <!-- Technical Architectural Labels -->
+            <text x="16" y="18" fill="#0B0B0B" font-family="JetBrains Mono, Consolas, monospace" font-size="7.5" font-weight="700">AXONOMETRIC MASSING · 2 BLOCKS</text>
+            <text x="16" y="30" fill="#8B633F" font-family="JetBrains Mono, Consolas, monospace" font-size="6.8">26.36m × 96.36m · 2,540 m²</text>
+            <text x="16" y="189" fill="#6E6E6E" font-family="JetBrains Mono, Consolas, monospace" font-size="6.8">ZAFAR PLAZA</text>
+            <text x="284" y="189" fill="#C81D25" font-family="JetBrains Mono, Consolas, monospace" font-size="6.8" text-anchor="end">VIP CORE · NASERI</text>
+          </svg>
+        </div>
+        <div class="specimen-cut-line"></div>
+      </div>
+      <div class="specimen-meta">
+        <bdi dir="ltr" class="specimen-stamp en-mono" id="specimenCode">PLATE 01 · 21 SLIDES &amp; GAME THEORY</bdi>
+        <span class="specimen-num" id="specimenNum" dir="rtl">[۰۱]</span>
+      </div>
+    </div>
+  </aside>
+
+  <!-- TACTILE PAGE EXIT WIPE -->
+  <div class="exit-curtain" id="exitCurtain" aria-hidden="true"></div>
+
+  <script>
+    (() => {
+      const catalogRows = Array.from(document.querySelectorAll('.catalog-row'));
+      const allDeliverables = Array.from(document.querySelectorAll('.catalog-row, .archive-row'));
+      const plate = document.getElementById('specimenPlate');
+      const specimenGraphics = Array.from(document.querySelectorAll('.specimen-graphic'));
+      const codeEl = document.getElementById('specimenCode');
+      const numEl = document.getElementById('specimenNum');
+      const curtain = document.getElementById('exitCurtain');
+
+      const reducedMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+      const finePointerQuery = window.matchMedia('(hover: hover) and (pointer: fine)');
+
+      let isNavigating = false;
+      let activeIndex = -1;
+      let currentGraphicId = 'slides';
+
+      // Reset curtain on browser back/forward cache restore
+      window.addEventListener('pageshow', () => {
+        isNavigating = false;
+        if (curtain) {
+          curtain.classList.remove('is-closing');
+        }
+      });
+
+      function navigateWithWipe(link) {
+        if (!link || isNavigating) return;
+        const href = link.getAttribute('href');
+        if (!href) return;
+
+        if (link.hasAttribute('download')) {
+          link.click();
+          return;
+        }
+
+        if (reducedMotionQuery.matches || !curtain) {
+          window.location.href = href;
+          return;
+        }
+
+        isNavigating = true;
+        curtain.classList.add('is-closing');
+        window.setTimeout(() => {
+          window.location.href = href;
+        }, 200);
+      }
+
+      // Pointer-following specimen plate state
+      const plateState = {
+        open: false,
+        rafId: 0,
+        lastTime: 0,
+        curX: 0,
+        curY: 0,
+        targetX: 0,
+        targetY: 0
+      };
+
+      function clampPlateTarget(x, y) {
+        const vw = window.innerWidth;
+        const vh = window.innerHeight;
+        const pw = plate ? plate.offsetWidth || 310 : 310;
+        const ph = plate ? plate.offsetHeight || 256 : 256;
+        const margin = 16;
+        const offset = 28;
+
+        let tx = x + offset;
+        if (tx + pw > vw - margin) {
+          tx = x - pw - offset;
+        }
+        tx = Math.max(margin, Math.min(vw - pw - margin, tx));
+
+        let ty = y - ph * 0.45;
+        ty = Math.max(margin, Math.min(vh - ph - margin, ty));
+
+        return { tx, ty };
+      }
+
+      function swapSpecimenContent(row) {
+        if (!row || !plate) return;
+        const nextGraphic = row.dataset.graphic || '';
+        const nextCode = row.dataset.plate || '';
+        const nextNum = row.dataset.num || '';
+
+        if (codeEl) codeEl.textContent = nextCode;
+        if (numEl) numEl.textContent = nextNum;
+
+        if (nextGraphic && nextGraphic !== currentGraphicId) {
+          currentGraphicId = nextGraphic;
+          specimenGraphics.forEach((graphic) => {
+            graphic.classList.toggle('is-visible', graphic.dataset.plateId === nextGraphic);
+          });
+        }
+      }
+
+      function tickPlate(now) {
+        if (!plateState.open || document.hidden || !finePointerQuery.matches || reducedMotionQuery.matches) {
+          plateState.rafId = 0;
+          plateState.lastTime = 0;
+          return;
+        }
+
+        const dt = plateState.lastTime ? Math.min(0.05, (now - plateState.lastTime) / 1000) : 1 / 60;
+        plateState.lastTime = now;
+
+        const alpha = 1 - Math.pow(1 - 0.14, dt * 60);
+        plateState.curX += (plateState.targetX - plateState.curX) * alpha;
+        plateState.curY += (plateState.targetY - plateState.curY) * alpha;
+
+        plate.style.transform = `translate3d(${plateState.curX.toFixed(1)}px, ${plateState.curY.toFixed(1)}px, 0)`;
+        plateState.rafId = window.requestAnimationFrame(tickPlate);
+      }
+
+      function openPlateForRow(row, clientX, clientY) {
+        if (!plate || !finePointerQuery.matches || reducedMotionQuery.matches) return;
+        swapSpecimenContent(row);
+
+        const { tx, ty } = clampPlateTarget(clientX, clientY);
+        if (!plateState.open) {
+          plateState.curX = tx;
+          plateState.curY = ty;
+          plate.style.transform = `translate3d(${tx.toFixed(1)}px, ${ty.toFixed(1)}px, 0)`;
+        }
+        plateState.targetX = tx;
+        plateState.targetY = ty;
+        plateState.open = true;
+        plate.classList.add('is-open');
+
+        if (!plateState.rafId && !document.hidden) {
+          plateState.lastTime = 0;
+          plateState.rafId = window.requestAnimationFrame(tickPlate);
+        }
+      }
+
+      function closePlate() {
+        plateState.open = false;
+        if (plate) {
+          plate.classList.remove('is-open');
+        }
+        if (plateState.rafId) {
+          window.cancelAnimationFrame(plateState.rafId);
+          plateState.rafId = 0;
+          plateState.lastTime = 0;
+        }
+      }
+
+      document.addEventListener('visibilitychange', () => {
+        if (document.hidden) {
+          closePlate();
+        }
+      });
+
+      function setActiveRow(index, showPreview) {
+        allDeliverables.forEach((el, idx) => {
+          el.classList.toggle('is-active', idx === index);
+        });
+        activeIndex = index;
+
+        if (showPreview && index >= 0 && index < catalogRows.length) {
+          const row = catalogRows[index];
+          const rect = row.getBoundingClientRect();
+          openPlateForRow(row, rect.left + rect.width * 0.28, rect.top + rect.height * 0.5);
+        } else if (index >= catalogRows.length) {
+          closePlate();
+        }
+      }
+
+      catalogRows.forEach((row, index) => {
+        row.addEventListener('pointerenter', (e) => {
+          setActiveRow(index, false);
+          openPlateForRow(row, e.clientX, e.clientY);
+        });
+
+        row.addEventListener('pointermove', (e) => {
+          if (!plateState.open) {
+            openPlateForRow(row, e.clientX, e.clientY);
+            return;
+          }
+          const { tx, ty } = clampPlateTarget(e.clientX, e.clientY);
+          plateState.targetX = tx;
+          plateState.targetY = ty;
+        });
+
+        row.addEventListener('pointerleave', () => {
+          row.classList.remove('is-active');
+          closePlate();
+        });
+
+        row.addEventListener('focus', () => {
+          setActiveRow(index, false);
+        });
+
+        row.addEventListener('blur', () => {
+          row.classList.remove('is-active');
+        });
+      });
+
+      allDeliverables.forEach((link) => {
+        link.addEventListener('click', (e) => {
+          if (e.button !== 0 || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) {
+            return;
+          }
+          if (link.hasAttribute('download')) {
+            return;
+          }
+          e.preventDefault();
+          navigateWithWipe(link);
+        });
+      });
+
+      const keyMap = {
+        '1': 0, '۱': 0,
+        '2': 1, '۲': 1
+      };
+
+      window.addEventListener('keydown', (e) => {
+        if (e.ctrlKey || e.metaKey || e.altKey) return;
+
+        if (Object.prototype.hasOwnProperty.call(keyMap, e.key)) {
+          e.preventDefault();
+          const targetIdx = keyMap[e.key];
+          const targetRow = catalogRows[targetIdx];
+          if (targetRow) {
+            setActiveRow(targetIdx, false);
+            targetRow.focus({ preventScroll: true });
+            navigateWithWipe(targetRow);
+          }
+          return;
+        }
+
+        if (e.key === 'ArrowDown') {
+          e.preventDefault();
+          const next = activeIndex < allDeliverables.length - 1 ? activeIndex + 1 : 0;
+          setActiveRow(next, true);
+          allDeliverables[next].focus({ preventScroll: true });
+          return;
+        }
+
+        if (e.key === 'ArrowUp') {
+          e.preventDefault();
+          const prev = activeIndex > 0 ? activeIndex - 1 : allDeliverables.length - 1;
+          setActiveRow(prev, true);
+          allDeliverables[prev].focus({ preventScroll: true });
+          return;
+        }
+
+        if (e.key === 'Escape') {
+          closePlate();
+          if (activeIndex >= 0 && allDeliverables[activeIndex]) {
+            allDeliverables[activeIndex].classList.remove('is-active');
+            allDeliverables[activeIndex].blur();
+          }
+          activeIndex = -1;
+          return;
+        }
+
+        if (e.key === 'Enter' && activeIndex >= 0 && allDeliverables[activeIndex]) {
+          if (document.activeElement === allDeliverables[activeIndex]) {
+            e.preventDefault();
+            navigateWithWipe(allDeliverables[activeIndex]);
+          }
+        }
+      });
+    })();
+  </script>
 </body>
 </html>
