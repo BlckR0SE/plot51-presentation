@@ -2,11 +2,11 @@
 <html lang="fa" dir="rtl">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>پلان‌های وکتوری ۱:۱ زیرزمین — پلاک ۵۱ جردن | نسخه ادیتوریال</title>
   <style>
     /* ==========================================================================
-       LOCAL @FONT-FACE — DORAN FANUM (MATCHING SLIDES-BW-EDITORIAL)
+       LOCAL @FONT-FACE — DORAN FANUM (OFFLINE RELATIVE FONTS)
        ========================================================================== */
     @font-face {
       font-family: 'DoranFaNum';
@@ -14,7 +14,7 @@
       font-style: normal;
       font-display: swap;
       src: local('Doran FaNum Light'), local('DoranFaNum-Light'),
-           url('file:///C:/Users/Mohsen/AppData/Local/Microsoft/Windows/Fonts/DoranFaNum-Light.ttf') format('truetype');
+           url('fonts/DoranFaNum-Light.ttf') format('truetype');
     }
     @font-face {
       font-family: 'DoranFaNum';
@@ -22,7 +22,7 @@
       font-style: normal;
       font-display: swap;
       src: local('Doran FaNum'), local('Doran FaNum Regular'), local('DoranFaNum-Regular'),
-           url('file:///C:/Users/Mohsen/AppData/Local/Microsoft/Windows/Fonts/DoranFaNum-Regular.ttf') format('truetype');
+           url('fonts/DoranFaNum-Regular.ttf') format('truetype');
     }
     @font-face {
       font-family: 'DoranFaNum';
@@ -30,7 +30,7 @@
       font-style: normal;
       font-display: swap;
       src: local('Doran FaNum Medium'), local('DoranFaNum-Medium'),
-           url('file:///C:/Users/Mohsen/AppData/Local/Microsoft/Windows/Fonts/DoranFaNum-Medium.ttf') format('truetype');
+           url('fonts/DoranFaNum-Medium.ttf') format('truetype');
     }
     @font-face {
       font-family: 'DoranFaNum';
@@ -38,7 +38,7 @@
       font-style: normal;
       font-display: swap;
       src: local('Doran FaNum Bold'), local('DoranFaNum-Bold'),
-           url('file:///C:/Users/Mohsen/AppData/Local/Microsoft/Windows/Fonts/DoranFaNum-Bold.ttf') format('truetype');
+           url('fonts/DoranFaNum-Bold.ttf') format('truetype');
     }
     @font-face {
       font-family: 'DoranFaNum';
@@ -46,7 +46,7 @@
       font-style: normal;
       font-display: swap;
       src: local('Doran FaNum ExtraBold'), local('DoranFaNum-ExtraBold'),
-           url('file:///C:/Users/Mohsen/AppData/Local/Microsoft/Windows/Fonts/DoranFaNum-ExtraBold.ttf') format('truetype');
+           url('fonts/DoranFaNum-ExtraBold.ttf') format('truetype');
     }
     @font-face {
       font-family: 'DoranFaNum';
@@ -54,7 +54,7 @@
       font-style: normal;
       font-display: swap;
       src: local('Doran FaNum Black'), local('DoranFaNum-Black'),
-           url('file:///C:/Users/Mohsen/AppData/Local/Microsoft/Windows/Fonts/DoranFaNum-Black.ttf') format('truetype');
+           url('fonts/DoranFaNum-Black.ttf') format('truetype');
     }
 
     /* ==========================================================================
@@ -117,9 +117,11 @@
       display: grid;
       grid-template-columns: 328px 1fr;
       grid-template-rows: 58px 1fr;
-      width: 100vw;
+      width: 100%;
       height: 100vh;
+      height: 100dvh;
       background: var(--bg-paper);
+      overflow: hidden;
     }
 
     /* ==========================================================================
@@ -553,28 +555,52 @@
     @media (max-width: 960px) {
       #app {
         grid-template-columns: 1fr;
-        grid-template-rows: auto 1fr 270px;
+        grid-template-rows: auto 1fr minmax(140px, 30dvh);
       }
       header {
         flex-direction: column;
         align-items: stretch;
-        padding: 10px 14px 0;
-        gap: 8px;
+        padding: max(8px, env(safe-area-inset-top, 0px)) 12px 0;
+        gap: 6px;
+        height: auto;
       }
       .floor-tabs {
         border-inline-start: none;
         border-top: 1px solid var(--line-hair);
         overflow-x: auto;
+        scrollbar-width: none;
+        -webkit-overflow-scrolling: touch;
       }
-      .tab-btn { padding: 8px 12px; flex: 1; }
+      .floor-tabs::-webkit-scrollbar { display: none; }
+      .tab-btn { padding: 8px 12px; flex: 1 0 auto; white-space: nowrap; }
       aside {
         grid-row: 3;
         border-inline-end: none;
         border-top: 1px solid var(--line-solid);
+        padding-bottom: env(safe-area-inset-bottom, 0px);
       }
       .brand-sub, .rail-left, .dim-bar { display: none; }
-      .hud-top { top: 12px; inset-inline: 12px; }
-      .hud-strip { bottom: 12px; inset-inline: 12px; }
+      .hud-top { top: 10px; inset-inline: 10px; gap: 6px; flex-wrap: wrap; }
+      .hud-strip { bottom: 10px; inset-inline: 10px; flex-wrap: wrap; gap: 6px; }
+    }
+
+    @media (max-width: 520px) {
+      .brand-tag { display: none; }
+      .brand h1 { font-size: 13.5px; line-height: 1.4; }
+      .hud-card { max-width: 100%; }
+      .hud-card h2 { font-size: 12px; }
+    }
+
+    @media (max-width: 960px) and (max-height: 520px) {
+      #app {
+        grid-template-columns: 230px 1fr;
+        grid-template-rows: auto 1fr;
+      }
+      aside {
+        grid-row: 2;
+        border-top: none;
+        border-inline-end: 1px solid var(--line-solid);
+      }
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -1549,8 +1575,20 @@
       return { z: uOrig / S, x: vOrig / S };
     }
 
-    // Pan & Zoom + Ruler Interaction
-    let panning = false, lastX = 0, lastY = 0;
+    // Pan & Zoom (Desktop Mouse + Mobile Two-Finger Pinch) + Ruler Interaction
+    svg.style.touchAction = 'none';
+    const activePts = new Map();
+    let panning = false, lastX = 0, lastY = 0, pinchDist = 0;
+
+    function getPinch() {
+      const pts = Array.from(activePts.values());
+      return {
+        dist: Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y),
+        mx: (pts[0].x + pts[1].x) * 0.5,
+        my: (pts[0].y + pts[1].y) * 0.5
+      };
+    }
+
     svg.addEventListener('pointerdown', (e) => {
       if (state.rulerMode) {
         const m = clientToMeters(e.clientX, e.clientY);
@@ -1559,13 +1597,38 @@
         renderRuler();
         return;
       }
-      panning = true; lastX = e.clientX; lastY = e.clientY;
-      svg.classList.add('panning');
+      activePts.set(e.pointerId, { x: e.clientX, y: e.clientY });
       svg.setPointerCapture(e.pointerId);
+      if (activePts.size === 1) {
+        panning = true; lastX = e.clientX; lastY = e.clientY;
+        svg.classList.add('panning');
+      } else if (activePts.size === 2) {
+        panning = false;
+        pinchDist = getPinch().dist;
+      }
     });
     svg.addEventListener('pointermove', (e) => {
       const m = clientToMeters(e.clientX, e.clientY);
       document.getElementById('cursor-coords').textContent = `Z: ${m.z.toFixed(2)}m | X: ${m.x.toFixed(2)}m`;
+      if (!activePts.has(e.pointerId)) return;
+      activePts.set(e.pointerId, { x: e.clientX, y: e.clientY });
+      if (activePts.size === 2) {
+        const p = getPinch();
+        if (pinchDist > 4) {
+          const factor = pinchDist / Math.max(p.dist, 4);
+          const rect = svg.getBoundingClientRect();
+          const mx = state.vb.x + ((p.mx - rect.left) / rect.width) * state.vb.w;
+          const my = state.vb.y + ((p.my - rect.top) / rect.height) * state.vb.h;
+          const nw = Math.max(120, Math.min(2400, state.vb.w * factor));
+          const nh = nw * (state.vb.h / state.vb.w);
+          state.vb.x = mx - ((mx - state.vb.x) / state.vb.w) * nw;
+          state.vb.y = my - ((my - state.vb.y) / state.vb.h) * nh;
+          state.vb.w = nw; state.vb.h = nh;
+          applyViewBox();
+        }
+        pinchDist = p.dist;
+        return;
+      }
       if (!panning) return;
       const rect = svg.getBoundingClientRect();
       const dx = (e.clientX - lastX) * (state.vb.w / rect.width);
@@ -1574,7 +1637,19 @@
       lastX = e.clientX; lastY = e.clientY;
       applyViewBox();
     });
-    svg.addEventListener('pointerup', () => { panning = false; svg.classList.remove('panning'); });
+    function endSvgPointer(e) {
+      activePts.delete(e.pointerId);
+      if (activePts.size === 1) {
+        const rem = Array.from(activePts.values())[0];
+        lastX = rem.x; lastY = rem.y;
+        panning = true;
+      } else if (activePts.size === 0) {
+        panning = false;
+        svg.classList.remove('panning');
+      }
+    }
+    svg.addEventListener('pointerup', endSvgPointer);
+    svg.addEventListener('pointercancel', endSvgPointer);
 
     svg.addEventListener('wheel', (e) => {
       e.preventDefault();

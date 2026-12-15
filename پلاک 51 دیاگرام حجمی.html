@@ -2,7 +2,7 @@
 <html lang="fa" dir="rtl">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>پلاک ۵۱ — مونوگراف سه‌بعدی مجتمع اداری جردن</title>
   <script src="js/three.min.js"></script>
   <style>
@@ -609,12 +609,29 @@
     }
 
     @media (max-width: 960px) {
-      .stage-top { inset-inline: 12px; top: 12px; }
+      :root { --tb-h: 72px; }
+      .stage-top {
+        inset-inline: 10px;
+        top: max(10px, env(safe-area-inset-top, 0px));
+        gap: 8px;
+        align-items: center;
+      }
       .exhibit-sub { display: none; }
-      .t-btn { padding: 7px 10px; font-size: 10.5px; }
+      .top-tools {
+        max-width: 100%;
+        overflow-x: auto;
+        scrollbar-width: none;
+        -webkit-overflow-scrolling: touch;
+      }
+      .top-tools::-webkit-scrollbar { display: none; }
+      .t-btn { padding: 8px 11px; font-size: 11px; min-height: 36px; flex-shrink: 0; }
+      .cinema-exit {
+        top: max(12px, env(safe-area-inset-top, 0px));
+        inset-inline-end: 12px;
+      }
       .spine {
         top: auto;
-        bottom: 72px;
+        bottom: calc(var(--tb-h) + env(safe-area-inset-bottom, 0px));
         inset-inline: 0;
         width: 100%;
         flex-direction: row;
@@ -622,22 +639,61 @@
         border-inline-end: none;
         border-top: 1px solid var(--hair);
       }
-      body.is-cinema .spine { transform: translateY(150px); }
+      body.is-cinema .spine { transform: translateY(180px); }
       .spine-brand, .spine-scale { display: none; }
       .step-tabs { flex-direction: row; }
-      .step-btn { padding: 6px 3px; border-top: none; border-inline-end: 1px solid var(--hair); }
+      .step-btn { padding: 7px 3px; border-top: none; border-inline-end: 1px solid var(--hair); min-height: 40px; justify-content: center; }
+      .step-btn:last-child { border-bottom: none; border-inline-end: none; }
       .st-num { font-size: 14px; }
       .st-title { font-size: 8.5px; }
       .step-btn::before { width: 100%; height: 2px; top: 0; bottom: auto; transform: scaleX(0); }
       .step-btn.active::before { transform: scaleX(1); }
-      .titleblock { inset-inline-start: 0; height: 72px; flex-direction: column; }
+      .titleblock {
+        inset-inline-start: 0;
+        height: calc(var(--tb-h) + env(safe-area-inset-bottom, 0px));
+        padding-bottom: env(safe-area-inset-bottom, 0px);
+        flex-direction: column;
+      }
       .tb-narrative { padding: 5px 12px; }
-      .tb-narrative h1 { font-size: 13px; }
+      .tb-narrative h1 { font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
       .tb-narrative p { display: none; }
-      .tb-controls { border-inline-start: none; border-top: 1px solid var(--hair); overflow-x: auto; height: 34px; }
-      .cam-btn { padding: 0 11px; font-size: 10.5px; }
-      .nav-btn { padding: 0 12px; font-size: 11px; }
-      .drawer { width: 100%; bottom: 0; }
+      .tb-controls {
+        border-inline-start: none;
+        border-top: 1px solid var(--hair);
+        overflow-x: auto;
+        scrollbar-width: none;
+        -webkit-overflow-scrolling: touch;
+        height: 36px;
+      }
+      .tb-controls::-webkit-scrollbar { display: none; }
+      .cam-btn { padding: 0 11px; font-size: 10.5px; flex-shrink: 0; }
+      .nav-btn { padding: 0 12px; font-size: 11px; flex-shrink: 0; }
+      .drawer {
+        width: 100%;
+        bottom: 0;
+        z-index: 40;
+        padding-top: max(18px, env(safe-area-inset-top, 0px));
+        padding-bottom: max(22px, env(safe-area-inset-bottom, 0px));
+      }
+    }
+
+    @media (max-width: 540px) {
+      .exhibit-meta { display: none; }
+      .stage-top { justify-content: flex-end; }
+      .top-tools { width: 100%; }
+      .t-btn { flex: 1 0 auto; text-align: center; padding: 8px 8px; }
+      .st-title { display: none; }
+      .step-btn { padding: 9px 4px; }
+      .st-num { font-size: 15px; }
+    }
+
+    @media (max-width: 960px) and (max-height: 500px) {
+      :root { --tb-h: 38px; }
+      .tb-narrative { display: none; }
+      .tb-controls { border-top: none; height: 38px; }
+      .st-title { display: none; }
+      .step-btn { padding: 5px 4px; min-height: 32px; }
+      .st-num { font-size: 13px; }
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -3131,6 +3187,7 @@
       camera.updateProjectionMatrix();
     }
     window.addEventListener('resize', resize);
+    window.addEventListener('orientationchange', () => setTimeout(resize, 120));
     if (window.ResizeObserver) {
       new ResizeObserver(resize).observe(canvas.parentElement);
     }
