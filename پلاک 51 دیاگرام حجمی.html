@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>پلاک ۵۱ — مونوگراف سه‌بعدی مجتمع اداری جردن</title>
   <script src="js/three.min.js"></script>
+  <script>if (typeof THREE === "undefined") { document.write('<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"><\/script>'); }</script>
   <style>
     /* ==========================================================================
        LOCAL @FONT-FACE — DORAN VARIABLE FONT (font1403@)
@@ -766,7 +767,7 @@
     <footer class="titleblock">
       <div class="tb-narrative" id="step-info">
         <span class="reveal-line"><h1 id="info-title">نورپردازی معماری و مدل نهایی پلاک ۵۱</h1></span>
-        <span class="reveal-line"><p id="info-text">تکمیل صحنه با نورپردازی دراماتیک دره شلینگ و ورودی قیف چوبی، در کنار کل مجموعه پلازا، پل دیاگرید، پوسته داینامیک و روف‌گاردن.</p></span>
+        <span class="reveal-line"><p id="info-text">تکمیل صحنه با نورپردازی دره شلینگ، نمای دوپوسته بازشو Naco ظفر با سایه‌بان ۶۰ سم، BIPV جبهه آفتاب‌گیر و بام سبز عایق بدون پنل بامی.</p></span>
       </div>
       <div class="tb-controls">
         <div class="cam-group" role="group" aria-label="زاویه‌های دوربین">
@@ -806,7 +807,7 @@
     </div>
     <div class="kinetic-box">
       <div class="kinetic-head">
-        <span>پوسته داینامیک هیئت‌مدیره (+۷/+۸)</span>
+        <span>پوسته داینامیک (+۷/+۸) و لوور Naco ظفر</span>
         <span class="kinetic-val" id="kinetic-readout">موج نیمه‌باز ۵۵٪</span>
       </div>
       <input type="range" id="kinetic-slider" class="kinetic-slider" min="0" max="100" value="55" aria-label="باز و بسته‌شدن پوسته داینامیک هیئت‌مدیره" />
@@ -860,7 +861,7 @@
       <div class="sec-label"><span>راهنمای رنگ‌بندی</span><span class="en-mono">KEY</span></div>
       <div class="legend">
         <div class="leg-row"><span class="swatch" style="background:#EAE5DA"></span><span>بلوک جنوبی و شمالی (شرکت‌های زیرمجموعه)</span></div>
-        <div class="leg-row"><span class="swatch" style="background:#1D1E21"></span><span>پل دیاگرید ذغالی شلینگ + دره شلینگ و پوسته دودی ظفر</span></div>
+        <div class="leg-row"><span class="swatch" style="background:#1D1E21"></span><span>پل دیاگرید شلینگ + دوپوسته بازشو Naco (۹۰ سم) و سایه‌بان ۶۰ سم</span></div>
         <div class="leg-row"><span class="swatch" style="background:#0B0B0B"></span><span>تاج داینامیک (+۷/+۸) + BIPV (فقط جبهه‌های آفتاب‌گیر جنوب)</span></div>
         <div class="leg-row"><span class="swatch" style="background:#C81D25"></span><span>لابی VIP تراز ۱- و شاخه عمودی غیرمتقاطع</span></div>
         <div class="leg-row"><span class="swatch" style="background:#2D6A4F"></span><span>حیاط عرضی، گودال باغچه و بام سبز</span></div>
@@ -1206,7 +1207,6 @@
     const matBasement = new THREE.MeshStandardMaterial({ color: 0x999790, roughness: 0.85, transparent: true, opacity: 0.28, depthWrite: false });
     const matNeighbor = new THREE.MeshStandardMaterial({ color: 0xdad8d0, roughness: 0.92, transparent: true, opacity: 0.32, depthWrite: false });
     const matCore = new THREE.MeshStandardMaterial({ color: 0x2f5d8c, roughness: 0.45, transparent: true, opacity: 0.78 });
-    const matPV = new THREE.MeshStandardMaterial({ color: 0x1a2433, roughness: 0.16, metalness: 0.72, envMapIntensity: 1.3 });
     const edgeMat = new THREE.LineBasicMaterial({ color: 0x0b0b0b, transparent: true, opacity: 0.22 });
 
     // Shared Unit Geometries (eliminates hundreds of duplicate VBO allocations)
@@ -1729,10 +1729,138 @@
     const baseBlocksGroup = new THREE.Group();
     root.add(baseBlocksGroup);
     // === SOUTH BLOCK: LOCKED SCHELLING CANYON + UMBRA VEIL (+2..+6) + 4 GROUND/ENTRANCE (+0/+1) OPTIONS ===
-    const matSmokedMesh = new THREE.MeshStandardMaterial({
-      color: 0x3b3834, roughness: 0.42, metalness: 0.48,
-      transparent: true, opacity: 0.72
+    // Operable Double-Skin Facade Helper (90 cm cavity Z=15.06..15.96 + Kinetic Naco louvers + 60 cm overhangs + animated bottom/top dampers)
+    const matNacoGlass = makeGlassMat({
+      color: 0x2c3c48, roughness: 0.06, metalness: 0.34,
+      transparent: true, opacity: 0.74, reflectivity: 0.98, clearcoat: 1.0, clearcoatRoughness: 0.03, envMapIntensity: 1.6
     });
+    const nacoDynamicBatches = [];
+    function addZafarDoubleSkinBay(targetGroup, xCenter, width, yBottom, floorsCount, includeDustIntake, includeRoofExhaust) {
+      const zOuter = 15.06;
+      const zCavity = 15.51;
+      const zOverhang = 14.76;
+      const totalH = floorsCount * 4.00;
+      const cols = Math.max(3, Math.round(width / 1.8));
+      const stepX = width / cols;
+      // Vertical charcoal-steel structural mullions + bronze louver-carrier channels
+      for (let i = 0; i <= cols; i++) {
+        const mx = (xCenter - width / 2) + i * stepX;
+        targetGroup.add(makeBox(0.10, totalH, 0.16, matCharcoalSteel, mx, yBottom + totalH / 2, zOuter, false));
+        targetGroup.add(makeBox(0.04, totalH, 0.18, matBronze, mx, yBottom + totalH / 2, zOuter, false));
+      }
+      const blades = [];
+      const dampers = [];
+      for (let f = 0; f < floorsCount; f++) {
+        const yFloor = yBottom + f * 4.00;
+        // 90 cm cavity metal grating catwalk + 60 cm shallow horizontal overhang + brass nosing
+        targetGroup.add(makeBox(width, 0.08, 0.86, matCharcoalSteel, xCenter, yFloor + 0.04, zCavity, false));
+        targetGroup.add(makeBox(width, 0.14, 0.60, matCharcoalSteel, xCenter, yFloor + 0.02, zOverhang, true));
+        targetGroup.add(makeBox(width, 0.06, 0.08, matWarmBrass, xCenter, yFloor + 0.02, zOverhang - 0.30, false));
+        // Collect kinetic Naco glass louvers (overlapping 0.38m tinted glass blades, spaced every 0.32m)
+        const bladeStep = 0.32;
+        for (let ly = yFloor + 0.32; ly < yFloor + 3.82; ly += bladeStep) {
+          blades.push({ x: xCenter, y: ly, z: zOuter, w: width - 0.14, phase: ly * 0.28 + xCenter * 0.08 });
+        }
+      }
+      // Top slab overhang
+      const yTop = yBottom + totalH;
+      targetGroup.add(makeBox(width, 0.14, 0.60, matCharcoalSteel, xCenter, yTop + 0.02, zOverhang, true));
+      targetGroup.add(makeBox(width, 0.06, 0.08, matWarmBrass, xCenter, yTop + 0.02, zOverhang - 0.30, false));
+      // Bottom dust pre-filter intake box + animated intake damper slats
+      if (includeDustIntake) {
+        targetGroup.add(makeBox(width - 0.20, 0.58, 0.52, matCharcoalSteel, xCenter, yBottom + 0.32, zOuter + 0.12, false));
+        targetGroup.add(makeBox(width - 0.28, 0.08, 0.56, matWarmBrass, xCenter, yBottom + 0.62, zOuter + 0.10, false));
+        [0.18, 0.34, 0.50].forEach((dy, idx) => {
+          dampers.push({ x: xCenter, y: yBottom + dy, z: zOuter - 0.15, w: width - 0.32, d: 0.14, kind: 'intake', phase: idx * 0.35 + xCenter * 0.05 });
+        });
+      }
+      // Top stack-effect exhaust hood + animated roof damper flaps
+      if (includeRoofExhaust) {
+        targetGroup.add(makeBox(width - 0.30, 0.22, 0.88, matCharcoalSteel, xCenter, yTop + 0.16, zCavity, false));
+        [0, 1].forEach((idx) => {
+          const dz = (idx === 0) ? -0.22 : 0.22;
+          dampers.push({ x: xCenter, y: yTop + 0.30, z: zCavity + dz, w: width - 0.34, d: 0.38, kind: 'exhaust', phase: idx * 0.6 + xCenter * 0.05 });
+        });
+      }
+      // Create GPU InstancedMeshes in targetGroup so visibility/explode/step work automatically
+      const bladeInst = new THREE.InstancedMesh(UNIT_BOX_GEO, matNacoGlass, blades.length);
+      bladeInst.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
+      bladeInst.frustumCulled = false;
+      bladeInst.userData.dynamic = true;
+      const clipInst = new THREE.InstancedMesh(UNIT_BOX_GEO, matWarmBrass, blades.length);
+      clipInst.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
+      clipInst.frustumCulled = false;
+      clipInst.userData.dynamic = true;
+      targetGroup.add(bladeInst, clipInst);
+
+      let damperInst = null;
+      if (dampers.length > 0) {
+        damperInst = new THREE.InstancedMesh(UNIT_BOX_GEO, matWarmBrass, dampers.length);
+        damperInst.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
+        damperInst.frustumCulled = false;
+        damperInst.userData.dynamic = true;
+        targetGroup.add(damperInst);
+      }
+      nacoDynamicBatches.push({ targetGroup, blades, dampers, bladeInst, clipInst, damperInst });
+    }
+
+    const _nMat = new THREE.Matrix4();
+    const _nPos = new THREE.Vector3();
+    const _nQuat = new THREE.Quaternion();
+    const _nScale = new THREE.Vector3();
+    const _nAxisX = new THREE.Vector3(1, 0, 0);
+    function updateNacoInstances(baseOpen, tNow, waveActive) {
+      for (let b = 0; b < nacoDynamicBatches.length; b++) {
+        const batch = nacoDynamicBatches[b];
+        if (!batch.targetGroup.visible) continue;
+        for (let i = 0; i < batch.blades.length; i++) {
+          const p = batch.blades[i];
+          const waveMod = Math.sin(p.phase + (waveActive ? tNow * 1.15 : 0)) * 0.30;
+          const localOpen = Math.max(0, Math.min(1, baseOpen * (1 + waveMod * (1 - Math.abs(baseOpen - 0.5) * 1.6))));
+          // Closed (0) -> -1.50 rad (vertical closed); Open (1) -> 0.00 rad (horizontal fully open)
+          const rotX = -1.50 + localOpen * 1.50;
+          _nQuat.setFromAxisAngle(_nAxisX, rotX);
+          _nPos.set(p.x, p.y, p.z);
+          _nScale.set(p.w, 0.042, 0.40);
+          _nMat.compose(_nPos, _nQuat, _nScale);
+          batch.bladeInst.setMatrixAt(i, _nMat);
+
+          // Front brass louver lip at local (0, 0, -0.19) rotated by rotX
+          const offY = 0.19 * Math.sin(rotX);
+          const offZ = -0.19 * Math.cos(rotX);
+          _nPos.set(p.x, p.y + offY, p.z + offZ);
+          _nScale.set(p.w, 0.048, 0.055);
+          _nMat.compose(_nPos, _nQuat, _nScale);
+          batch.clipInst.setMatrixAt(i, _nMat);
+        }
+        batch.bladeInst.instanceMatrix.needsUpdate = true;
+        batch.clipInst.instanceMatrix.needsUpdate = true;
+
+        if (batch.damperInst) {
+          for (let j = 0; j < batch.dampers.length; j++) {
+            const d = batch.dampers[j];
+            const waveMod = Math.sin(d.phase + (waveActive ? tNow * 1.15 : 0)) * 0.25;
+            const localOpen = Math.max(0, Math.min(1, baseOpen * (1 + waveMod * (1 - Math.abs(baseOpen - 0.5) * 1.6))));
+            if (d.kind === 'intake') {
+              // Closed (0) -> -1.48 rad (vertical closed); Open (1) -> -0.35 rad (tilted open)
+              const rotX = -1.48 + localOpen * 1.13;
+              _nQuat.setFromAxisAngle(_nAxisX, rotX);
+              _nPos.set(d.x, d.y, d.z);
+              _nScale.set(d.w, 0.035, d.d);
+            } else {
+              // Roof exhaust flap: Closed (0) -> 0 rad (flat); Open (1) -> +0.85 rad (lifted open)
+              const rotX = localOpen * 0.85;
+              _nQuat.setFromAxisAngle(_nAxisX, rotX);
+              _nPos.set(d.x, d.y + 0.12 * Math.sin(rotX), d.z);
+              _nScale.set(d.w, 0.04, d.d);
+            }
+            _nMat.compose(_nPos, _nQuat, _nScale);
+            batch.damperInst.setMatrixAt(j, _nMat);
+          }
+          batch.damperInst.instanceMatrix.needsUpdate = true;
+        }
+      }
+    }
     const matDarkWalnut = new THREE.MeshStandardMaterial({
       color: 0x6b4426, roughness: 0.58, metalness: 0.08
     });
@@ -1782,24 +1910,18 @@
       baseBlocksGroup.add(makeBox(0.08, 4.00, 0.14, matWarmBrass, -1.66, yB + 2.00, 15.32, false));
     }
 
-    baseBlocksGroup.add(makeBox(6.20, 12.00, 0.14, matSmokedMesh, 9.58, 15.40, 15.20, false));
-    baseBlocksGroup.add(makeBox(10.80, 4.00, 0.14, matSmokedMesh, -7.28, 11.40, 15.20, false));
-    baseBlocksGroup.add(makeBox(10.80, 0.12, 1.60, matWarmBrass, -7.28, 13.48, 15.90, false));
-    baseBlocksGroup.add(makeShrubBed(9.6, 0.85, -7.28, 13.62, 15.80));
-    baseBlocksGroup.add(makeBox(10.80, 4.00, 0.14, matSmokedMesh, -7.28, 19.40, 15.20, false));
-    [9.40, 13.40, 17.40, 21.40].forEach(sy => {
-      baseBlocksGroup.add(makeBox(6.20, 0.08, 0.20, matWarmBrass, 9.58, sy, 15.16, false));
-      baseBlocksGroup.add(makeBox(10.80, 0.08, 0.20, matWarmBrass, -7.28, sy, 15.16, false));
-    });
+    addZafarDoubleSkinBay(baseBlocksGroup, 9.58, 6.20, 9.40, 3, false, false);
+    addZafarDoubleSkinBay(baseBlocksGroup, -7.28, 10.80, 9.40, 3, true, false);
+
 
     // === LOCKED FINAL GROUND FLOOR & ENTRANCE (+0/+1): SOLID WEST CORE + WALNUT CANYON FUNNEL + WATER BRIDGE + CANOPY BLADE ===
     {
       const g = new THREE.Group();
       baseBlocksGroup.add(g);
-      // West Core 1 solid obsidian + smoked mesh down to ground
+      // West Core 1 solid obsidian + double-skin Naco louver veil & bottom dust pre-filter intake
       g.add(makeBox(6.20, 9.40, 24.40, matCharcoalSteel, 9.58, 4.70, 27.76, true));
-      g.add(makeBox(6.20, 9.40, 0.14, matSmokedMesh, 9.58, 4.70, 15.20, false));
-      g.add(makeBox(6.20, 0.08, 0.20, matWarmBrass, 9.58, 4.70, 15.16, false));
+      addZafarDoubleSkinBay(g, 9.58, 6.20, 0.00, 2, true, false);
+      g.add(makeBox(6.20, 0.08, 0.20, matWarmBrass, 9.58, 4.70, 15.06, false));
       // Center B-C Walnut Canyon Funnel descending smoothly into column-free lobby
       g.add(makeBox(8.36, 0.34, 20.50, matCharcoalSteel, 2.30, 9.23, 29.71, true));
       g.add(makeBox(8.20, 9.00, 0.12, matGlass, 2.30, 4.60, 19.52, false));
@@ -1993,10 +2115,11 @@
     upperGroup.add(makeBox(0.28, 4.00, 4.20, matDarkWalnut, 6.34, 23.40, 17.46, true));
     upperGroup.add(makeBox(0.28, 4.00, 4.20, matDarkWalnut, -1.74, 23.40, 17.46, true));
     upperGroup.add(makeShrubBed(5.4, 1.4, 2.30, 21.60, 17.40));
-    upperGroup.add(makeBox(6.20, 4.00, 0.14, matSmokedMesh, 9.58, 23.40, 15.20, false));
-    upperGroup.add(makeBox(10.80, 4.00, 0.14, matSmokedMesh, -7.28, 23.40, 15.20, false));
-    upperGroup.add(makeBox(6.20, 0.08, 0.20, matWarmBrass, 9.58, 25.40, 15.16, false));
-    upperGroup.add(makeBox(10.80, 0.08, 0.20, matWarmBrass, -7.28, 25.40, 15.16, false));
+    addZafarDoubleSkinBay(upperGroup, 9.58, 6.20, 21.40, 1, false, true);
+    addZafarDoubleSkinBay(upperGroup, -7.28, 10.80, 21.40, 1, false, true);
+    // +6 South 60 cm shallow overhang (Z=16.06)
+    upperGroup.add(makeBox(25.36, 0.14, 0.60, matCharcoalSteel, 0, 29.40, 16.06, true));
+    upperGroup.add(makeBox(25.36, 0.06, 0.08, matWarmBrass, 0, 29.40, 15.76, false));
     upperGroup.add(makeTectonicFloor(25.36, 4.00, 12.6, 0, 25.40, 22.66, { solidShell: matDarkGlass, slabMat: matCharcoalSteel, noMullions: false }));
     upperGroup.add(makeShrubBed(24.2, 1.1, 0, 25.56, 16.30));
 
@@ -2148,6 +2271,7 @@
       kineticBrassInst.instanceMatrix.needsUpdate = true;
     }
     updateKineticInstances(0.55, 0, false);
+    updateNacoInstances(0.55, 0, false);
 
     // Alborz-facing Green Terrace (+8 setback at Z=90.36..94.36)
     upperGroup.add(makeBox(24.8, 0.20, 3.8, matWood, 0, 33.72, 92.36, false));
@@ -2634,21 +2758,21 @@
       addRayArrow(winterSunGroup, pStart, pEnd, winterColor, 0.08);
     });
 
-    // Winter Awning Interaction: 30.8° rays slipping UNDER Zafar awnings (+2, +4, +6) onto South glass
-    [13.12, 21.12, 29.12].forEach(yFin => {
-      const underTip = new THREE.Vector3(-2.5, yFin - 0.18, 14.16);
+    // Winter Overhang Interaction: 30.8° rays slipping UNDER 60cm Zafar overhangs (+3, +5) onto inner Low-E glass
+    [13.40, 21.40, 25.40].forEach(yFin => {
+      const underTip = new THREE.Vector3(-7.28, yFin - 0.12, 14.46);
       const pStart = underTip.clone().addScaledVector(winterDir, -10.5);
-      const tGlass = (15.65 - 14.16) / Math.cos(winterRad);
+      const tGlass = (15.96 - 14.46) / Math.cos(winterRad);
       const pGlass = underTip.clone().addScaledVector(winterDir, tGlass);
       addRayArrow(winterSunGroup, pStart, pGlass, winterColor, 0.065);
       const gainBar = new THREE.Mesh(
         new THREE.BoxGeometry(5.5, 0.42, 0.08),
         new THREE.MeshBasicMaterial({ color: winterColor, transparent: true, opacity: 0.72 })
       );
-      gainBar.position.set(-2.5, pGlass.y, 15.62);
+      gainBar.position.set(-7.28, pGlass.y, 15.92);
       winterSunGroup.add(gainBar);
     });
-    addAngleArc(winterSunGroup, new THREE.Vector3(-2.5, 21.12 - 0.18, 14.16), winterRad, 3.2, winterColor);
+    addAngleArc(winterSunGroup, new THREE.Vector3(-7.28, 21.40 - 0.12, 14.46), winterRad, 3.2, winterColor);
 
     // 2. SUMMER SUN (77.7°):
     // A) Intercepted by Zafar bronze awnings (+2, +4, +6) before reaching glass
@@ -2662,16 +2786,16 @@
     addLightSheet(summerSunGroup, sFinCenterStart, sFinCenterEnd, 8.5, summerColor);
     addAngleArc(summerSunGroup, new THREE.Vector3(2.5, 29.12, 14.76), summerRad, 3.6, summerColor);
 
-    // Summer Awning Interaction: 77.7° rays blocked on top of Zafar awnings (+2, +4, +6)
-    [13.12, 21.12, 29.12].forEach(yFin => {
-      const finHit = new THREE.Vector3(2.5, yFin + 0.10, 14.65);
+    // Summer Overhang Interaction: 77.7° rays blocked on top of 60cm Zafar overhangs (+3, +5, +6)
+    [13.40, 21.40, 25.40].forEach(yFin => {
+      const finHit = new THREE.Vector3(9.58, yFin + 0.10, 14.76);
       const pStart = finHit.clone().addScaledVector(summerDir, -10.5);
       addRayArrow(summerSunGroup, pStart, finHit, summerColor, 0.065);
       const shieldBar = new THREE.Mesh(
-        new THREE.BoxGeometry(5.5, 0.10, 0.95),
+        new THREE.BoxGeometry(5.2, 0.10, 0.62),
         new THREE.MeshBasicMaterial({ color: summerColor, transparent: true, opacity: 0.72 })
       );
-      shieldBar.position.set(2.5, yFin + 0.12, 14.72);
+      shieldBar.position.set(9.58, yFin + 0.12, 14.76);
       summerSunGroup.add(shieldBar);
     });
 
@@ -2685,7 +2809,7 @@
     // 3D Floating Persian Labels
     const labelDefs = [
       { text: 'خیابان ظفر (جنوب — پیاده و ترافیک)', pos: new THREE.Vector3(0, 1.5, -6), cls: 'light', minStep: 1 },
-      { text: 'برج صلب هسته ۱ (دهانه A–B)', pos: new THREE.Vector3(9.58, 16.0, 14.5), cls: '', minStep: 2 },
+      { text: 'نمای دوپوسته بازشو Naco (۹۰ سم) + سایه‌بان ۶۰ سم', pos: new THREE.Vector3(-7.28, 17.5, 14.4), cls: '', minStep: 2 },
       { text: 'دره شلینگ + ورودی قیف چوبی', pos: new THREE.Vector3(2.30, 13.5, 16.0), cls: 'bronze', minStep: 2 },
       { text: 'پلازای ظفر (۱۵٫۳۶ م) + پد آتش‌نشانی', pos: new THREE.Vector3(0, 2.2, 7.68), cls: 'light', minStep: 3 },
       { text: 'حیاط عرضی (۲۹٫۸۰ م) + گودال باغچه', pos: new THREE.Vector3(0, 3, 54.86), cls: 'light', minStep: 3 },
@@ -2721,13 +2845,13 @@
     const stepNarratives = {
       1: {
         kicker: 'فصل ۰۱ از ۰۶ · توده صلب مبنا',
-        title: 'دو حجم صلب هم‌تراز (۵۰٪ سطح اشغال)',
+        title: 'دو حجم صلب مبنا (۴۹٫۱٪ اشغال / ۵۰٫۹٪ فضای باز)',
         text: 'تقسیم زمین ۹۶٫۳۶ متری به دو توده صلب ۲۴٫۶۰ متری در شمال و جنوب (۳ دهانه ۸٫۲۰ م) پیش از هرگونه کسر حجمی.'
       },
       2: {
         kicker: 'فصل ۰۲ از ۰۶ · کسر حجمی و حفر',
         title: 'حفر دره شلینگ، قیف چوبی و تونل رمپ VIP',
-        text: 'کسر حجمی دره متناوب شلینگ و ورودی قیف چوبی از جبهه ظفر و حفر تونل رمپ VIP در جبهه ناصری از دل دو توده صلب.'
+        text: 'کسر حجمی دره شلینگ و قیف چوبی در ظفر همراه با پوسته دوپوسته بازشو Naco (حفره ۹۰ سم، فیلتر گردوغبار و سایه‌بان ۶۰ سم) و رمپ ناصری.'
       },
       3: {
         kicker: 'فصل ۰۳ از ۰۶ · پلازا و حیاط مرکزی',
@@ -2742,12 +2866,12 @@
       5: {
         kicker: 'فصل ۰۵ از ۰۶ · تاج داینامیک و بام سبز',
         title: 'طبقات پله‌ای، پوسته داینامیک و روف‌گاردن VIP',
-        text: 'عقب‌نشینی پله‌ای +۵ و +۶ جنوبی با روف‌گاردن کارکنان، پوسته داینامیک صلب↔نرم هیئت‌مدیره (+۷/+۸) و پاویون معلق بام +۸ رو به البرز.'
+        text: 'عقب‌نشینی پله‌ای +۵ و +۶ با بام سبز عایق (بدون پنل بامی)، BIPV جبهه آفتاب‌گیر (+۳ تا +۶)، لوورهای پنل‌دار هیئت‌مدیره (+۷/+۸) و پاویون بام +۸.'
       },
       6: {
         kicker: 'فصل ۰۶ از ۰۶ · فاز نهایی',
         title: 'نورپردازی معماری و مدل نهایی پلاک ۵۱',
-        text: 'تکمیل صحنه با نورپردازی دراماتیک دره شلینگ و ورودی قیف چوبی، در کنار کل مجموعه پلازا، پل دیاگرید، پوسته داینامیک و روف‌گاردن.'
+        text: 'تکمیل صحنه با نورپردازی دره شلینگ، نمای دوپوسته بازشو Naco ظفر با سایه‌بان ۶۰ سم، BIPV جبهه آفتاب‌گیر و بام سبز عایق بدون پنل بامی.'
       }
     };
 
@@ -2845,6 +2969,8 @@
       matDarkGlass.depthWrite = !xray;
       matClearLowE.opacity = xray ? 0.10 : 0.24;
       matClearLowE.depthWrite = !xray;
+      matNacoGlass.opacity = xray ? 0.14 : 0.74;
+      matNacoGlass.depthWrite = !xray;
       matBIPVGlass.opacity = xray ? 0.18 : 0.78;
       matBIPVGlass.depthWrite = !xray;
       const showBasement = state.basement && state.step >= 3;
@@ -2855,7 +2981,7 @@
       [baseBlocksGroup, upperGroup, bridgeGroup, facadeGroup].forEach(grp => {
         grp.traverse(obj => { if (obj.isMesh) obj.renderOrder = xray ? 1 : 0; });
       });
-      [matSlabCore, matLimestone, matConcrete, matCrown, matCharcoalSteel, matWarmBrass, matGlass, matDarkGlass, matClearLowE, matBIPVGlass, matSite].forEach(m => { m.needsUpdate = true; });
+      [matSlabCore, matLimestone, matConcrete, matCrown, matCharcoalSteel, matWarmBrass, matGlass, matDarkGlass, matClearLowE, matNacoGlass, matBIPVGlass, matSite].forEach(m => { m.needsUpdate = true; });
 
       if (!state.labels) {
         labelEls.forEach(item => { item.el.style.opacity = '0'; });
@@ -3314,6 +3440,7 @@
       if (upperGroup.visible) {
         updateKineticInstances(baseOpen, tNow, waveLive);
       }
+      updateNacoInstances(baseOpen, tNow, waveLive);
 
       // Animate VIP Elevator Cab smoothly between -1 (-2.1m) and +8 (+35.6m)
       if (state.cores) {
