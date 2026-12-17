@@ -1986,123 +1986,154 @@
     const bridgeGroup = new THREE.Group();
     root.add(bridgeGroup);
 
-    // === CONTEMPORARY CHARCOAL STEEL DIAGRID GLASS TUBE (29.80m clear span, 8.36m on Axes B=+6.48 & C=-1.88) ===
-    // Zero vertical posts — pure triangular/diamond structural exoskeleton matching +7/+8 Chinese Wall Crown!
+    // === FINALIZED SCHELLING BRIDGE (+3/+4/+5): PURE 6-BAY STRAIGHT MINIMAL DIAGRID ===
+    // Dead-flat orthogonal box-truss (6 elongated 4.88m bays, 8.36m exact B-C width, ZERO arch, ZERO L-canopy, ZERO water rill).
+    // Matte dark anodized bronze diagrid + 60cm crisp fascia + matte charcoal 50cm North seismic shadow reveal
+    // + invisible inward West solar louvers + calm pale limestone Sky-Park + slim vertical-rod +2 East bypass catwalk.
     const brX = 2.30;
-    // Sleek Bottom Steel Box-Girder Deck + Crisp Dark Soffit
-    bridgeGroup.add(makeBox(8.76, 0.62, 29.80, matCharcoalSteel, brX, 13.75, 54.86, true));
-    // Timber interior floor deck inside bridge
-    bridgeGroup.add(makeBox(7.90, 0.14, 29.40, matWood, brX, 14.13, 54.86, false));
-    // 1:1 Scale Figures inside Schelling Bridge Forum
-    bridgeGroup.add(
-      makeScalePerson(brX - 1.8, 14.20, 53.5, 1.2, false),
-      makeScalePerson(brX + 1.8, 14.20, 54.8, -1.4, true),
-      makeScalePerson(brX - 0.6, 14.20, 56.2, 2.8, false)
-    );
-
-    // Top Edge Steel Chords (West & East) framing a wide continuous central glass skylight
-    bridgeGroup.add(makeBox(1.85, 0.56, 29.80, matCharcoalSteel, 5.75, 21.12, 54.86, true));
-    bridgeGroup.add(makeBox(1.85, 0.56, 29.80, matCharcoalSteel, -1.15, 21.12, 54.86, true));
-    bridgeGroup.add(makeBox(5.10, 0.16, 29.40, matGlass, brX, 21.22, 54.86, false));
-
-    // Recessed Frameless Low-E Curtain Wall Glazing (East & West full-height glass walls)
-    bridgeGroup.add(makeBox(0.12, 6.80, 29.60, matDarkGlass, 6.14, 17.44, 54.86, false));
-    bridgeGroup.add(makeBox(0.12, 6.80, 29.60, matDarkGlass, -1.54, 17.44, 54.86, false));
-
-    // True 3D Diamond Diagrid Exoskeleton (4 full diamond modules = 7.45m each, zero vertical columns)
-    const diagModules = 4;
+    const brHalfW = 4.18; // Fixed 8.36m exact B-C structural bay width
     const zStart = 39.96;
-    const modLen = 29.80 / diagModules; // 7.45m
-    const yBotNode = 13.98;
-    const yTopNode = 20.92;
-    const yMidNode = (yBotNode + yTopNode) / 2;
+    const zEnd = 69.76;
+    const zSeismicGap = 0.50; // Recessed matte charcoal seismic shadow reveal at taller North Block (+8)
+    const zBridgeEnd = zEnd - zSeismicGap;
+    const zSpan = zBridgeEnd - zStart; // 29.30m clear span (6 bays x ~4.88m)
+    const zMidSpan = 0.5 * (zStart + zBridgeEnd);
+    const ySlabBot = 13.70;
+    const yTop = 21.22;
+    const nBays = 6;
+    const bayLen = zSpan / nBays;
 
-    for (let i = 0; i < diagModules; i++) {
-      const z0 = zStart + i * modLen;
-      const zMid = z0 + modLen * 0.5;
-      const z1 = z0 + modLen;
+    // Quiet Luxury Palette: Matte Dark Anodized Bronze + Matte Charcoal Seismic Reveal + Warm Limestone
+    const matBridgeBronze = new THREE.MeshStandardMaterial({
+      color: 0x3f342d, roughness: 0.42, metalness: 0.58, envMapIntensity: 0.85
+    });
+    const matSeismicDark = new THREE.MeshStandardMaterial({
+      color: 0x1b1c1f, roughness: 0.72, metalness: 0.25, envMapIntensity: 0.40
+    });
+    const matSoffitWarm = new THREE.MeshStandardMaterial({
+      color: 0xefe9de, roughness: 0.65, metalness: 0.04, envMapIntensity: 0.85
+    });
 
-      // Transverse steel roof & soffit ring ribs at module nodes
-      bridgeGroup.add(makeBox(8.72, 0.28, 0.34, matCharcoalSteel, brX, 13.38, z0, false));
-      bridgeGroup.add(makeBox(8.72, 0.24, 0.30, matCharcoalSteel, brX, 21.22, z0, false));
-      bridgeGroup.add(makeBox(5.20, 0.18, 0.18, matCharcoalSteel, brX, 21.28, zMid, false));
+    // Recessed Dark-Walnut North Vestibule carved into North Block +5 (NO pasted wooden frame)
+    function addRecessedNorthVestibule(grp) {
+      grp.add(makeBox(3.20, 3.10, 1.00, matSeismicDark, brX, 22.98, 70.30, false));
+      grp.add(makeBox(2.96, 2.86, 0.96, matDarkWalnut, brX, 22.96, 70.22, false));
+      grp.add(makeBox(2.78, 2.76, 0.10, matClearLowE, brX, 22.92, 70.62, false));
+    }
 
-      // Diagonal roof bracing across skylight for torsional rigidity
-      bridgeGroup.add(makeStrut(
-        new THREE.Vector3(4.85, 21.24, z0),
-        new THREE.Vector3(-0.25, 21.24, zMid),
-        0.16, 0.16, matCharcoalSteel, false
-      ));
-      bridgeGroup.add(makeStrut(
-        new THREE.Vector3(-0.25, 21.24, zMid),
-        new THREE.Vector3(4.85, 21.24, z1),
-        0.16, 0.16, matCharcoalSteel, false
-      ));
+    // Calm Takeaway Cafe & Huddle Lounge Interior (+3) + Slim East +4 Mezzanine Balcony
+    function addCafeInterior(grp) {
+      grp.add(makeBox(1.12, 1.02, 6.40, matDarkWalnut, brX + 2.35, 14.69, zMidSpan, false));
+      grp.add(makeBox(1.18, 0.06, 6.46, matLimestone, brX + 2.35, 15.23, zMidSpan, false));
+      grp.add(makeBox(7.70, 0.05, 13.00, matDarkWalnut, brX, 14.20, zMidSpan, false));
+      grp.add(
+        makeScalePerson(brX + 1.0, 14.23, zMidSpan - 1.2, -1.4, false),
+        makeScalePerson(brX + 0.9, 14.23, zMidSpan + 1.0, -1.8, true),
+        makeScalePerson(brX - 1.1, 14.23, zMidSpan, 1.2, false)
+      );
+      // Slim +4 East Mezzanine Balcony leaving full double-height void along West facade
+      grp.add(makeBox(3.10, 0.16, zSpan - 0.80, matDarkWalnut, brX - 2.20, 17.50, zMidSpan, false));
+      grp.add(makeBox(0.06, 1.02, zSpan - 0.80, matGlass, brX - 0.68, 18.09, zMidSpan, false));
+    }
 
-      // Side-face Diamond Diagrid on Axes B (+6.48) and C (-1.88)
-      [6.48, -1.88].forEach(bx => {
-        // Primary upward & downward diagonals forming bold X-diamonds
-        bridgeGroup.add(makeStrut(
-          new THREE.Vector3(bx, yBotNode, z0),
-          new THREE.Vector3(bx, yTopNode, z1),
-          0.34, 0.42, matCharcoalSteel, true
-        ));
-        bridgeGroup.add(makeStrut(
-          new THREE.Vector3(bx, yTopNode, z0),
-          new THREE.Vector3(bx, yBotNode, z1),
-          0.34, 0.42, matCharcoalSteel, true
-        ));
-        // Secondary half-shifted Warren diagonals for crisp high-tech triangulation
-        bridgeGroup.add(makeStrut(
-          new THREE.Vector3(bx, yBotNode, z0),
-          new THREE.Vector3(bx, yTopNode, zMid),
-          0.22, 0.26, matCharcoalSteel, false
-        ));
-        bridgeGroup.add(makeStrut(
-          new THREE.Vector3(bx, yTopNode, zMid),
-          new THREE.Vector3(bx, yBotNode, z1),
-          0.22, 0.26, matCharcoalSteel, false
-        ));
-        // Crisp welded diamond node gusset at center intersection
-        const nodePlate = makeBox(0.38, 0.62, 0.62, matCharcoalSteel, bx, yMidNode, zMid, false);
-        nodePlate.rotation.x = Math.PI / 4;
-        bridgeGroup.add(nodePlate);
+    // --- 1. Flat Bottom Structural Deck (+3) + Bright Warm Limestone Soffit + Recessed Low-Iron Glazing ---
+    bridgeGroup.add(makeBox(8.36, 0.42, zSpan, matBridgeBronze, brX, 13.91, zMidSpan, true));
+    bridgeGroup.add(makeBox(8.16, 0.08, zSpan - 0.16, matSoffitWarm, brX, 13.66, zMidSpan, false));
+    bridgeGroup.add(makeBox(7.80, 0.12, zSpan - 0.20, matLimestone, brX, 14.18, zMidSpan, false));
+    bridgeGroup.add(makeBox(0.08, 6.84, zSpan - 0.20, matClearLowE, brX + 3.84, 17.58, zMidSpan, false));
+    bridgeGroup.add(makeBox(0.08, 6.84, zSpan - 0.20, matClearLowE, brX - 3.84, 17.58, zMidSpan, false));
+
+    // --- 2. Silent Matte Charcoal Seismic Shadow Reveals (North 50cm gap + South hairline reveal) ---
+    bridgeGroup.add(makeBox(8.04, 7.66, 0.48, matSeismicDark, brX, 17.50, zBridgeEnd + 0.24, false));
+    bridgeGroup.add(makeBox(8.04, 7.66, 0.14, matSeismicDark, brX, 17.50, zStart + 0.06, false));
+
+    // --- 3. Crisp 60cm Roof Fascia (+5 Sky-Park) — Unbroken Pale Limestone Deck (ZERO skyline clutter!) ---
+    bridgeGroup.add(makeBox(8.40, 0.60, zSpan, matBridgeBronze, brX, 21.14, zMidSpan, true));
+    bridgeGroup.add(makeBox(8.12, 0.08, zSpan - 0.24, matLimestone, brX, 21.48, zMidSpan, false));
+
+    // --- 4. Pure Continuous 6-Bay Elongated X-Diagrid (Outer silhouette dead-flat & identical on BOTH sides!) ---
+    const bxW = brX + brHalfW;
+    const bxE = brX - brHalfW;
+    for (let i = 0; i <= nBays; i++) {
+      const zNode = zStart + i * bayLen;
+      // Clean transverse tie ribs flush with bottom/top chords
+      bridgeGroup.add(makeBox(8.36, 0.18, 0.18, matBridgeBronze, brX, 13.70, zNode, false));
+      bridgeGroup.add(makeBox(8.36, 0.18, 0.18, matBridgeBronze, brX, 21.12, zNode, false));
+
+      if (i < nBays) {
+        const z0 = zNode;
+        const z1 = zNode + bayLen;
+
+        // EAST (-X): Ultra-sleek 0.24m x 0.24m dark anodized bronze diagonals (open to morning light & courtyard)
+        bridgeGroup.add(makeStrut(new THREE.Vector3(bxE, 13.94, z0), new THREE.Vector3(bxE, 21.02, z1), 0.24, 0.24, matBridgeBronze, true));
+        bridgeGroup.add(makeStrut(new THREE.Vector3(bxE, 21.02, z0), new THREE.Vector3(bxE, 13.94, z1), 0.24, 0.24, matBridgeBronze, true));
+
+        // WEST (+X): SAME crisp flat outer face, deepened INWARD (0.48m web) + subtle inner vertical solar louvers!
+        bridgeGroup.add(makeStrut(new THREE.Vector3(bxW - 0.12, 13.94, z0), new THREE.Vector3(bxW - 0.12, 21.02, z1), 0.48, 0.24, matBridgeBronze, true));
+        bridgeGroup.add(makeStrut(new THREE.Vector3(bxW - 0.12, 21.02, z0), new THREE.Vector3(bxW - 0.12, 13.94, z1), 0.48, 0.24, matBridgeBronze, true));
+        // Invisible calm solar protection tucked INSIDE the West truss cavity (echoing South Zafar louvers)
+        for (let lz = z0 + 0.65; lz < z1 - 0.35; lz += 0.90) {
+          bridgeGroup.add(makeBox(0.18, 6.72, 0.05, matBridgeBronze, bxW - 0.24, 17.52, lz, false));
+        }
+      }
+    }
+
+    // --- 5. Calm Sky-Park (+5): Frameless Glass Balustrades + 3 Ultra-Slim Flush Planting Strips ---
+    bridgeGroup.add(makeBox(0.06, 1.12, zSpan - 0.50, matGlass, brX - 4.08, 22.08, zMidSpan, false));
+    bridgeGroup.add(makeBox(0.06, 1.12, zSpan - 0.50, matGlass, brX + 4.08, 22.08, zMidSpan, false));
+    // Ultra-slim flush side planting strips (zero stepped benches, zero pergolas, zero skyline noise)
+    bridgeGroup.add(makeShrubBed(0.75, 22.00, brX + 3.52, 21.52, zMidSpan));
+    bridgeGroup.add(makeShrubBed(0.65, 10.20, brX - 3.58, 21.52, zStart + 7.20));
+    bridgeGroup.add(makeShrubBed(0.65, 10.20, brX - 3.58, 21.52, zBridgeEnd - 7.20));
+    bridgeGroup.add(makeScalePerson(brX - 0.8, 21.52, zMidSpan - 1.5, 0.6, false), makeScalePerson(brX + 0.4, 21.52, zMidSpan + 2.0, -1.6, true));
+    // --- 5b. Minimal Retractable Tensile Fabric Shade (Center 2 Bays ONLY, ~9.77m x 6.40m, Ferrari Soltis cream-white) ---
+    // Matches kinetic logic of South Naco louvers & +7/+8 blades — open in summer (77.7°), retracted in winter (30.8°)!
+    const matTensileShade = new THREE.MeshStandardMaterial({
+      color: 0xf4efe6, roughness: 0.88, metalness: 0.0, side: THREE.DoubleSide,
+      transparent: true, opacity: 0.90
+    });
+    const zCan0 = zStart + 2 * bayLen;
+    const zCan1 = zStart + 4 * bayLen;
+    const yCan = 24.08; // 2.60m clear headroom above +5 limestone deck
+    const canW = 6.30;
+    const canX0 = brX - canW * 0.5;
+    const canX1 = brX + canW * 0.5;
+    // Ultra-thin horizontal retractable fabric ribbons (subtle breathing louver gaps)
+    const nStrips = 5;
+    const stripLen = (zCan1 - zCan0 - 0.32) / nStrips;
+    for (let k = 0; k < nStrips; k++) {
+      const sz = zCan0 + 0.16 + (k + 0.5) * stripLen;
+      bridgeGroup.add(makeBox(canW, 0.03, stripLen - 0.08, matTensileShade, brX, yCan, sz, true));
+    }
+    // Two hairline longitudinal tension cables + end tension bars (dark anodized bronze)
+    [canX0, canX1].forEach(cx => {
+      bridgeGroup.add(makeBox(0.035, 0.035, zCan1 - zCan0 + 0.40, matBridgeBronze, cx, yCan + 0.02, zMidSpan, false));
+      // 4 whisper-thin corner tension posts strictly aligned with bay nodes 2 & 4 (NO backyard gazebo frame!)
+      [zCan0, zCan1].forEach(cz => {
+        bridgeGroup.add(makeBox(0.07, yCan - 21.48, 0.07, matBridgeBronze, cx, 21.48 + (yCan - 21.48) * 0.5, cz, false));
       });
-    }
-    // End transverse steel portal frames at Z=69.76
-    bridgeGroup.add(makeBox(8.72, 0.28, 0.34, matCharcoalSteel, brX, 13.38, 69.76, false));
-    bridgeGroup.add(makeBox(8.72, 0.24, 0.30, matCharcoalSteel, brX, 21.22, 69.76, false));
+    });
+    [zCan0, zCan1].forEach(cz => {
+      bridgeGroup.add(makeBox(canW + 0.06, 0.04, 0.05, matBridgeBronze, brX, yCan + 0.02, cz, false));
+    });
 
-    // Double-Height Mezzanine Slabs at North & South ends (leaving central 13m Forum open)
-    bridgeGroup.add(makeBox(7.90, 0.28, 8.20, matLimestone, brX, 17.45, 44.06, true));
-    bridgeGroup.add(makeBox(7.90, 0.28, 8.20, matLimestone, brX, 17.45, 65.66, true));
-    bridgeGroup.add(makeBox(7.80, 1.00, 0.10, matGlass, brX, 18.08, 48.10, false));
-    bridgeGroup.add(makeBox(7.80, 1.00, 0.10, matGlass, brX, 18.08, 61.60, false));
+    addCafeInterior(bridgeGroup);
+    addRecessedNorthVestibule(bridgeGroup);
 
-    // Sculpted Timber & Limestone Amphitheater Steps (پله–آمفی‌تئاتر نشستن) + Central Schelling Table
-    for (let st = 0; st < 6; st++) {
-      const sy = 14.35 + st * 0.52;
-      const szS = 49.2 - st * 1.15;
-      const szN = 60.5 + st * 1.15;
-      bridgeGroup.add(makeBox(6.4, 0.52, 1.15, matLimestone, brX, sy, szS, false));
-      bridgeGroup.add(makeBox(6.4, 0.08, 1.15, matWood, brX, sy + 0.28, szS, false));
-      bridgeGroup.add(makeBox(6.4, 0.52, 1.15, matLimestone, brX, sy, szN, false));
-      bridgeGroup.add(makeBox(6.4, 0.08, 1.15, matWood, brX, sy + 0.28, szN, false));
-    }
-    // Central Schelling Convergence Table & Warm Lantern Glow
-    bridgeGroup.add(makeBox(3.2, 0.78, 5.2, matWood, brX, 14.62, 54.86, false));
-    bridgeGroup.add(makeBox(3.4, 0.08, 5.4, matBronze, brX, 15.04, 54.86, false));
-    const bridgeGlow = addAccentLight(bridgeGroup, 0xffdfb8, 0.65, 32, brX, 18.4, 54.86);
+    // Warm interior bridge lantern glow
+    const bridgeGlow = addAccentLight(bridgeGroup, 0xffd79e, 0.82, 28, brX + 0.6, 16.6, zMidSpan);
 
-    // Slim 2.0m East (-X) Bypass Bridge at Floor +2 (Y = 9.40 to 12.80) — Contemporary Charcoal Steel Link
-    bridgeGroup.add(makeBox(2.10, 0.28, 29.80, matCharcoalSteel, -10.5, 9.54, 54.86, true));
-    bridgeGroup.add(makeBox(1.75, 0.10, 29.80, matWood, -10.5, 9.72, 54.86, false));
-    bridgeGroup.add(makeBox(0.08, 1.15, 29.80, matGlass, -9.55, 10.32, 54.86, false));
-    bridgeGroup.add(makeBox(0.08, 1.15, 29.80, matGlass, -11.45, 10.32, 54.86, false));
-    bridgeGroup.add(makeBox(0.10, 0.06, 29.80, matWarmBrass, -9.55, 10.92, 54.86, false));
-    bridgeGroup.add(makeBox(0.10, 0.06, 29.80, matWarmBrass, -11.45, 10.92, 54.86, false));
-    for (let bz = 42.0; bz <= 68.0; bz += 5.2) {
-      bridgeGroup.add(makeBox(2.14, 0.22, 0.22, matCrown, -10.5, 9.36, bz, false));
+    // --- 6. Slim Recessed +2 East Bypass Catwalk (vertical hairline rods pinned to flat East B-C nodes) ---
+    const bpX = -2.85;
+    bridgeGroup.add(makeBox(1.90, 0.20, zSpan - 0.10, matSeismicDark, bpX, 9.54, zMidSpan, true));
+    bridgeGroup.add(makeBox(1.68, 0.06, zSpan - 0.30, matLimestone, bpX, 9.67, zMidSpan, false));
+    bridgeGroup.add(makeBox(0.06, 1.08, zSpan - 0.30, matGlass, bpX + 0.88, 10.24, zMidSpan, false));
+    bridgeGroup.add(makeBox(0.06, 1.08, zSpan - 0.30, matGlass, bpX - 0.88, 10.24, zMidSpan, false));
+    for (let i = 1; i < nBays; i++) {
+      const hz = zStart + i * bayLen;
+      const rodH = ySlabBot - 9.60;
+      bridgeGroup.add(makeBox(0.05, rodH, 0.05, matSeismicDark, bpX + 0.88, 9.60 + rodH * 0.5, hz, false));
+      bridgeGroup.add(makeBox(2.05, 0.12, 0.14, matSeismicDark, bpX + 0.05, 9.44, hz, false));
     }
 
     // Step 4 Group: Stepped South Floors (+5 & +6) + North Chinese Wall Crown (+7 & +8)
@@ -2813,7 +2844,7 @@
       { text: 'دره شلینگ + ورودی قیف چوبی', pos: new THREE.Vector3(2.30, 13.5, 16.0), cls: 'bronze', minStep: 2 },
       { text: 'پلازای ظفر (۱۵٫۳۶ م) + پد آتش‌نشانی', pos: new THREE.Vector3(0, 2.2, 7.68), cls: 'light', minStep: 3 },
       { text: 'حیاط عرضی (۲۹٫۸۰ م) + گودال باغچه', pos: new THREE.Vector3(0, 3, 54.86), cls: 'light', minStep: 3 },
-      { text: 'پل دیاگرید ذغالی نقطه شلینگ (+۳/+۴)', pos: new THREE.Vector3(2.30, 23.5, 54.86), cls: '', minStep: 4 },
+      { text: 'پل دیاگرید پارامتریک و اسکای‌پارک شلینگ (+۳/+۴)', pos: new THREE.Vector3(2.30, 23.5, 54.86), cls: '', minStep: 4 },
       { text: 'پوسته داینامیک هیئت‌مدیره (+۷/+۸) + روف‌گاردن بام', pos: new THREE.Vector3(0, 43.2, 80), cls: '', minStep: 5 },
       { text: 'خیابان ناصری (شمال — رمپ و VIP)', pos: new THREE.Vector3(0, 1.5, 101), cls: 'light', minStep: 1 },
     ];
@@ -2860,8 +2891,8 @@
       },
       4: {
         kicker: 'فصل ۰۴ از ۰۶ · پیوند استراتژیک',
-        title: 'پل دیاگرید شلینگ و آمفی‌تئاتر مرکزی',
-        text: 'اتصال دو بلوک در ترازهای +۳ و +۴ با خرپای الماسی فولادی ذغالی روی آکس‌های B و C، پله–آمفی‌تئاتر چوبی و پل بای‌پس +۲.'
+        title: 'پل شلینگ نسل ۲: دیاگرید سه‌بعدی ۴۵°، کافه، نورگیر شمالی و بای‌پس معلق',
+        text: 'لوله دیاگرید سه‌بعدی با زیرشبکه ۴۵° در تکیه‌گاه و قاب برنجی میانی، درز لرزه‌ای ۲۵ سم، پل بای‌پس +۲ معلق، پله خطی +۳ تا +۵ و نورگیر–نیمکت‌های رو به شمال.'
       },
       5: {
         kicker: 'فصل ۰۵ از ۰۶ · تاج داینامیک و بام سبز',
@@ -2981,7 +3012,7 @@
       [baseBlocksGroup, upperGroup, bridgeGroup, facadeGroup].forEach(grp => {
         grp.traverse(obj => { if (obj.isMesh) obj.renderOrder = xray ? 1 : 0; });
       });
-      [matSlabCore, matLimestone, matConcrete, matCrown, matCharcoalSteel, matWarmBrass, matGlass, matDarkGlass, matClearLowE, matNacoGlass, matBIPVGlass, matSite].forEach(m => { m.needsUpdate = true; });
+      [matSlabCore, matLimestone, matConcrete, matCrown, matCharcoalSteel, matBridgeBronze, matSeismicDark, matSoffitWarm, matTensileShade, matWarmBrass, matGlass, matDarkGlass, matClearLowE, matNacoGlass, matBIPVGlass, matSite].forEach(m => { m.needsUpdate = true; });
 
       if (!state.labels) {
         labelEls.forEach(item => { item.el.style.opacity = '0'; });
@@ -3059,6 +3090,7 @@
       b.addEventListener('click', closePopovers);
     });
     canvas.addEventListener('pointerdown', closePopovers);
+      if (state.step < 4) goToStep(4);
 
     // Slow Exhibition Turntable
     const btnTurntable = document.getElementById('btn-turntable');
